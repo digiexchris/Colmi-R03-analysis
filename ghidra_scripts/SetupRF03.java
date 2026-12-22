@@ -86,10 +86,12 @@ public class SetupRF03 extends GhidraScript {
     public void run() throws Exception {
         mem = currentProgram.getMemory();
  
-        long imageBase = Long.decode(askString("RF03 setup",
+        // Headless: -preScript SetupRF03.java <imageBase> <ramMirrorLength>
+        String[] args = getScriptArgs();
+        long imageBase = Long.decode(args.length >= 2 ? args[0] : askString("RF03 setup",
             "Flash address of the vector table (start of the image after the OTA header):",
             "0x00803000"));
-        long ramMirror = Long.decode(askString("RF03 setup",
+        long ramMirror = Long.decode(args.length >= 2 ? args[1] : askString("RF03 setup",
             "Length of the RAM-resident part to map at 0x00100000\n"
                 + "(RAM_CODE + RAM_KERNEL + RAM_CODE_2). Enter 0 to skip for now:",
             "0"));

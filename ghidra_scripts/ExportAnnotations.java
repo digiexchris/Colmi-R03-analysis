@@ -16,8 +16,9 @@ public class ExportAnnotations extends GhidraScript {
             out.println("# program: " + currentProgram.getName());
             out.println("## memory");
             for (MemoryBlock b : currentProgram.getMemory().getBlocks()) {
-                out.printf("%s %s-%s init=%b mapped=%b%n", b.getName(), b.getStart(), b.getEnd(),
-                    b.isInitialized(), b.isMapped());
+                out.printf("%s %s-%s init=%b mapped=%b %s%s%s%s%n", b.getName(), b.getStart(), b.getEnd(),
+                    b.isInitialized(), b.isMapped(), b.isRead() ? "r" : "-", b.isWrite() ? "w" : "-",
+                    b.isExecute() ? "x" : "-", b.isVolatile() ? " volatile" : "");
             }
             out.println("## functions (name, entry, size, source)");
             for (Function f : currentProgram.getFunctionManager().getFunctions(true)) {
