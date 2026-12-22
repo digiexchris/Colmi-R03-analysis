@@ -298,6 +298,17 @@ def resolve_pyocd(net: Net, pins: dict) -> Result:
                        "(see Development.md, 'Updating pins'), then set PYOCD_VERSION")
 
 
+def resolve_ghidra_mcp(net: Net, pins: dict) -> Result:
+    rel = gh_latest(net, "bethington/ghidra-mcp", r"v[\d.]+")
+    v = rel["tag_name"].removeprefix("v")
+    url, sha = gh_asset(net, rel, rf"GhidraMCP-{re.escape(v)}\.zip")
+    return Result(v, {"GHIDRA_MCP_VERSION": v, "GHIDRA_MCP_URL": url, "GHIDRA_MCP_SHA256": sha},
+                  note=f"its plugin must be built for GHIDRA_VERSION, and the bridge is pinned by hash: "
+                       f"regenerate .devcontainer/requirements-ghidra-mcp.txt (see Development.md, "
+                       f"'Updating pins'), then set GHIDRA_MCP_VERSION={v}, GHIDRA_MCP_URL={url} "
+                       f"and GHIDRA_MCP_SHA256={sha}")
+
+
 def resolve_claude(net: Net, pins: dict) -> Result:
     # The stable channel, not "latest": a pinned tool should be a settled release.
     base = "https://downloads.claude.ai/claude-code-releases/"
@@ -338,6 +349,8 @@ TOOLS = [
     Tool("ghidra", "GHIDRA_VERSION", three("GHIDRA"),
          gh_simple("NationalSecurityAgency/ghidra", r"Ghidra_([\d.]+)_build",
                    r"ghidra_{v}_PUBLIC_\d+\.zip", "GHIDRA")),
+    Tool("ghidra-mcp", "GHIDRA_MCP_VERSION", three("GHIDRA_MCP"), resolve_ghidra_mcp,
+         rewritable=False),
     Tool("scrcpy", "SCRCPY_VERSION", three("SCRCPY"),
          gh_simple("Genymobile/scrcpy", r"v([\d.]+)", r"scrcpy-linux-x86_64-v{v}\.tar\.gz", "SCRCPY")),
     Tool("claude-code", "CLAUDE_CODE_VERSION", three("CLAUDE_CODE"), resolve_claude),

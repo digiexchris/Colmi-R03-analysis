@@ -80,6 +80,7 @@ When a decision changes, update its row and note the date and reason below the t
 - 2026-12-21: split the dev container into `ci` and `dev` images so CI doesn't carry GUI and debug tools; moved to rootless Docker; probes reach the container over USB passthrough, not a host GDB server, so no tools go on the host.
 - 2026-12-21: moved ATfE from 22.1 to 23.1 (Arm's newest release, September 2026), and pinned OpenOCD to a master commit, because its last release, 0.12.0, is from 2023. Both at the owner's choice.
 - 2026-12-21: chose the MIT licence and added CodeQL Coding Standards as the end-of-feature MISRA verification, the one exception to the open-source-only toolchain.
+- 2026-12-22: Ghidra projects are stored in git as a text export, not as their binary databases, which grew the repository by about 9 MB on every saved change. The export (Ghidra's XML format, normalised by `tools/ghidra-project`) is written when Ghidra exits and diffs line by line; a rebuild from it reproduces the project exactly (owner's decision). GhidraMCP was added so Claude Code can work in the owner's open Ghidra.
 - 2026-12-21: settled dev container details with the owner: one JDK 25 for Gradle and Ghidra; Android SDK packages downloaded directly instead of through `sdkmanager`; probe-rs used with CMSIS-DAP v2 probes only; VS Code started with `./dev code` so the SSH agent is never forwarded. See "Dev container".
 
 ### Constraints
@@ -154,7 +155,7 @@ The stock firmware is the only full description of how the ring’s health track
 1. Load the image in Ghidra as ARM Cortex-M0, Thumb, little-endian, at the flash base from the datasheet or OTA header. Add memory blocks for RAM, peripherals and the BLE ROM.
 2. Start from known anchors: the vector table, strings, I²C writes to the VC30F and STK8321 addresses, and BLE notify calls.
 3. Find the command dispatcher (a switch on byte 0 of each 16-byte packet). Map every opcode to its handler and reply format, checked against Gadgetbridge’s driver and the snoop log.
-4. Name functions and globals in Ghidra as they are understood; export the project regularly so names are not lost.
+4. Name functions and globals in Ghidra as they are understood. Git keeps each project as a text export in `docs/re/ghidra/export/`, written automatically when Ghidra exits, so names are never lost and every change can be reviewed as a diff.
 5. Work outwards from handlers into the health code: sampling, filtering, peak detection, step counting, sleep scoring and log storage.
 
 **Identify vendor code first.** The stock image very likely has vendor code compiled in: the BlueX SDK and Vcare's VC30F driver and heart-rate algorithm library. Naming it early leaves only Colmi's own code to work through.
@@ -316,7 +317,7 @@ The host is Linux. All tools below are free and run in the dev container.
 | Debug and flash | OpenOCD or pyOCD as GDB server, probe-rs, `gdb-multiarch` | probe-rs has RTT built in and accepts a custom target with a flash algorithm |
 | Logging | SEGGER RTT target code | BSD-licensed; works with all three debug tools |
 | Android | Android SDK, NDK (Clang), Gradle | The NDK builds the portable core from the same CMake project |
-| Reverse engineering | Ghidra, sigrok and PulseView, Wireshark | Firmware analysis, I²C traces, Bluetooth snoop logs |
+| Reverse engineering | Ghidra with [GhidraMCP](https://github.com/bethington/ghidra-mcp) (Apache-2.0), sigrok and PulseView, Wireshark | Firmware analysis, I²C traces, Bluetooth snoop logs; GhidraMCP lets Claude Code work in the Ghidra the owner has open, so he can watch |
 
 ### Build system
 
@@ -337,9 +338,9 @@ How to set up the host, build, run and use the containers is in [Development.md]
 - **One Dockerfile, two images,** defined in `.devcontainer/` with every tool at a pinned version. `.devcontainer/compose.yaml` is the single definition of how they are built and run (mounts, volumes, environment); `devcontainer.json` and the `./dev` wrapper both use it.
   - `ci`: compilers, CMake and Ninja, host test tools, all static analysis (CodeQL included) and the command-line Android build. CI and `misra-verify` use it.
   - Base: Ubuntu 26.04, pinned by digest, with apt pinned to a dated Ubuntu snapshot. Every download is checked against a SHA-256 in `.devcontainer/pins.env`, which `./dev update-pins` keeps current.
-  - Key versions (2026-12-21): Arm GNU 15.2.Rel1, ATfE 23.1.0, GCC 15, Clang 22, CMake 4.2, envy-ast 1.1.0, CodeQL 2.23.9 with Coding Standards 2.63.0, JDK 25 (shared by Gradle and Ghidra 12.2, which requires it), Gradle 9.9, Android platform 37.0, build-tools 37.0.0, NDK r30, OpenOCD master `6cd330fa`, pyOCD 0.47.0, probe-rs 0.32.0.
+  - Key versions (2026-12-21): Arm GNU 15.2.Rel1, ATfE 23.1.0, GCC 15, Clang 22, CMake 4.2, envy-ast 1.1.0, CodeQL 2.23.9 with Coding Standards 2.63.0, JDK 25 (shared by Gradle and Ghidra 12.2, which requires it), Gradle 9.9, Android platform 37.0, build-tools 37.0.0, NDK r30, OpenOCD master `6cd330fa`, pyOCD 0.47.0, probe-rs 0.32.0, GhidraMCP 7.2.0 (added 2026-12-22).
   - The Android SDK packages are downloaded directly by URL and SHA-256, with no `sdkmanager`: command-line tools 23 and later fetch an unpinned Android CLI at run time and send usage metrics (owner's decision, 2026-12-21).
-  - `dev`: built on `ci`, adding the debug tools (OpenOCD, pyOCD, probe-rs, `gdb-multiarch`, RTT), the reverse-engineering GUIs (Ghidra, PulseView, Wireshark), and `adb` and scrcpy for the phone. VS Code, CLion and Claude Code work inside it.
+  - `dev`: built on `ci`, adding the debug tools (OpenOCD, pyOCD, probe-rs, `gdb-multiarch`, RTT), the reverse-engineering GUIs (Ghidra with the GhidraMCP plugin and its MCP bridge, PulseView, Wireshark), and `adb` and scrcpy for the phone. VS Code, CLion and Claude Code work inside it.
 - **Rootless Docker:** the host runs Docker in rootless mode. The container runs as root, which maps to the owner's user on the host, so files in bind mounts stay owned by the owner.
 - **Debug probe and USB access:** the host's `/dev/bus/usb` is bind-mounted into `dev`, so probes, the logic analyser and the phone can be replugged without restarting the container. Two udev rules files in the repository (OpenOCD's probe rules, and one for the logic analyser and the phone) grant the owner access through `TAG+="uaccess"`; with Docker itself and a few VS Code settings, they are the only host-side changes. Supported probes: CMSIS-DAP v1 and v2, including the Raspberry Pi debug probe and Picoprobe. pyOCD (the main flasher) and OpenOCD reach both over libusb. probe-rs reaches HID probes only through `/dev/hidraw`, which the container doesn't get, so it is used with CMSIS-DAP v2 probes only (owner's decision, 2026-12-21).
 - **GUIs:** `dev` shows Ghidra, PulseView, Wireshark and scrcpy on the host desktop through XWayland.
@@ -347,7 +348,7 @@ How to set up the host, build, run and use the containers is in [Development.md]
 - **No git credentials in the containers:** no `~/.gitconfig`, SSH agent or credential helper is passed in. VS Code's git config, credential and GitHub sign-in forwarding are turned off (host settings, and `devcontainer.json` inside the container), and because the Dev Containers extension always forwards a running SSH agent, VS Code is started with `./dev code`, which removes `SSH_AUTH_SOCK`. A check runs on every attach and fails loudly if any credential is reachable (owner's decision, 2026-12-21). Commits are made from a host terminal.
 - **Claude Code** runs on the host while the images are built, and inside `dev` (VS Code "Reopen in Container") after that. Its project folder under `~/.claude/projects/` is bind-mounted, so sessions and memory are shared between host and container; its login stays separate.
 - **Bluetooth:** the container doesn’t need it; the phone does all BLE work.
-- **Not in the image:** commercial checkers used on trial, and Ghidra’s project files, which live in the repository under `docs/re/`.
+- **Not in the image:** commercial checkers used on trial, and Ghidra’s projects. They live in `docs/re/ghidra/`; git keeps a text export of them (Ghidra XML, normalised) instead of the binary databases, and `tools/ghidra-project rebuild` recreates the projects from it.
 
 ### Code layout
 

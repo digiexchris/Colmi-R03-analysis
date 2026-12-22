@@ -94,6 +94,8 @@ fixture = {
         "https://pypi.org/pypi/pyocd/json": {"info": {"version": pins["PYOCD_VERSION"]}},
         "https://api.github.com/repos/NationalSecurityAgency/ghidra/releases?per_page=100":
             [gh(f"Ghidra_{pins['GHIDRA_VERSION']}_build", [pin("GHIDRA")])],
+        "https://api.github.com/repos/bethington/ghidra-mcp/releases?per_page=100":
+            [gh("v" + pins["GHIDRA_MCP_VERSION"], [pin("GHIDRA_MCP")])],
         "https://api.github.com/repos/Genymobile/scrcpy/releases?per_page=100":
             [gh("v" + sc_new, [(sc_url, "5" * 64)]), gh("v" + pins["SCRCPY_VERSION"], [pin("SCRCPY")])],
         CC + "stable": cc_old + "\n",

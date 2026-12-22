@@ -56,7 +56,7 @@ Do these with the bench ring on SWD, a phone snoop log and the logic analyser:
 
 ## Ghidra project and scripts
 
-- **Project:** `docs/re/ghidra/Colmi-R02.gpr`, a copy of the owner's project with `OWNER=root` so the container can open it.
+- **Project:** `docs/re/ghidra/Colmi-R02.gpr`, the project for all reverse engineering (it replaced the owner's first project, which was at `ghidra/`). Git keeps it as a text export in [ghidra/export/Colmi-R02/](ghidra/export/Colmi-R02/), written when Ghidra exits; after a fresh clone, run `tools/ghidra-project rebuild` to recreate the project (see Development.md, "Ghidra projects in git").
 - **Programs in the project:**
   - `R02_3.00.06_240523.bin`: the **reference program**, freshly imported and fully set up.
   - `R02_3.00.06_FasterRawValuesMOD.bin`: the owner's earlier program, with the stock byte at `0x80CA0A` restored. It has leftover bogus functions from the earlier analysis; don't use it for analysis.
@@ -72,7 +72,8 @@ Scripts in `ghidra_scripts/` (run headless with `analyzeHeadless … -scriptPath
 | `CreatePointedFunctions.java` | Creates functions at Thumb pointers in data tables (GATT handlers, timers) |
 | `ListNoReturn.java [fix …]` | Lists or clears no-return flags |
 | `DecompileAll.java <out.c> [lo hi]` | Writes every function's C, each with a `//==== name @ addr (callers: n)` header |
-| `ExportAnnotations.java <out>` | Exports the memory map, function names, user symbols and comments |
+| `ExportAnnotations.java <out>` | Exports the memory map, function names, user symbols and comments, as a quick summary |
+| `ExportProgramXml.java <outdir>` | Exports the program as Ghidra XML; used by `tools/ghidra-project`, which keeps the projects in git |
 | `RestoreStockByte.java` | Puts back the stock byte `0x7D` at `0x80CA0A` in the modified image |
 
 Import used for the reference program:

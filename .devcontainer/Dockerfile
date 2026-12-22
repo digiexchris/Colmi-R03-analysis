@@ -260,7 +260,9 @@ apt-get install -y --no-install-recommends \
 EOF2
 
 # Ghidra. The wrapper runs it in the foreground so `./dev gui ghidra` keeps
-# the container alive while the window is open.
+# the container alive while the window is open. When Ghidra exits, it exports
+# the projects in docs/re/ghidra/ to text (tools/ghidra-project), which is what
+# git keeps; the project databases themselves are gitignored.
 ARG GHIDRA_URL GHIDRA_SHA256
 RUN <<EOF2
 set -eux
@@ -270,11 +272,51 @@ mv /opt/ghidra_* /opt/ghidra
 rm /tmp/ghidra.zip
 cat > /usr/local/bin/ghidra <<'WRAP'
 #!/bin/sh
-exec /opt/ghidra/support/launch.sh fg jdk Ghidra "${GHIDRA_MAXMEM:-}" "" ghidra.GhidraRun "$@"
+/opt/ghidra/support/launch.sh fg jdk Ghidra "${GHIDRA_MAXMEM:-}" "" ghidra.GhidraRun "$@"
+status=$?
+tool="${FOSSRING_ROOT:-}/tools/ghidra-project"
+if [ -n "${FOSSRING_ROOT:-}" ] && [ -x "$tool" ]; then
+    "$tool" export --quiet || echo "ghidra: the export failed; run tools/ghidra-project export" >&2
+fi
+exit $status
 WRAP
 chmod 0755 /usr/local/bin/ghidra
 ln -s /opt/ghidra/support/analyzeHeadless /usr/local/bin/analyzeHeadless
 EOF2
+
+# GhidraMCP: a Ghidra plugin that serves the open program over a Unix socket,
+# and the Python MCP bridge Claude Code starts from .mcp.json. The plugin is
+# installed for every user; it's enabled once per settings volume (see
+# Development.md). ghidra-mcp-headless serves a program without the GUI.
+ARG GHIDRA_VERSION GHIDRA_MCP_VERSION GHIDRA_MCP_URL GHIDRA_MCP_SHA256
+COPY requirements-ghidra-mcp.txt /tmp/requirements-ghidra-mcp.txt
+RUN <<EOF2
+set -eux
+fetch "$GHIDRA_MCP_URL" "$GHIDRA_MCP_SHA256" /tmp/ghidra-mcp.zip
+unzip -q /tmp/ghidra-mcp.zip -d /opt/ghidra/Ghidra/Extensions
+rm /tmp/ghidra-mcp.zip
+# A plugin built for another Ghidra version is refused at start-up.
+grep -qx "version=$GHIDRA_VERSION" /opt/ghidra/Ghidra/Extensions/GhidraMCP/extension.properties
+test -f "/opt/ghidra/Ghidra/Extensions/GhidraMCP/lib/GhidraMCP-$GHIDRA_MCP_VERSION.jar"
+python3 -m venv /opt/ghidra-mcp
+# --only-binary: building an sdist would fetch unhashed build dependencies.
+/opt/ghidra-mcp/bin/pip install --no-cache-dir --require-hashes --only-binary=:all: -r /tmp/requirements-ghidra-mcp.txt
+rm /tmp/requirements-ghidra-mcp.txt
+test "$(/opt/ghidra-mcp/bin/python -c 'import importlib.metadata as m; print(m.version("ghidra-mcp-bridge"))')" = "$GHIDRA_MCP_VERSION"
+ln -s /opt/ghidra-mcp/bin/bridge-mcp-ghidra /usr/local/bin/bridge-mcp-ghidra
+cat > /usr/local/bin/ghidra-mcp-headless <<'WRAP'
+#!/bin/sh
+# Serves a program to the GhidraMCP bridge without the Ghidra GUI.
+# Options: ghidra-mcp-headless --help
+cp=$(find /opt/ghidra/Ghidra/Extensions/GhidraMCP/lib /opt/ghidra/Ghidra/Framework \
+          /opt/ghidra/Ghidra/Features /opt/ghidra/Ghidra/Processors -path '*/lib/*.jar' | tr '\n' :)
+exec java -cp "$cp" com.xebyte.headless.GhidraMCPHeadlessServer "$@"
+WRAP
+chmod 0755 /usr/local/bin/ghidra-mcp-headless
+EOF2
+# The bridge finds Ghidra's socket under a per-user directory named from
+# $USER, which Docker leaves unset; Java names it from the account (root).
+ENV USER=root
 
 # scrcpy (phone mirroring). The wrapper adds --no-audio by default; the
 # release's bundled adb is removed so the SDK's pinned adb is the only one.

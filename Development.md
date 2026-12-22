@@ -7,7 +7,7 @@ All tools run in containers. The host needs only Docker, two udev rules files an
 | Image | What it has | Used by |
 | --- | --- | --- |
 | `ci` | Arm GNU and ATfE firmware compilers, host GCC and Clang, CMake and Ninja, GoogleTest, gcovr, clang-tidy, Cppcheck, envy-ast, CodeQL with the MISRA C++:2023 packs, the Android SDK, NDK and Gradle (command line), JDK 25 | Local CI, `misra-verify` |
-| `dev` | Everything in `ci`, plus OpenOCD, pyOCD, probe-rs, `gdb-multiarch`, Ghidra, PulseView and sigrok, Wireshark, `adb`, scrcpy and Claude Code | VS Code, terminals, Claude Code |
+| `dev` | Everything in `ci`, plus OpenOCD, pyOCD, probe-rs, `gdb-multiarch`, Ghidra with GhidraMCP, PulseView and sigrok, Wireshark, `adb`, scrcpy and Claude Code | VS Code, terminals, Claude Code |
 
 Both come from one Dockerfile, so they have the same toolchains. Every version is pinned in [.devcontainer/pins.env](.devcontainer/pins.env).
 
@@ -157,7 +157,7 @@ VS Code offers **Reopen in Container**; accept it (or run **Dev Containers: Reop
 | `./dev update-pins [--check] [tool...]` | Check for, or apply, newer tool versions (see "Updating pins"). |
 | `./dev env` | Only write `.devcontainer/.env`. |
 
-The repository is mounted at the same path inside the container as on the host, so compiler messages and `compile_commands.json` paths work on both sides. Its `.git` folder is mounted **read-only** in the containers: `git status`, `diff`, `log` and `blame` work, but staging, committing, stashing and switching branches are done on the host (see "Git and credentials"). These named volumes persist between runs: `fossring-ccache`, `fossring-gradle`, `fossring-codeql` and `fossring-claude`.
+The repository is mounted at the same path inside the container as on the host, so compiler messages and `compile_commands.json` paths work on both sides. Its `.git` folder is mounted **read-only** in the containers: `git status`, `diff`, `log` and `blame` work, but staging, committing, stashing and switching branches are done on the host (see "Git and credentials"). These named volumes persist between runs: `fossring-ccache`, `fossring-gradle`, `fossring-codeql`, `fossring-claude` and `fossring-ghidra-config` (Ghidra's user settings).
 
 ## 4. Day-to-day development
 
@@ -259,6 +259,37 @@ adb connect <ip>:<port>
 - **PulseView:** I²C captures from the logic analyser.
 - **Wireshark:** Bluetooth snoop logs of Gadgetbridge syncing a stock ring. It warns that it's running as root: inside a rootless container that root is your own user, so the warning doesn't apply.
 
+### Ghidra with Claude Code (GhidraMCP)
+
+[GhidraMCP](https://github.com/bethington/ghidra-mcp) lets Claude Code drive the Ghidra you have open: it reads the decompiler output and renames functions, sets types and adds comments, and you watch the changes appear. It has two parts, both pinned in `dev`:
+
+- **The Ghidra plugin**, installed in `/opt/ghidra` for every user. It serves the open program over a Unix socket (`/tmp/ghidra-mcp-root/`) and on `127.0.0.1:8089`, inside the container only.
+- **The MCP bridge**, `bridge-mcp-ghidra`. Claude Code starts it from the project's [.mcp.json](.mcp.json) and asks you once to approve the `ghidra` server.
+
+Ghidra and Claude Code must run in **the same container**, because the socket is in the container's `/tmp`. So start Ghidra from VS Code's container terminal, not with `./dev gui ghidra`, which uses a separate container:
+
+```bash
+ghidra &
+```
+
+**Once,** enable the plugin. In the project window, choose **File > Configure**, click **Configure** under **Utility**, and tick **GhidraMCPPlugin**. The setting is kept in the `fossring-ghidra-config` volume, so it survives rebuilds. Check that it answers with `curl -s http://127.0.0.1:8089/check_connection`.
+
+Then open the program in the CodeBrowser. The stock firmware is `R02_3.00.06_240523.bin` in [docs/re/ghidra/](docs/re/ghidra/). Claude Code finds the running Ghidra by itself.
+
+- **Scripts stay off:** the endpoints that run arbitrary Ghidra scripts are disabled unless `GHIDRA_MCP_ALLOW_SCRIPTS=1` is set, and it isn't.
+- **Without the GUI**, `ghidra-mcp-headless --file <binary>` serves a program the same way (`--help` for options). The image tests use it.
+- **Saving:** changes made through the plugin are ordinary Ghidra edits. Save the program in Ghidra (Ctrl+S) to keep them; Claude Code saves its own changes with the plugin's `save_program`.
+
+### Ghidra projects in git
+
+Ghidra's project databases are binary and rewritten on every save, so git ignores them (`docs/re/ghidra/*.gpr`, `*.rep/`). Git keeps a text export instead, in [docs/re/ghidra/export/](docs/re/ghidra/export/): each program as Ghidra XML (`<program>.xml`) plus its raw bytes (`<program>.bytes`), so a rename or comment shows up as a one-line diff.
+
+- **The export is automatic.** When Ghidra exits, the `ghidra` launcher runs `tools/ghidra-project export`, which writes only the files that changed. Only saved work is exported; a program closed without saving isn't. Exit Ghidra before committing.
+- **By hand:** `tools/ghidra-project export`. It needs Ghidra closed: an open project is skipped with a message (exit status 3), because Ghidra locks it.
+- **Fresh clone, or a lost project:** `tools/ghidra-project rebuild` recreates every project in `docs/re/ghidra/` from the export, then checks that the result exports back to exactly the committed text. It leaves an existing project alone unless you pass `--replace`, which first moves it to `docs/re/ghidra/backup/` (gitignored; delete old backups when you no longer need them).
+- **What the export changes:** Ghidra 12.2's XML importer can't read byte-mapped memory blocks, so the export stores each one as an ordinary block holding a copy of the bytes it maps (the RAM copy of the image, here). Timestamps, analysis timings and other bookkeeping are left out, and the repository path is written as `$REPO_ROOT`, so the export is the same on any machine.
+- **A project that was analysed rather than rebuilt** (one you just imported) takes one or two rebuilds to settle: Ghidra adds informational type comments and the byte-mapped blocks become copies. `rebuild` warns until it settles; after that a rebuild reproduces the project exactly.
+
 ## 6. Updating pins
 
 [.devcontainer/pins.env](.devcontainer/pins.env) holds every version, URL and SHA-256. Don't hand-edit checksums; use the tool:
@@ -285,6 +316,16 @@ Notes:
   ```
 
   then set `PYOCD_VERSION=NEW` in `pins.env`.
+- **GhidraMCP is manual** too. Its plugin must be built for the pinned Ghidra (the image build checks `extension.properties`), and its bridge is pinned by hash. The tool reports a new version with its URL and SHA-256; update it with:
+
+  ```bash
+  ./dev run bash -c 'python3 -m venv /tmp/pt && /tmp/pt/bin/pip install -q pip-tools &&
+      echo "ghidra-mcp-bridge @ https://github.com/bethington/ghidra-mcp/releases/download/vNEW/ghidra_mcp_bridge-NEW-py3-none-any.whl" > /tmp/in.txt &&
+      /tmp/pt/bin/pip-compile --allow-unsafe --generate-hashes --strip-extras \
+          --output-file=.devcontainer/requirements-ghidra-mcp.txt /tmp/in.txt'
+  ```
+
+  then set the three `GHIDRA_MCP_*` lines in `pins.env` to what the tool printed. Bump Ghidra and GhidraMCP together.
 - **The Android platform** pin also decides the app's compile SDK, so read the release notes before bumping it.
 - **ATfE** has to stay compatible with the BlueX SDK, and the CodeQL CLI version follows what the coding-standards release supports.
 

@@ -6,3 +6,11 @@ docs/datasheets/*
 .devcontainer/.env
 .devcontainer/.env.*
 __pycache__/
+
+# Ghidra project databases are binary and rewritten on every save; git keeps
+# their text export in docs/re/ghidra/export/ instead (tools/ghidra-project).
+docs/re/ghidra/*.gpr
+docs/re/ghidra/*.rep/
+docs/re/ghidra/*.lock
+docs/re/ghidra/*.lock~
+docs/re/ghidra/backup/

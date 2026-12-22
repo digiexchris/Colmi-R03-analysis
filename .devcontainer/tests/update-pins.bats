@@ -77,6 +77,15 @@ changed_keys() {
     cmp -s "$ROOT/.devcontainer/pins.env" "$PINS"
 }
 
+@test "GhidraMCP is reported as a manual update and not rewritten" {
+    fixture_edit 'r=f["responses"]["https://api.github.com/repos/bethington/ghidra-mcp/releases?per_page=100"]; r.insert(0, {"tag_name": "v99.0.0", "draft": False, "prerelease": False, "assets": [{"name": "GhidraMCP-99.0.0.zip", "browser_download_url": "https://example.invalid/GhidraMCP-99.0.0.zip", "digest": "sha256:" + "6"*64}]})'
+    run python3 -I "$UP" --pins "$PINS" --from-fixture "$FIX" ghidra-mcp
+    echo "$output"
+    [ "$status" -eq 2 ]
+    [[ "$output" == *"manual: ghidra-mcp"*"requirements-ghidra-mcp.txt"*"GHIDRA_MCP_VERSION=99.0.0"* ]]
+    cmp -s "$ROOT/.devcontainer/pins.env" "$PINS"
+}
+
 @test "an unknown tool name exits 64" {
     run python3 -I "$UP" --check --pins "$PINS" --from-fixture "$FIX" nosuchtool
     [ "$status" -eq 64 ]

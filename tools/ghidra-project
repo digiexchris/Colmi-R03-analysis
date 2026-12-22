@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""ghidra-project: keep the Ghidra projects under docs/re/ghidra/ in git as text.
+
+The project databases are binary and rewritten on every save, so git ignores
+them. What git keeps is a Ghidra XML export of every program, which diffs line
+by line and rebuilds the projects exactly.
+
+  ghidra-project export  [--root DIR] [--quiet]
+      Export every project DIR/<name>.gpr to DIR/export/<name>/. Ghidra must
+      not have the project open. Files are rewritten only when they change.
+  ghidra-project rebuild [--root DIR] [--replace] [PROJECT ...]
+      Recreate projects from DIR/export/. An existing project is left alone
+      unless --replace, which first moves it to DIR/backup/.
+
+DIR defaults to docs/re/ghidra in this repository. Ghidra's `ghidra` launcher
+in the dev image runs `export --quiet` when the GUI exits.
+
+Exit status: 0 ok, 1 error, 3 a project is open in Ghidra (export skipped it).
+"""
+import argparse
+import datetime
+import filecmp
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+SCRIPTS = REPO / "ghidra_scripts"
+DEFAULT_ROOT = REPO / "docs" / "re" / "ghidra"
+REPO_TOKEN = "$REPO_ROOT"
+LOCKED = 3
+
+
+class ExportError(Exception):
+    pass
+
+
+def headless(args: list[str]) -> str:
+    """Runs analyzeHeadless; returns its output. Raises on a locked project."""
+    proc = subprocess.run(["analyzeHeadless", *args], stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, text=True, check=False)
+    if "Unable to lock project" in proc.stdout:
+        raise PermissionError("the project is open in Ghidra")
+    if proc.returncode != 0 or "ERROR REPORT" in proc.stdout:
+        tail = "\n".join(proc.stdout.splitlines()[-15:])
+        raise ExportError(f"analyzeHeadless {' '.join(args[:2])} failed:\n{tail}")
+    return proc.stdout
+
+
+def project_is_open(root: Path, name: str) -> bool:
+    """True when Ghidra holds the project's lock. Asks Ghidra itself, because a
+    lock file left behind by a crash doesn't mean the project is open."""
+    proc = subprocess.run(["analyzeHeadless", str(root), name, "-process", "__fossring_lock_probe__",
+                           "-readOnly", "-noanalysis"], stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, text=True, check=False)
+    return "Unable to lock project" in proc.stdout
+
+
+# --- normalisation -------------------------------------------------------------
+
+SECTION = re.compile(r'<MEMORY_SECTION NAME="[^"]+" START_ADDR="([0-9a-f]+)" LENGTH="(0x[0-9a-f]+)"[^>]*>'
+                     r'\s*<MEMORY_CONTENTS FILE_NAME="[^"]+" FILE_OFFSET="(0x[0-9a-f]+)" />')
+
+
+def unmap_byte_mapped(xml: str) -> str:
+    """Ghidra 12.2's XML importer can't read back byte-mapped blocks (it creates
+    them with a null name and fails), so each one becomes an initialised block
+    holding a copy of the bytes it maps. Same contents, same analysis."""
+    sections = [(int(s, 16), int(n, 16), int(o, 16)) for s, n, o in SECTION.findall(xml)]
+
+    def replace(m: re.Match) -> str:
+        source = int(m.group(1), 16)
+        for start, length, offset in sections:
+            if start <= source < start + length:
+                return f'<MEMORY_CONTENTS FILE_NAME="" FILE_OFFSET="{hex(offset + source - start)}" />'
+        raise ExportError(f"byte-mapped block maps {m.group(1)}, which has no file-backed bytes")
+
+    xml = re.sub(r'<BYTE_MAPPED SOURCE_ADDRESS="([0-9a-f]+)" />', replace, xml)
+    if "<BIT_MAPPED" in xml:
+        raise ExportError("bit-mapped memory blocks aren't supported by the export")
+    return xml
+
+
+def normalise(xml: str, bytes_name: str) -> str:
+    """Makes an export reproducible: same program, same text, on any machine."""
+    xml = unmap_byte_mapped(xml)
+    xml = re.sub(r'(<MEMORY_CONTENTS FILE_NAME=")[^"]*(")', rf'\g<1>{bytes_name}\g<2>', xml)
+    # Bookkeeping that changes on every export or differs between a project and
+    # its rebuild, without describing the program.
+    xml = re.sub(r' TIMESTAMP="[^"]*"', "", xml)
+    xml = re.sub(r' BYTES_PURGED="[^"]*"', "", xml)  # unused on ARM
+    xml = re.sub(r'[ \t]*<PROPERTY NAME="Program Information\.Analysis Times\.Times"[^>]*/>\n', "", xml)
+    return xml.replace(str(REPO), REPO_TOKEN)
+
+
+# --- export --------------------------------------------------------------------
+
+def export_project(gpr: Path, out_root: Path) -> tuple[int, int, int]:
+    """Exports one project to out_root/<name>/; returns (changed, added, removed)."""
+    name = gpr.stem
+    with tempfile.TemporaryDirectory(prefix="ghidra-export-") as tmp:
+        raw, staged = Path(tmp, "raw"), Path(tmp, "staged")
+        raw.mkdir()
+        headless([str(gpr.parent), name, "-process", "-recursive", "-readOnly", "-noanalysis",
+                  "-scriptPath", str(SCRIPTS), "-postScript", "ExportProgramXml.java", str(raw)])
+        for xml_path in sorted(raw.rglob("*.xml")):
+            rel = xml_path.relative_to(raw)
+            program = xml_path.name.removesuffix(".xml")
+            text = xml_path.read_text(encoding="utf-8")
+            files = set(re.findall(r'<MEMORY_CONTENTS FILE_NAME="([^"]+)"', text))
+            dest = staged / rel.parent
+            dest.mkdir(parents=True, exist_ok=True)
+            bytes_name = program + ".bytes"
+            if files:
+                if len(files) != 1:
+                    raise ExportError(f"{rel}: expected one bytes file, found {sorted(files)}")
+                shutil.copyfile(xml_path.parent / files.pop(), dest / bytes_name)
+            (dest / (program + ".xml")).write_text(normalise(text, bytes_name), encoding="utf-8")
+        return sync(staged, out_root / name)
+
+
+def sync(src: Path, dst: Path) -> tuple[int, int, int]:
+    """Makes dst match src, touching only files whose contents differ."""
+    changed = added = removed = 0
+    wanted = {p.relative_to(src) for p in src.rglob("*") if p.is_file()}
+    for rel in sorted(wanted):
+        target = dst / rel
+        if target.is_file() and filecmp.cmp(src / rel, target, shallow=False):
+            continue
+        changed, added = (changed + 1, added) if target.exists() else (changed, added + 1)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src / rel, target)
+    if dst.is_dir():
+        for path in sorted(dst.rglob("*"), reverse=True):
+            if path.is_file() and path.relative_to(dst) not in wanted:
+                path.unlink()
+                removed += 1
+            elif path.is_dir() and not any(path.iterdir()):
+                path.rmdir()
+    return changed, added, removed
+
+
+def cmd_export(root: Path, quiet: bool) -> int:
+    projects = sorted(root.glob("*.gpr"))
+    if not projects:
+        if not quiet:
+            print(f"ghidra-project: no projects in {root}")
+        return 0
+    status = 0
+    for gpr in projects:
+        try:
+            changed, added, removed = export_project(gpr, root / "export")
+        except PermissionError as e:
+            print(f"ghidra-project: {gpr.stem}: not exported, {e}. Close it and run "
+                  f"tools/ghidra-project export.", file=sys.stderr)
+            status = max(status, LOCKED) if status != 1 else 1
+            continue
+        except ExportError as e:
+            print(f"ghidra-project: {gpr.stem}: {e}", file=sys.stderr)
+            status = 1
+            continue
+        if changed or added or removed:
+            print(f"ghidra-project: exported {gpr.stem}: {changed} changed, {added} added, "
+                  f"{removed} removed, in {root / 'export' / gpr.stem}")
+        elif not quiet:
+            print(f"ghidra-project: {gpr.stem}: export unchanged")
+    return status
+
+
+# --- rebuild -------------------------------------------------------------------
+
+def rebuild_project(root: Path, name: str, replace: bool) -> None:
+    source = root / "export" / name
+    gpr, rep = root / f"{name}.gpr", root / f"{name}.rep"
+    if gpr.exists() or rep.exists():
+        if not replace:
+            raise ExportError(f"{gpr} exists; pass --replace to move it to {root / 'backup'} and rebuild")
+        if project_is_open(root, name):
+            raise PermissionError("the project is open in Ghidra")
+        backup = root / "backup" / f"{name}-{datetime.datetime.now():%Y%m%d-%H%M%S}"
+        backup.mkdir(parents=True)
+        for path in (gpr, rep):
+            if path.exists():
+                shutil.move(path, backup / path.name)
+        print(f"ghidra-project: moved the old {name} project to {backup}")
+    programs = sorted(source.rglob("*.xml"))
+    if not programs:
+        raise ExportError(f"no programs in {source}")
+    with tempfile.TemporaryDirectory(prefix="ghidra-rebuild-") as tmp:
+        for xml_path in programs:
+            rel = xml_path.relative_to(source)
+            program = xml_path.name.removesuffix(".xml")
+            # The XML loader names the program after the file it reads.
+            work = Path(tmp, str(len(list(Path(tmp).iterdir()))))
+            work.mkdir()
+            text = xml_path.read_text(encoding="utf-8").replace(REPO_TOKEN, str(REPO))
+            (work / program).write_text(text, encoding="utf-8")
+            bytes_path = xml_path.with_name(program + ".bytes")
+            if bytes_path.exists():
+                shutil.copyfile(bytes_path, work / bytes_path.name)
+            folder = "/".join((name, *rel.parent.parts))
+            out = headless([str(root), folder, "-import", str(work / program),
+                            "-loader", "XmlLoader", "-noanalysis"])
+            if "Import succeeded" not in out:
+                raise ExportError(f"importing {rel} failed")
+    print(f"ghidra-project: rebuilt {name} ({len(programs)} programs) from {source}")
+
+
+def cmd_rebuild(root: Path, replace: bool, names: list[str]) -> int:
+    export = root / "export"
+    if not names and export.is_dir():
+        names = sorted(p.name for p in export.iterdir() if p.is_dir())
+    if not names:
+        print(f"ghidra-project: nothing to rebuild in {export}", file=sys.stderr)
+        return 1
+    status = 0
+    for name in names:
+        try:
+            rebuild_project(root, name, replace)
+        except PermissionError as e:
+            print(f"ghidra-project: {name}: not rebuilt, {e}.", file=sys.stderr)
+            status = 1
+            continue
+        except ExportError as e:
+            print(f"ghidra-project: {name}: {e}", file=sys.stderr)
+            status = 1
+            continue
+        # The rebuilt project must export to exactly what is committed.
+        with tempfile.TemporaryDirectory(prefix="ghidra-check-") as tmp:
+            for p in (root / "export" / name).rglob("*"):
+                if p.is_file():
+                    target = Path(tmp, name, p.relative_to(root / "export" / name))
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(p, target)
+            changed, added, removed = export_project(root / f"{name}.gpr", Path(tmp))
+        if changed or added or removed:
+            print(f"ghidra-project: {name}: WARNING: the rebuilt project exports differently "
+                  f"({changed} changed, {added} added, {removed} removed)", file=sys.stderr)
+            status = 1
+        else:
+            print(f"ghidra-project: {name}: rebuilt project matches the export")
+    return status
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = parser.add_subparsers(dest="command", required=True)
+    exp = sub.add_parser("export", help="export every project to DIR/export/")
+    exp.add_argument("--root", type=Path, default=DEFAULT_ROOT)
+    exp.add_argument("--quiet", action="store_true", help="say nothing when nothing changed")
+    reb = sub.add_parser("rebuild", help="recreate projects from DIR/export/")
+    reb.add_argument("--root", type=Path, default=DEFAULT_ROOT)
+    reb.add_argument("--replace", action="store_true", help="move an existing project to DIR/backup/ first")
+    reb.add_argument("projects", nargs="*")
+    args = parser.parse_args()
+    root = args.root.resolve()
+    if args.command == "export":
+        return cmd_export(root, args.quiet)
+    return cmd_rebuild(root, args.replace, args.projects)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

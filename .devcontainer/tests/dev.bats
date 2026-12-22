@@ -70,6 +70,40 @@ setup() {
     [[ "$output" == *"ARM:LE:32:Cortex"* ]]
 }
 
+@test "GhidraMCP plugin is installed for this Ghidra version" {
+    ext=/opt/ghidra/Ghidra/Extensions/GhidraMCP
+    grep -qx "version=$GHIDRA_VERSION" "$ext/extension.properties"
+    [ -f "$ext/lib/GhidraMCP-$GHIDRA_MCP_VERSION.jar" ]
+}
+
+@test "GhidraMCP bridge matches the pin" {
+    run /opt/ghidra-mcp/bin/python -c 'import importlib.metadata as m; print(m.version("ghidra-mcp-bridge"))'
+    [ "$output" = "$GHIDRA_MCP_VERSION" ]
+    run bridge-mcp-ghidra --help
+    [ "$status" -eq 0 ]
+}
+
+@test "GhidraMCP bridge reaches Ghidra over MCP and lists the smoke firmware's functions" {
+    cmake --preset fw-gcc -S "$SMOKE" >/dev/null
+    cmake --build "$SMOKE_BUILD_ROOT/fw-gcc" >/dev/null
+    # A private socket directory, so a Ghidra the owner has open isn't found.
+    export TMPDIR="$BATS_TEST_TMPDIR/rt"
+    mkdir -p "$TMPDIR"
+    ghidra-mcp-headless --file "$SMOKE_BUILD_ROOT/fw-gcc/smoke_fw.elf" >"$BATS_TEST_TMPDIR/server.log" 2>&1 &
+    server=$!
+    for _ in $(seq 120); do
+        ls "$TMPDIR"/ghidra-mcp-root/*.sock >/dev/null 2>&1 && break
+        sleep 1
+    done
+    run timeout 120 python3 -I "$DC/tests/fixtures/mcp_probe.py" find_functions '{}' -- bridge-mcp-ghidra
+    kill "$server"
+    wait "$server" || true
+    echo "$output"
+    [ "$status" -eq 0 ]
+    [[ "$output" == *'"name":"Reset_Handler"'* ]]
+    [[ "$output" == *'"name":"app_main"'* ]]
+}
+
 @test "sigrok decodes an I2C write to the VC30F address 0x33" {
     python3 "$DC/tests/fixtures/make_i2c_vcd.py" "$BATS_TEST_TMPDIR/i2c.vcd" 0x33
     run sigrok-cli -I vcd -i "$BATS_TEST_TMPDIR/i2c.vcd" -P i2c:scl=scl:sda=sda -A i2c=address-write
@@ -90,7 +124,8 @@ setup() {
 # Whether it shows on the real desktop is checked by the owner.
 
 @test "Ghidra GUI starts" {
-    run timeout 30 xvfb-run -a ghidra
+    # No FOSSRING_ROOT: the launcher must not export the real projects here.
+    FOSSRING_ROOT= run timeout 30 xvfb-run -a ghidra
     [ "$status" -eq 124 ]
 }
 

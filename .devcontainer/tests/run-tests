@@ -12,7 +12,8 @@ files=("$DC/tests/$suite.bats")
 case "$suite" in
     base) service=base ;;
     ci) service=ci; files+=("$DC/tests/update-pins.bats") ;;
-    dev|hardware) service=dev ;;
+    dev) service=dev; files+=("$DC/tests/ghidra-project.bats") ;;
+    hardware) service=dev ;;
     *) echo "run-tests: unknown suite '$suite'" >&2; exit 64 ;;
 esac
 

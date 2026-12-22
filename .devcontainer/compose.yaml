@@ -44,8 +44,12 @@ x-build-args: &build-args
   TARGET_GEN_URL: ${TARGET_GEN_URL}
   TARGET_GEN_SHA256: ${TARGET_GEN_SHA256}
   PYOCD_VERSION: ${PYOCD_VERSION}
+  GHIDRA_VERSION: ${GHIDRA_VERSION}
   GHIDRA_URL: ${GHIDRA_URL}
   GHIDRA_SHA256: ${GHIDRA_SHA256}
+  GHIDRA_MCP_VERSION: ${GHIDRA_MCP_VERSION}
+  GHIDRA_MCP_URL: ${GHIDRA_MCP_URL}
+  GHIDRA_MCP_SHA256: ${GHIDRA_MCP_SHA256}
   SCRCPY_URL: ${SCRCPY_URL}
   SCRCPY_SHA256: ${SCRCPY_SHA256}
   CLAUDE_CODE_URL: ${CLAUDE_CODE_URL}
@@ -106,6 +110,9 @@ services:
     hostname: ${HOST_HOSTNAME:?run ./dev env}
     environment:
       DISPLAY: ${DISPLAY:-}
+      # The repository path, for tools in the image that call back into it
+      # (the ghidra launcher exports the Ghidra projects when it exits).
+      FOSSRING_ROOT: ${FOSSRING_ROOT}
       XAUTHORITY: /run/fossring/Xauthority
       # Keeps Claude Code's whole state, including the login in .claude.json
       # (normally ~/.claude.json), in the claude volume.
@@ -132,6 +139,9 @@ services:
         source: ${HOST_XAUTHORITY:-/dev/null}
         target: /run/fossring/Xauthority
         read_only: true
+      # Ghidra's user settings: the licence acceptance, the GhidraMCP plugin
+      # being enabled, tool layouts and recent projects survive a rebuild.
+      - ghidra-config:/root/.config/ghidra
       # Claude Code: separate login and settings, but this project's sessions
       # and memory shared with the host.
       - claude:/root/.claude
@@ -148,3 +158,5 @@ volumes:
     name: fossring-codeql
   claude:
     name: fossring-claude
+  ghidra-config:
+    name: fossring-ghidra-config
