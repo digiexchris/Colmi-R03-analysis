@@ -1,0 +1,113 @@
+#!/usr/bin/env bats
+# Self-tests for the dev image. Run with: .devcontainer/tests/run-tests dev
+
+setup_file() {
+    export DC
+    DC=$(cd "$BATS_TEST_DIRNAME/.." && pwd)
+    export SMOKE="$DC/tests/smoke"
+    export SMOKE_BUILD_ROOT="$BATS_FILE_TMPDIR/build"
+}
+
+setup() {
+    # shellcheck disable=SC1091
+    set -a; source "$DC/pins.env"; set +a
+}
+
+# --- debug and flash tools ------------------------------------------------
+
+@test "OpenOCD is built from the pinned commit" {
+    run openocd --version
+    [[ "$output" == *"g${OPENOCD_COMMIT:0:7}"* ]]
+}
+
+@test "OpenOCD uses the libusb flavour of hidapi, not hidraw" {
+    run ldd "$(command -v openocd)"
+    [[ "$output" == *"libhidapi-libusb"* ]]
+    [[ "$output" != *"libhidapi-hidraw"* ]]
+}
+
+@test "OpenOCD has the CMSIS-DAP driver and looks for a probe" {
+    run openocd -c 'adapter driver cmsis-dap' -c 'transport select swd' -c 'init'
+    [ "$status" -ne 0 ]
+    [[ "$output" == *"CMSIS-DAP"* ]]
+    [[ "$output" != *"invalid command name"* ]]
+}
+
+@test "pyOCD matches the pin and can list probes" {
+    run pyocd --version
+    [ "$output" = "$PYOCD_VERSION" ]
+    run pyocd list
+    [ "$status" -eq 0 ]
+}
+
+@test "probe-rs matches the pin and can list probes" {
+    run probe-rs --version
+    [[ "$output" == *"$PROBE_RS_VERSION"* ]]
+    run probe-rs list
+    [ "$status" -eq 0 ]
+}
+
+@test "target-gen is available to import .FLM flash algorithms" {
+    run target-gen --help
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"arm"* ]]
+}
+
+@test "gdb-multiarch knows the Cortex-M0 architecture" {
+    run gdb-multiarch -batch -ex 'set architecture armv6-m'
+    [ "$status" -eq 0 ]
+}
+
+# --- reverse engineering --------------------------------------------------
+
+@test "Ghidra imports the smoke firmware as ARM Cortex (Thumb)" {
+    cmake --preset fw-gcc -S "$SMOKE" >/dev/null
+    cmake --build "$SMOKE_BUILD_ROOT/fw-gcc" >/dev/null
+    run analyzeHeadless "$BATS_TEST_TMPDIR" smoke -import "$SMOKE_BUILD_ROOT/fw-gcc/smoke_fw.elf" \
+        -processor ARM:LE:32:Cortex -noanalysis -deleteProject
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"Import succeeded"* ]]
+    [[ "$output" == *"ARM:LE:32:Cortex"* ]]
+}
+
+@test "sigrok decodes an I2C write to the VC30F address 0x33" {
+    python3 "$DC/tests/fixtures/make_i2c_vcd.py" "$BATS_TEST_TMPDIR/i2c.vcd" 0x33
+    run sigrok-cli -I vcd -i "$BATS_TEST_TMPDIR/i2c.vcd" -P i2c:scl=scl:sda=sda -A i2c=address-write
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"Address write: 33"* ]]
+}
+
+@test "tshark reads a Bluetooth HCI snoop log" {
+    python3 "$DC/tests/fixtures/make_btsnoop.py" "$BATS_TEST_TMPDIR/hci.btsnoop"
+    run tshark -r "$BATS_TEST_TMPDIR/hci.btsnoop"
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"HCI_CMD"* ]]
+    [[ "$output" == *"Reset"* ]]
+}
+
+# --- GUIs start (headless, under Xvfb) ------------------------------------
+# A GUI still running when timeout stops it (exit 124) started without error.
+# Whether it shows on the real desktop is checked by the owner.
+
+@test "Ghidra GUI starts" {
+    run timeout 30 xvfb-run -a ghidra
+    [ "$status" -eq 124 ]
+}
+
+@test "PulseView GUI starts" {
+    run timeout 15 xvfb-run -a pulseview
+    [ "$status" -eq 124 ]
+}
+
+@test "Wireshark GUI starts" {
+    run timeout 15 xvfb-run -a wireshark
+    [ "$status" -eq 124 ]
+}
+
+# --- Claude Code ----------------------------------------------------------
+
+@test "Claude Code matches the pin and its auto-updater is off" {
+    run claude --version
+    [[ "$output" == *"$CLAUDE_CODE_VERSION"* ]]
+    [ "$DISABLE_AUTOUPDATER" = "1" ]
+}

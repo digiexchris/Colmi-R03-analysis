@@ -1,0 +1,20 @@
+# R03 Gesture Ring: USB devices the dev container uses, beyond the debug probes
+# that 60-openocd.rules covers. Install on the host; see Development.md.
+#
+# TAG+="uaccess" gives the user logged in at the desktop read-write access
+# through a file ACL. Under rootless Docker the container can open a device
+# only if that user can, and group rules (plugdev) don't reach containers.
+
+ACTION!="add|change", GOTO="fossring_end"
+SUBSYSTEM!="usb", GOTO="fossring_end"
+ENV{DEVTYPE}!="usb_device", GOTO="fossring_end"
+
+# sigrok fx2lafw logic analysers (Saleae Logic clones and the sigrok VID).
+ATTRS{idVendor}=="0925", ATTRS{idProduct}=="3881", TAG+="uaccess"
+ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="608c", TAG+="uaccess"
+
+# Android phones in USB debugging mode, any brand: they expose the ADB
+# interface (class ff, subclass 42, protocol 01).
+ENV{ID_USB_INTERFACES}=="*:ff4201:*", TAG+="uaccess"
+
+LABEL="fossring_end"

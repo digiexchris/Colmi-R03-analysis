@@ -1,0 +1,4 @@
+[submodule "references/ATC_RF03_Ring"]
+	path = references/ATC_RF03_Ring
+	url = https://github.com/atc1441/ATC_RF03_Ring.git
+	shallow = true

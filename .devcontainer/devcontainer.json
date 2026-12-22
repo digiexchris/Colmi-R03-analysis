@@ -1,0 +1,45 @@
+// VS Code Dev Containers: opens the repo in the dev image. Mounts, volumes and
+// environment all come from compose.yaml (service "dev"), the same definition
+// ./dev uses. Start VS Code with `./dev code` so the host SSH agent is not
+// forwarded; see Development.md.
+{
+  "name": "R03 Gesture Ring (dev)",
+  "dockerComposeFile": "compose.yaml",
+  "service": "dev",
+  "runServices": ["dev"],
+  "workspaceFolder": "${localWorkspaceFolder}",
+  // Writes .devcontainer/.env (pins + host paths) before Compose reads it.
+  "initializeCommand": "./dev env",
+  "overrideCommand": true,
+  "shutdownAction": "stopCompose",
+  "remoteUser": "root",
+  // No git or SSH credentials inside the container (owner's decision).
+  "remoteEnv": {
+    "SSH_AUTH_SOCK": ""
+  },
+  "postAttachCommand": "check-no-credentials",
+  "customizations": {
+    // The dev.containers.* settings that stop git config and credential
+    // forwarding are machine-scoped: VS Code ignores them here, so they go in
+    // the host's user settings (Development.md, "VS Code").
+    "vscode": {
+      // Machine settings in the container. VS Code's git extension would
+      // otherwise answer git's password prompts in terminals and Source
+      // Control from the host's GitHub sign-in. check-no-credentials verifies
+      // both are false.
+      "settings": {
+        "git.terminalAuthentication": false,
+        "github.gitAuthentication": false
+      },
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "llvm-vs-code-extensions.vscode-clangd",
+        "fwcd.kotlin",
+        "marus25.cortex-debug",
+        "SonarSource.sonarlint-vscode",
+        "anthropic.claude-code"
+      ]
+    }
+  }
+}

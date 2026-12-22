@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""sdk-package-xml <sdk-root> <sdk path> <display name>
+
+Writes the package.xml that sdkmanager would write for an Android SDK package
+unpacked by hand, built from the package's own source.properties. Gradle's
+Android plugin finds local packages by their package.xml; without one it falls
+back to source.properties, which it can't read for "major.minor" API levels.
+
+Supports platforms (platformDetailsType) and generic packages (build-tools,
+platform-tools, ndk). The licence text is omitted; it isn't needed for
+packages that are already installed.
+"""
+
+import sys
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+HEADER = (
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+    '<ns2:repository xmlns:ns2="http://schemas.android.com/repository/android/common/02"'
+    ' xmlns:ns5="http://schemas.android.com/repository/android/generic/02"'
+    ' xmlns:ns6="http://schemas.android.com/sdk/android/repo/repository2/04">\n'
+)
+XSI = 'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"'
+
+
+def read_properties(path: Path) -> dict[str, str]:
+    props = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if "=" in line and not line.lstrip().startswith("#"):
+            key, value = line.split("=", 1)
+            props[key.strip()] = value.strip()
+    return props
+
+
+def revision_xml(revision: str) -> str:
+    names = ("major", "minor", "micro")
+    parts = revision.split(".")[:3]
+    return "".join(f"<{n}>{escape(p)}</{n}>" for n, p in zip(names, parts))
+
+
+def type_details(sdk_path: str, props: dict[str, str]) -> str:
+    if sdk_path.startswith("platforms;"):
+        base = "true" if props.get("AndroidVersion.IsBaseSdk", "true") == "true" else "false"
+        return (
+            f'<type-details {XSI} xsi:type="ns6:platformDetailsType">'
+            f'<api-level>{escape(props["AndroidVersion.ApiLevel"])}</api-level>'
+            f'<codename>{escape(props.get("AndroidVersion.CodeName", ""))}</codename>'
+            f'<extension-level>{escape(props.get("AndroidVersion.ExtensionLevel", "0"))}</extension-level>'
+            f"<base-extension>{base}</base-extension>"
+            f'<layoutlib api="{escape(props.get("Layoutlib.Api", "0"))}"/>'
+            "</type-details>"
+        )
+    return f'<type-details {XSI} xsi:type="ns5:genericDetailsType"/>'
+
+
+def main() -> int:
+    if len(sys.argv) != 4:
+        print(__doc__.strip().splitlines()[0], file=sys.stderr)
+        return 64
+    sdk_root, sdk_path, display = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+    package_dir = sdk_root / sdk_path.replace(";", "/")
+    props = read_properties(package_dir / "source.properties")
+    xml = (
+        HEADER
+        + f'<localPackage path="{escape(sdk_path)}" obsolete="false">'
+        + type_details(sdk_path, props)
+        + f"<revision>{revision_xml(props['Pkg.Revision'])}</revision>"
+        + f"<display-name>{escape(display)}</display-name>"
+        + "</localPackage></ns2:repository>\n"
+    )
+    (package_dir / "package.xml").write_text(xml, encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

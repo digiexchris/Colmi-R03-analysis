@@ -1,0 +1,22 @@
+#!/bin/bash
+# run-tests <suite>: run .devcontainer/tests/<suite>.bats inside the image it tests.
+# Suites: base, ci, dev (image self-tests) and hardware (dev image, needs devices).
+set -euo pipefail
+
+ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)
+DC="$ROOT/.devcontainer"
+suite=${1:?usage: run-tests base|ci|dev|hardware}
+shift
+
+files=("$DC/tests/$suite.bats")
+case "$suite" in
+    base) service=base ;;
+    ci) service=ci; files+=("$DC/tests/update-pins.bats") ;;
+    dev|hardware) service=dev ;;
+    *) echo "run-tests: unknown suite '$suite'" >&2; exit 64 ;;
+esac
+
+"$ROOT/dev" env
+exec docker compose -f "$DC/compose.yaml" --project-directory "$DC" \
+    run --rm --no-deps "$service" \
+    bats --print-output-on-failure "${files[@]}" "$@"

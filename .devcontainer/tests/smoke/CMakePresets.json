@@ -1,0 +1,39 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 28, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "$env{SMOKE_BUILD_ROOT}/${presetName}",
+      "cacheVariables": { "CMAKE_CXX_COMPILER_LAUNCHER": "ccache", "CMAKE_C_COMPILER_LAUNCHER": "ccache" }
+    },
+    {
+      "name": "host",
+      "hidden": true,
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    },
+    { "name": "host-gcc", "inherits": "host", "cacheVariables": { "CMAKE_C_COMPILER": "gcc", "CMAKE_CXX_COMPILER": "g++" } },
+    { "name": "host-clang", "inherits": "host", "cacheVariables": { "CMAKE_C_COMPILER": "clang", "CMAKE_CXX_COMPILER": "clang++" } },
+    { "name": "fw-gcc", "inherits": "base", "toolchainFile": "${sourceDir}/cmake/arm-gnu.cmake", "cacheVariables": { "CMAKE_BUILD_TYPE": "MinSizeRel" } },
+    { "name": "fw-atfe", "inherits": "base", "toolchainFile": "${sourceDir}/cmake/atfe.cmake", "cacheVariables": { "CMAKE_BUILD_TYPE": "MinSizeRel" } },
+    { "name": "seeded", "inherits": "base", "cacheVariables": { "CMAKE_CXX_COMPILER": "clang++", "SMOKE_SEEDED": "ON" } }
+  ],
+  "buildPresets": [
+    { "name": "host-gcc", "configurePreset": "host-gcc" },
+    { "name": "host-clang", "configurePreset": "host-clang" },
+    { "name": "fw-gcc", "configurePreset": "fw-gcc" },
+    { "name": "fw-atfe", "configurePreset": "fw-atfe" },
+    { "name": "seeded", "configurePreset": "seeded" }
+  ],
+  "testPresets": [
+    { "name": "host-gcc", "configurePreset": "host-gcc", "output": { "outputOnFailure": true } },
+    { "name": "host-clang", "configurePreset": "host-clang", "output": { "outputOnFailure": true } }
+  ]
+}

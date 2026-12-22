@@ -1,0 +1,447 @@
+#!/usr/bin/env python3
+"""update-pins: check or bump the tool pins in .devcontainer/pins.env.
+
+usage: tools/update-pins [--check] [--pins FILE] [--from-fixture FILE] [TOOL...]
+
+  --check          report current and latest versions; change nothing.
+                   Exit 1 if any pin is out of date.
+  TOOL...          only these tools (default: all). Names: see --list.
+  --pins FILE      pins file to read and rewrite (default: .devcontainer/pins.env)
+  --from-fixture   answer every network request from a JSON fixture (tests)
+
+Without --check it rewrites the out-of-date pins in place: version, URL and
+SHA-256 (from upstream's published checksum, or downloaded and hashed). Lines
+it can't resolve are left untouched and listed; the exit status is then 2.
+Standard library only, so it runs on the host or in the ci image.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Callable
+
+ROOT = Path(__file__).resolve().parent.parent
+USER_AGENT = "update-pins (FOSSRing dev container)"
+
+
+# --- Network, or a fixture standing in for it ---------------------------------
+
+class Net:
+    """Live network access. Every request goes through these four methods."""
+
+    def _open(self, url: str, method: str = "GET", headers: dict | None = None):
+        req = urllib.request.Request(url, method=method,
+                                     headers={"User-Agent": USER_AGENT, **(headers or {})})
+        return urllib.request.urlopen(req, timeout=60)
+
+    def text(self, url: str, headers: dict | None = None) -> str:
+        with self._open(url, headers=headers) as r:
+            return r.read().decode()
+
+    def json(self, url: str, headers: dict | None = None):
+        return json.loads(self.text(url, headers))
+
+    def exists(self, url: str) -> bool:
+        try:
+            with self._open(url, method="HEAD"):
+                return True
+        except Exception:
+            return False
+
+    def header(self, url: str, name: str, headers: dict | None = None) -> str:
+        with self._open(url, method="HEAD", headers=headers) as r:
+            return r.headers[name]
+
+    def sha256(self, url: str, sha1: str | None = None) -> str:
+        """Downloads url and returns its SHA-256, checking sha1 if given."""
+        h256, h1 = hashlib.sha256(), hashlib.sha1()
+        with self._open(url) as r:
+            while chunk := r.read(1 << 20):
+                h256.update(chunk)
+                h1.update(chunk)
+        if sha1 and h1.hexdigest() != sha1:
+            raise ValueError(f"SHA-1 mismatch for {url}")
+        return h256.hexdigest()
+
+    def now(self) -> datetime:
+        return datetime.now(timezone.utc)
+
+
+class Fixture(Net):
+    """Answers from a JSON file: {"responses": {url: json or text},
+    "missing": [url...], "hashes": {url: {"sha256": .., "sha1": ..}},
+    "headers": {url: {name: value}}, "now": ISO time}."""
+
+    def __init__(self, path: Path):
+        self.d = json.loads(path.read_text())
+
+    def _get(self, url: str):
+        if url not in self.d["responses"]:
+            raise LookupError(f"no fixture response for {url}")
+        return self.d["responses"][url]
+
+    def text(self, url, headers=None):
+        v = self._get(url)
+        return v if isinstance(v, str) else json.dumps(v)
+
+    def json(self, url, headers=None):
+        v = self._get(url)
+        return json.loads(v) if isinstance(v, str) else v
+
+    def exists(self, url):
+        return url in self.d["responses"] or url in self.d.get("hashes", {})
+
+    def header(self, url, name, headers=None):
+        return self.d["headers"][url][name]
+
+    def sha256(self, url, sha1=None):
+        h = self.d["hashes"][url]
+        if sha1 and h.get("sha1") != sha1:
+            raise ValueError(f"SHA-1 mismatch for {url}")
+        return h["sha256"]
+
+    def now(self):
+        return datetime.fromisoformat(self.d["now"])
+
+
+# --- Resolvers: each returns the pin lines for the newest version -------------
+
+@dataclass
+class Result:
+    version: str                       # what --check shows as "latest"
+    values: dict[str, str]             # pins.env keys -> new values
+    note: str = ""                     # shown when the pin can't be rewritten
+
+
+@dataclass
+class Tool:
+    name: str
+    version_key: str                   # key whose value is compared
+    keys: list[str]                    # every key this tool owns
+    resolve: Callable[[Net, dict], Result]
+    rewritable: bool = True
+    always_newer: bool = False         # versions aren't ordered (hashes, digests)
+
+
+def vtuple(v: str) -> tuple:
+    return tuple(int(x) for x in re.findall(r"\d+", v))
+
+
+def gh_latest(net: Net, repo: str, tag_re: str = r".*") -> dict:
+    """The newest full release (no draft or prerelease) whose tag matches
+    tag_re. Some repos publish several products, so 'latest' isn't enough."""
+    rels = net.json(f"https://api.github.com/repos/{repo}/releases?per_page=100")
+    rels = [r for r in rels if not r["draft"] and not r["prerelease"]
+            and re.fullmatch(tag_re, r["tag_name"])]
+    if not rels:
+        raise LookupError(f"no release of {repo} with a tag matching {tag_re}")
+    return max(rels, key=lambda r: vtuple(r["tag_name"]))
+
+
+def gh_asset(net: Net, rel: dict, pattern: str) -> tuple[str, str]:
+    """URL and SHA-256 of the release asset whose name matches pattern."""
+    for a in rel["assets"]:
+        if re.fullmatch(pattern, a["name"]):
+            url = a["browser_download_url"]
+            digest = a.get("digest") or ""
+            sha = digest.removeprefix("sha256:") if digest.startswith("sha256:") else net.sha256(url)
+            return url, sha
+    raise LookupError(f"no asset matching {pattern} in {rel['tag_name']}")
+
+
+def gh_simple(repo: str, tag_re: str, asset: str, prefix: str) -> Callable:
+    """A tool released on GitHub: tag_re captures the version; asset is a
+    regex with {v} for the version."""
+    def resolve(net: Net, pins: dict) -> Result:
+        rel = gh_latest(net, repo, tag_re)
+        v = re.fullmatch(tag_re, rel["tag_name"]).group(1)
+        url, sha = gh_asset(net, rel, asset.format(v=re.escape(v)))
+        return Result(v, {f"{prefix}_VERSION": v, f"{prefix}_URL": url, f"{prefix}_SHA256": sha})
+    return resolve
+
+
+def resolve_ubuntu(net: Net, pins: dict) -> Result:
+    tok = net.json("https://auth.docker.io/token?service=registry.docker.io"
+                   "&scope=repository:library/ubuntu:pull")["token"]
+    digest = net.header(
+        "https://registry-1.docker.io/v2/library/ubuntu/manifests/26.04", "Docker-Content-Digest",
+        {"Authorization": f"Bearer {tok}",
+         "Accept": "application/vnd.oci.image.index.v1+json,"
+                   "application/vnd.docker.distribution.manifest.list.v2+json"})
+    snapshot = net.now().strftime("%Y%m%dT000000Z")
+    return Result(digest, {"UBUNTU_DIGEST": digest, "UBUNTU_SNAPSHOT": snapshot})
+
+
+def resolve_arm_gnu(net: Net, pins: dict) -> Result:
+    # Arm's download page refuses scripts, so probe the next possible versions
+    # (MAJOR.MINOR.relN) for a published .sha256asc and take the newest.
+    base = "https://developer.arm.com/-/media/Files/downloads/gnu/{v}/binrel/" \
+           "arm-gnu-toolchain-{v}-x86_64-arm-none-eabi.tar.xz"
+    major, minor, rel = vtuple(pins["ARM_GNU_VERSION"])
+    best = pins["ARM_GNU_VERSION"]
+    while True:
+        for cand in (f"{major}.{minor}.rel{rel + 1}", f"{major}.{minor + 1}.rel1",
+                     f"{major + 1}.1.rel1", f"{major + 1}.2.rel1"):
+            if net.exists(base.format(v=cand) + ".sha256asc"):
+                best = cand
+                major, minor, rel = vtuple(cand)
+                break
+        else:
+            break
+    url = base.format(v=best)
+    sha = net.text(url + ".sha256asc").split()[0]
+    return Result(best, {"ARM_GNU_VERSION": best, "ARM_GNU_URL": url, "ARM_GNU_SHA256": sha})
+
+
+def resolve_codeql(net: Net, pins: dict) -> Result:
+    # The CodeQL CLI version is the one the coding-standards release supports.
+    rel = gh_latest(net, "github/codeql-coding-standards", r"v[\d.]+")
+    cs = rel["tag_name"].removeprefix("v")
+    cs_url, cs_sha = gh_asset(net, rel, r"coding-standards-codeql-packs\.zip")
+    cfg = net.json("https://raw.githubusercontent.com/github/codeql-coding-standards/"
+                   f"{rel['tag_name']}/supported_codeql_configs.json")
+    cli = cfg["supported_environment"][0]["codeql_cli"]
+    bundle = net.json("https://api.github.com/repos/github/codeql-action/releases/tags/"
+                      f"codeql-bundle-v{cli}")
+    url, sha = gh_asset(net, bundle, r"codeql-bundle-linux64\.tar\.zst")
+    return Result(cs, {"CODEQL_VERSION": cli, "CODEQL_URL": url, "CODEQL_SHA256": sha,
+                       "CODEQL_CS_VERSION": cs, "CODEQL_CS_URL": cs_url, "CODEQL_CS_SHA256": cs_sha})
+
+
+ANDROID_REPO = "https://dl.google.com/android/repository/"
+
+
+def android_latest(net: Net, prefix: str, name_re: str = r".*") -> tuple[str, str, str, str]:
+    """Newest stable package whose path is prefix or prefix;NAME with NAME
+    matching name_re: (path, revision, archive URL, SHA-256). Stable means
+    the stable channel and no preview revision."""
+    root = ET.fromstring(net.text(ANDROID_REPO + "repository2-3.xml"))
+    channels = {c.get("id"): c.text for c in root.findall("channel")}
+    best = None
+    for p in root.findall("remotePackage"):
+        path = p.get("path")
+        if not (path == prefix or (path.startswith(prefix + ";")
+                                   and re.fullmatch(name_re, path.split(";", 1)[1]))):
+            continue
+        ref = p.find("channelRef")
+        if ref is not None and channels.get(ref.get("ref")) != "stable":
+            continue
+        r = p.find("revision")
+        if r.find("preview") is not None:
+            continue
+        rev = ".".join(r.find(k).text for k in ("major", "minor", "micro") if r.find(k) is not None)
+        for a in p.iter("archive"):
+            os_ = a.find("host-os")
+            if os_ is not None and os_.text != "linux":
+                continue
+            comp = a.find("complete")
+            url = comp.find("url").text
+            sha1 = comp.find("checksum").text
+            key = (vtuple(path.split(";")[1]) if ";" in path else (), vtuple(rev))
+            if best is None or key > best[0]:
+                best = (key, path, rev, ANDROID_REPO + url, sha1)
+    if best is None:
+        raise LookupError(f"no stable Android package {prefix}")
+    _, path, rev, url, sha1 = best
+    return path, rev, url, net.sha256(url, sha1)
+
+
+def android(prefix: str, name_re: str, key: str) -> Callable:
+    """A versioned SDK package; the pin is the NAME part of prefix;NAME."""
+    def resolve(net: Net, pins: dict) -> Result:
+        path, rev, url, sha = android_latest(net, prefix, name_re)
+        v = path.split(";", 1)[1]
+        return Result(v, {key: v, f"{key}_URL": url, f"{key}_SHA256": sha})
+    return resolve
+
+
+def resolve_platform_tools(net: Net, pins: dict) -> Result:
+    _, rev, url, sha = android_latest(net, "platform-tools")
+    return Result(rev, {"ANDROID_PLATFORM_TOOLS_VERSION": rev,
+                        "ANDROID_PLATFORM_TOOLS_URL": url, "ANDROID_PLATFORM_TOOLS_SHA256": sha})
+
+
+def resolve_gradle(net: Net, pins: dict) -> Result:
+    cur = net.json("https://services.gradle.org/versions/current")
+    sha = net.text(cur["checksumUrl"]).split()[0]
+    return Result(cur["version"], {"GRADLE_VERSION": cur["version"],
+                                   "GRADLE_URL": cur["downloadUrl"], "GRADLE_SHA256": sha})
+
+
+def resolve_openocd(net: Net, pins: dict) -> Result:
+    sha = net.json("https://api.github.com/repos/openocd-org/openocd/commits/master")["sha"]
+    return Result(sha, {"OPENOCD_COMMIT": sha})
+
+
+def resolve_probe_rs(net: Net, pins: dict) -> Result:
+    rel = gh_latest(net, "probe-rs/probe-rs", r"v[\d.]+")
+    v = rel["tag_name"].removeprefix("v")
+    url, sha = gh_asset(net, rel, r"probe-rs-tools-x86_64-unknown-linux-gnu\.tar\.xz")
+    tg_url, tg_sha = gh_asset(net, rel, r"target-gen-x86_64-unknown-linux-gnu\.tar\.xz")
+    return Result(v, {"PROBE_RS_VERSION": v, "PROBE_RS_URL": url, "PROBE_RS_SHA256": sha,
+                      "TARGET_GEN_URL": tg_url, "TARGET_GEN_SHA256": tg_sha})
+
+
+def resolve_pyocd(net: Net, pins: dict) -> Result:
+    v = net.json("https://pypi.org/pypi/pyocd/json")["info"]["version"]
+    return Result(v, {"PYOCD_VERSION": v},
+                  note="also regenerate .devcontainer/requirements-pyocd.txt with hashes "
+                       "(see Development.md, 'Updating pins'), then set PYOCD_VERSION")
+
+
+def resolve_claude(net: Net, pins: dict) -> Result:
+    # The stable channel, not "latest": a pinned tool should be a settled release.
+    base = "https://downloads.claude.ai/claude-code-releases/"
+    v = net.text(base + "stable").strip()
+    sha = net.json(f"{base}{v}/manifest.json")["platforms"]["linux-x64"]["checksum"]
+    return Result(v, {"CLAUDE_CODE_VERSION": v, "CLAUDE_CODE_URL": f"{base}{v}/linux-x64/claude",
+                      "CLAUDE_CODE_SHA256": sha})
+
+
+def three(prefix: str) -> list[str]:
+    return [f"{prefix}_VERSION", f"{prefix}_URL", f"{prefix}_SHA256"]
+
+
+TOOLS = [
+    Tool("ubuntu", "UBUNTU_DIGEST", ["UBUNTU_DIGEST", "UBUNTU_SNAPSHOT"], resolve_ubuntu,
+         always_newer=True),
+    Tool("arm-gnu", "ARM_GNU_VERSION", three("ARM_GNU"), resolve_arm_gnu),
+    Tool("atfe", "ATFE_VERSION", three("ATFE"),
+         gh_simple("arm/arm-toolchain", r"release-([\d.]+)-ATfE", r"ATfE-{v}-Linux-x86_64\.tar\.xz", "ATFE")),
+    Tool("envy-ast", "ENVY_AST_VERSION", three("ENVY_AST"),
+         gh_simple("ragjarik/envy-ast", r"v([\d.]+)", r"envy-ast-{v}-linux-x64\.tar\.gz", "ENVY_AST")),
+    Tool("codeql", "CODEQL_CS_VERSION", three("CODEQL") + three("CODEQL_CS"), resolve_codeql),
+    Tool("android-platform-tools", "ANDROID_PLATFORM_TOOLS_VERSION", three("ANDROID_PLATFORM_TOOLS"),
+         resolve_platform_tools),
+    Tool("android-platform", "ANDROID_PLATFORM",
+         ["ANDROID_PLATFORM", "ANDROID_PLATFORM_URL", "ANDROID_PLATFORM_SHA256"],
+         android("platforms", r"android-\d+(\.\d+)?", "ANDROID_PLATFORM")),
+    Tool("android-build-tools", "ANDROID_BUILD_TOOLS",
+         ["ANDROID_BUILD_TOOLS", "ANDROID_BUILD_TOOLS_URL", "ANDROID_BUILD_TOOLS_SHA256"],
+         android("build-tools", r"[\d.]+", "ANDROID_BUILD_TOOLS")),
+    Tool("android-ndk", "ANDROID_NDK", ["ANDROID_NDK", "ANDROID_NDK_URL", "ANDROID_NDK_SHA256"],
+         android("ndk", r"[\d.]+", "ANDROID_NDK")),
+    Tool("gradle", "GRADLE_VERSION", three("GRADLE"), resolve_gradle),
+    Tool("openocd", "OPENOCD_COMMIT", ["OPENOCD_COMMIT"], resolve_openocd, always_newer=True),
+    Tool("probe-rs", "PROBE_RS_VERSION",
+         three("PROBE_RS") + ["TARGET_GEN_URL", "TARGET_GEN_SHA256"], resolve_probe_rs),
+    Tool("pyocd", "PYOCD_VERSION", ["PYOCD_VERSION"], resolve_pyocd, rewritable=False),
+    Tool("ghidra", "GHIDRA_VERSION", three("GHIDRA"),
+         gh_simple("NationalSecurityAgency/ghidra", r"Ghidra_([\d.]+)_build",
+                   r"ghidra_{v}_PUBLIC_\d+\.zip", "GHIDRA")),
+    Tool("scrcpy", "SCRCPY_VERSION", three("SCRCPY"),
+         gh_simple("Genymobile/scrcpy", r"v([\d.]+)", r"scrcpy-linux-x86_64-v{v}\.tar\.gz", "SCRCPY")),
+    Tool("claude-code", "CLAUDE_CODE_VERSION", three("CLAUDE_CODE"), resolve_claude),
+]
+
+
+# --- pins.env ----------------------------------------------------------------
+
+def read_pins(path: Path) -> dict[str, str]:
+    pins = {}
+    for line in path.read_text().splitlines():
+        if m := re.fullmatch(r"([A-Z0-9_]+)=(.*)", line):
+            pins[m.group(1)] = m.group(2)
+    return pins
+
+
+def write_pins(path: Path, changes: dict[str, str]) -> None:
+    """Replaces the values of the given keys in place; everything else,
+    comments and order included, stays byte for byte."""
+    out = []
+    for line in path.read_text().splitlines(keepends=True):
+        m = re.match(r"([A-Z0-9_]+)=", line)
+        if m and m.group(1) in changes:
+            line = f"{m.group(1)}={changes[m.group(1)]}\n"
+        out.append(line)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text("".join(out))
+    tmp.replace(path)  # atomic: a crash leaves the old file, never half of one
+
+
+def is_outdated(tool: Tool, current: str, latest: str) -> bool:
+    """Unordered pins (digests, commits) are out of date when they differ;
+    versions only when upstream's is newer, so a pin never moves back."""
+    if tool.always_newer:
+        return latest != current
+    return vtuple(latest) > vtuple(current)
+
+
+def short(v: str) -> str:
+    """A digest or commit cut to a readable length for the table."""
+    v = v.removeprefix("sha256:")
+    return v[:12] if re.fullmatch(r"[0-9a-f]{20,}", v) else v
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--pins", type=Path, default=ROOT / ".devcontainer" / "pins.env")
+    ap.add_argument("--from-fixture", type=Path)
+    ap.add_argument("--list", action="store_true", help="list tool names")
+    ap.add_argument("tools", nargs="*")
+    args = ap.parse_args(argv)
+
+    if args.list:
+        print("\n".join(t.name for t in TOOLS))
+        return 0
+    by_name = {t.name: t for t in TOOLS}
+    unknown = [n for n in args.tools if n not in by_name]
+    if unknown:
+        print(f"update-pins: unknown tool(s): {', '.join(unknown)} (see --list)", file=sys.stderr)
+        return 64
+    selected = [by_name[n] for n in args.tools] or TOOLS
+    net = Fixture(args.from_fixture) if args.from_fixture else Net()
+    pins = read_pins(args.pins)
+
+    outdated, failed, manual, changes = [], [], [], {}
+    print(f"{'tool':24} {'current':16} {'latest':16} status")
+    for t in selected:
+        current = pins.get(t.version_key, "")
+        shown = short(current)
+        try:
+            r = t.resolve(net, pins)
+            missing = [k for k in t.keys if k not in pins]
+            stray = [k for k in r.values if k not in t.keys]
+            if missing or stray:
+                raise LookupError(f"pins file and resolver disagree (missing {missing}, unexpected {stray})")
+        except Exception as e:  # report and leave this tool's lines alone
+            failed.append(f"{t.name}: {e}")
+            print(f"{t.name:24} {shown:16} {'?':16} unresolved")
+            continue
+        old = is_outdated(t, current, r.version)
+        latest = short(r.version)
+        status = "out of date" if old else "up to date"
+        if old and not t.rewritable:
+            status += " (manual)"
+        print(f"{t.name:24} {shown:16} {latest[:16]:16} {status}")
+        if not old:
+            continue
+        outdated.append(t.name)
+        if t.rewritable:
+            changes.update(r.values)
+        else:
+            manual.append(f"{t.name}: {r.note}")
+
+    for m in manual:
+        print(f"  ! manual: {m}")
+    for f in failed:
+        print(f"  ! unresolved, left unchanged: {f}")
+    if args.check:
+        return 2 if failed else (1 if outdated else 0)
+    if changes:
+        write_pins(args.pins, changes)
+        print(f"updated {len(changes)} line(s) in {args.pins}")
+    return 2 if failed or manual else 0
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

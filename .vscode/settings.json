@@ -1,0 +1,10 @@
+// Project settings. They apply on the host and inside the dev container.
+// The three dev.containers.* credential settings are machine-scoped, so VS Code
+// ignores them here: they go in your user settings (Development.md, "VS Code").
+{
+  // Stop VS Code's git extension from answering git's password prompts, in
+  // terminals and in Source Control, from your GitHub sign-in. No git
+  // credentials may reach the dev container (Development.md, "Git and credentials").
+  "git.terminalAuthentication": false,
+  "github.gitAuthentication": false
+}

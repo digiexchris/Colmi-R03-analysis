@@ -1,0 +1,24 @@
+#!/bin/bash
+# fetch <url> <sha256> <out>: download a file and verify its SHA-256.
+# Exits non-zero, deletes the file and names it if the checksum does not match.
+set -euo pipefail
+
+if [[ $# -ne 3 ]]; then
+    echo "usage: fetch <url> <sha256> <out>" >&2
+    exit 64
+fi
+url=$1
+sha=$2
+out=$3
+
+if [[ ! $sha =~ ^[0-9a-f]{64}$ ]]; then
+    echo "fetch: invalid SHA-256 for $(basename "$url"): '$sha'" >&2
+    exit 65
+fi
+
+curl --fail --silent --show-error --location --retry 3 --output "$out" "$url"
+if ! echo "$sha  $out" | sha256sum --check --quiet --status -; then
+    echo "fetch: SHA-256 mismatch for $(basename "$url"): expected $sha, got $(sha256sum "$out" | cut -d' ' -f1)" >&2
+    rm -f "$out"
+    exit 1
+fi
