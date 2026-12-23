@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Match functions between two builds of a firmware, from fingerprint files
+written by ghidra_scripts/ExportFunctionFingerprints.java.
+
+usage: match-functions OLD.tsv NEW.tsv OUT.tsv
+
+Methods, in order, each only accepting one-to-one matches:
+  exact     same address-free fingerprint, unique in both files
+  callee    the only unmatched callee of two matched functions
+  caller    the only unmatched caller of two matched functions
+  order     same position in a gap between matched neighbours, where the
+            gap holds the same number of functions in both builds and the
+            sizes differ by at most a quarter
+
+OUT.tsv lists old entry, old name, new entry, method, and "same" or
+"changed" (whether the fingerprints are equal). Functions below 0x20000
+(the chip ROM, identical in both) are left out.
+"""
+import csv
+import sys
+
+ROM_END = 0x20000
+
+
+def load(path):
+    funcs = {}
+    with open(path, newline="") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            a = int(row["entry"], 16)
+            if a < ROM_END:
+                continue
+            row["callees"] = [int(c, 16) for c in row["callees"].split(",") if c]
+            row["size"] = int(row["size"])
+            funcs[a] = row
+    return funcs
+
+
+def callers_of(funcs):
+    callers = {a: [] for a in funcs}
+    for a, r in funcs.items():
+        for c in r["callees"]:
+            if c in callers:
+                callers[c].append(a)
+    return callers
+
+
+def main():
+    if len(sys.argv) != 4:
+        sys.exit(__doc__)
+    old, new = load(sys.argv[1]), load(sys.argv[2])
+    match, method = {}, {}
+
+    def add(a, b, how):
+        if a in match or b in set(match.values()):
+            return False
+        match[a] = b
+        method[a] = how
+        return True
+
+    by_fp_old, by_fp_new = {}, {}
+    for a, r in old.items():
+        by_fp_old.setdefault(r["fingerprint"], []).append(a)
+    for b, r in new.items():
+        by_fp_new.setdefault(r["fingerprint"], []).append(b)
+    for fp, olds in by_fp_old.items():
+        news = by_fp_new.get(fp, [])
+        if len(olds) == 1 and len(news) == 1 and old[olds[0]]["ninsn"] != "0":
+            add(olds[0], news[0], "exact")
+
+    callers_old, callers_new = callers_of(old), callers_of(new)
+    changed = True
+    while changed:
+        changed = False
+        matched_new = set(match.values())
+        for a, b in list(match.items()):
+            for rel, src_o, src_n in (("callee", old[a]["callees"], new[b]["callees"]),
+                                      ("caller", callers_old[a], callers_new[b])):
+                uo = [x for x in src_o if x in old and x not in match]
+                un = [y for y in src_n if y in new and y not in matched_new]
+                if len(uo) == 1 and len(un) == 1 and add(uo[0], un[0], rel):
+                    matched_new.add(un[0])
+                    changed = True
+
+        # positional matches inside gaps between matched neighbours
+        anchors = sorted(match.items())
+        matched_new = set(match.values())
+        olist, nlist = sorted(old), sorted(new)
+        for (a0, b0), (a1, b1) in zip(anchors, anchors[1:]):
+            if b1 <= b0:
+                continue
+            go = [x for x in olist if a0 < x < a1 and x not in match]
+            gn = [y for y in nlist if b0 < y < b1 and y not in matched_new]
+            if go and len(go) == len(gn):
+                for x, y in zip(go, gn):
+                    so, sn = old[x]["size"], new[y]["size"]
+                    if abs(so - sn) <= max(so, sn) // 4 and add(x, y, "order"):
+                        matched_new.add(y)
+                        changed = True
+
+    with open(sys.argv[3], "w", newline="") as f:
+        w = csv.writer(f, delimiter="\t", lineterminator="\n")
+        w.writerow(["old_entry", "old_name", "old_source", "new_entry", "method", "body"])
+        for a in sorted(match):
+            b = match[a]
+            same = "same" if old[a]["fingerprint"] == new[b]["fingerprint"] else "changed"
+            w.writerow([f"{a:08x}", old[a]["name"], old[a]["source"], f"{b:08x}", method[a], same])
+
+    counts = {}
+    for m in method.values():
+        counts[m] = counts.get(m, 0) + 1
+    unmatched_old = [a for a in old if a not in match]
+    matched_new = set(match.values())
+    unmatched_new = [b for b in new if b not in matched_new]
+    print(f"old {len(old)}, new {len(new)}, matched {len(match)} {counts}")
+    print(f"unmatched old {len(unmatched_old)}, unmatched new {len(unmatched_new)}")
+    named_lost = [old[a]["name"] for a in unmatched_old if old[a]["source"] == "USER_DEFINED"]
+    print(f"named old functions without a match: {len(named_lost)}")
+    for n in sorted(named_lost):
+        print("  ", n)
+
+
+if __name__ == "__main__":
+    main()

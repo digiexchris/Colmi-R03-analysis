@@ -247,6 +247,7 @@ ENV PATH=/opt/openocd/bin:/opt/pyocd/bin:/opt/probe-rs/bin:$PATH
 # Reverse engineering and phone tools, plus what GUIs need to show on the host
 # desktop through X11/XWayland. openjdk-25-jdk adds the GUI libraries to the
 # same JDK 25 the ci stage installed, for Ghidra (which requires 25).
+# poppler-utils (pdftotext, pdfinfo, pdfimages) reads the vendor datasheets.
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked <<EOF2
 set -eux
@@ -255,6 +256,7 @@ apt-get install -y --no-install-recommends \
     openjdk-25-jdk \
     sigrok-cli pulseview sigrok-firmware-fx2lafw \
     wireshark tshark \
+    poppler-utils \
     xvfb xauth x11-utils libxtst6 libxi6 libxrender1 libgl1 libegl1 \
     fonts-dejavu-core fontconfig
 EOF2

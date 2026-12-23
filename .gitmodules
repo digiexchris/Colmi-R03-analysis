@@ -2,3 +2,15 @@
 	path = references/ATC_RF03_Ring
 	url = https://github.com/atc1441/ATC_RF03_Ring.git
 	shallow = true
+[submodule "references/Gadgetbridge"]
+	path = references/Gadgetbridge
+	url = https://codeberg.org/Freeyourgadget/Gadgetbridge.git
+	shallow = true
+[submodule "references/Espruino"]
+	path = references/Espruino
+	url = https://github.com/espruino/Espruino.git
+	shallow = true
+[submodule "references/bx3-sdk"]
+	path = references/bx3-sdk
+	url = https://github.com/osresearch/bx3-sdk.git
+	shallow = true

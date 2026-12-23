@@ -7,7 +7,7 @@ All tools run in containers. The host needs only Docker, two udev rules files an
 | Image | What it has | Used by |
 | --- | --- | --- |
 | `ci` | Arm GNU and ATfE firmware compilers, host GCC and Clang, CMake and Ninja, GoogleTest, gcovr, clang-tidy, Cppcheck, envy-ast, CodeQL with the MISRA C++:2023 packs, the Android SDK, NDK and Gradle (command line), JDK 25 | Local CI, `misra-verify` |
-| `dev` | Everything in `ci`, plus OpenOCD, pyOCD, probe-rs, `gdb-multiarch`, Ghidra with GhidraMCP, PulseView and sigrok, Wireshark, `adb`, scrcpy and Claude Code | VS Code, terminals, Claude Code |
+| `dev` | Everything in `ci`, plus OpenOCD, pyOCD, probe-rs, `gdb-multiarch`, Ghidra with GhidraMCP, PulseView and sigrok, Wireshark, `poppler-utils` (`pdftotext` for datasheets), `adb`, scrcpy and Claude Code | VS Code, terminals, Claude Code |
 
 Both come from one Dockerfile, so they have the same toolchains. Every version is pinned in [.devcontainer/pins.env](.devcontainer/pins.env).
 
@@ -118,7 +118,7 @@ cd FOSSRing
 ./dev test base && ./dev test ci && ./dev test dev && ./dev test wrapper
 ```
 
-If you cloned without `--recurse-submodules`, run `git submodule update --init` for `references/ATC_RF03_Ring`.
+If you cloned without `--recurse-submodules`, run `git submodule update --init` for the reference submodules: `references/ATC_RF03_Ring`, `references/Gadgetbridge` and `references/Espruino` (all shallow, each pinned to one commit; see CLAUDE.md, "References").
 
 **Build time and size**, measured on this machine on 2026-12-21 with `--no-cache` (apt's download cache still warm):
 
@@ -194,7 +194,7 @@ How that is enforced:
 
 The tools, in order of use:
 
-- **pyOCD**, the main flasher. It can load the CMSIS flash algorithms that come with the BlueX SDK: `tools/bluex/prog_tool_v2/BlueX/APOLLO_00_1V8.FLM` and `APOLLO_00_3V3.FLM`, inside the split SDK3 v3.3.6 archive in `references/ATC_RF03_Ring/SDKs/SDK3_3.3.6/` (`mkdir -p /tmp/sdk3 && cat SDK3-*.tar.* | tar -x -C /tmp/sdk3`, so the submodule stays clean). Defining the RF03 as a pyOCD target from them is phase 1 work.
+- **pyOCD**, the main flasher. It can load the CMSIS flash algorithms that come with the BlueX SDK: `tools/bluex/prog_tool_v2/BlueX/APOLLO_00_1V8.FLM` and `APOLLO_00_3V3.FLM`, in the `references/bx3-sdk` submodule (SDK3 v3.3.6). Defining the RF03 as a pyOCD target from them is phase 1 work.
 - **OpenOCD**, the backup GDB server. It's built with libusb-based hidapi, so CMSIS-DAP v1 works through `/dev/bus/usb`.
 - **probe-rs**, for fast RTT. **CMSIS-DAP v2 probes only** (the Raspberry Pi Debug Probe and Picoprobe): probe-rs reaches v1 (HID) probes only through `/dev/hidraw*`, which the container doesn't get. Use pyOCD or OpenOCD with a v1 probe.
 

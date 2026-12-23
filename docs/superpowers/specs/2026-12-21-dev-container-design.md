@@ -232,4 +232,4 @@ CLAUDE.md links to this document.
 - **Commits:** the owner commits. Work stops for a commit at each major milestone; for this design, that is once both images are built and verified.
 - **CI:** local only.
 - **Licence:** the MIT `LICENSE` names Christopher Chatelain.
-- **Datasheets:** the vendor datasheets are listed in `.gitignore`, and only `docs/datasheets/README.md` is committed.
+- **Datasheets:** the vendor datasheets are listed in `.gitignore`, and only `docs/datasheets/README.md` is committed. (Superseded 2026-12-23 by the owner: verified datasheets are committed in `references/datasheets/`.)

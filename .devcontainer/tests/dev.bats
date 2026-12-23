@@ -119,6 +119,13 @@ setup() {
     [[ "$output" == *"Reset"* ]]
 }
 
+@test "pdftotext extracts the text of a PDF (for datasheets)" {
+    python3 "$DC/tests/fixtures/make_pdf.py" "$BATS_TEST_TMPDIR/sheet.pdf" "FOSSRing poppler check"
+    run pdftotext -layout "$BATS_TEST_TMPDIR/sheet.pdf" -
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"FOSSRing poppler check"* ]]
+}
+
 # --- GUIs start (headless, under Xvfb) ------------------------------------
 # A GUI still running when timeout stops it (exit 124) started without error.
 # Whether it shows on the real desktop is checked by the owner.
