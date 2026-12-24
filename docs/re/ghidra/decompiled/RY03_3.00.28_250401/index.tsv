@@ -1,0 +1,1023 @@
+address	name	file	placed by	bytes
+0x824400	APP_EntryStub	src/system/system.c	name	4
+0x824408	FUN_00824408	src/unsorted/unsorted.c	callers and callees don't agree on a topic	8
+0x824410	FUN_00824410	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
+0x824434	FUN_00824434	src/lib/runtime.c	guess: 1 of 1 callees	8
+0x82443c	FUN_0082443c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
+0x824450	APP_InitData	src/system/system.c	name	32
+0x824470	FUN_00824470	src/unsorted/unsorted.c	callers and callees don't agree on a topic	32
+0x824490	OTA_GetImageEntryAddress	src/ble/ota.c	name	78
+0x824506	FUN_00824506	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
+0x824512	FUN_00824512	src/unsorted/unsorted.c	callers and callees don't agree on a topic	256
+0x824612	FUN_00824612	src/unsorted/unsorted.c	callers and callees don't agree on a topic	82
+0x824664	APP_Entry	src/system/system.c	name	180
+0x8247cc	LIBC_Rand	src/lib/runtime.c	name	52
+0x824804	FUN_00824804	src/unsorted/unsorted.c	callers and callees don't agree on a topic	122
+0x82487e	FUN_0082487e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	26
+0x824898	SYS_PostIoMessage	src/system/system.c	name	84
+0x824904	FUN_00824904	src/unsorted/unsorted.c	callers and callees don't agree on a topic	48
+0x824934	FUN_00824934	src/unsorted/unsorted.c	callers and callees don't agree on a topic	14
+0x824942	FUN_00824942	src/unsorted/unsorted.c	callers and callees don't agree on a topic	42
+0x82496c	FUN_0082496c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	28
+0x824988	FUN_00824988	src/unsorted/unsorted.c	callers and callees don't agree on a topic	52
+0x8249e0	FUN_008249e0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	74
+0x824b86	OTA_ResetSystem	src/ble/ota.c	name	38
+0x824bac	FUN_00824bac	src/unsorted/unsorted.c	callers and callees don't agree on a topic	48
+0x824cdc	OTA_UnlockFlash	src/ble/ota.c	name	50
+0x824d0e	OTA_RestoreFlashProtection	src/ble/ota.c	name	16
+0x824f12	OTA_MarkImageReady	src/ble/ota.c	name	20
+0x824f26	OTA_CheckImageChecksum	src/ble/ota.c	name	94
+0x8250c4	FUN_008250c4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	84
+0x825124	OS_WakeMainTask	src/system/timers.c	name	16
+0x825134	SCHED_MinuteTick	src/health/measurement.c	name	176
+0x8251e4	FUN_008251e4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	44
+0x825210	FUN_00825210	src/unsorted/unsorted.c	callers and callees don't agree on a topic	116
+0x825284	FUN_00825284	src/unsorted/unsorted.c	callers and callees don't agree on a topic	64
+0x8252e8	FUN_008252e8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	56
+0x825320	FUN_00825320	src/unsorted/unsorted.c	callers and callees don't agree on a topic	38
+0x825346	FUN_00825346	src/unsorted/unsorted.c	callers and callees don't agree on a topic	48
+0x825376	MEAS_SendQueueMessage	src/health/measurement.c	name	34
+0x8253a8	MEAS_StopAllActivity	src/health/measurement.c	name	36
+0x8253cc	FUN_008253cc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
+0x8253d8	thunk_FUN_008253cc	src/protocol/qring.c	guess: 1 of 1 callers	2
+0x8253da	BLE_Shutdown	src/ble/ble.c	name	12
+0x8253ee	FUN_008253ee	src/unsorted/unsorted.c	callers and callees don't agree on a topic	112
+0x82545e	LOG_SaveAllPendingData	src/storage/logs.c	name	24
+0x825476	SYS_PowerOffDevice	src/system/system.c	name	100
+0x8254da	FUN_008254da	src/drivers/charger.c	guess: 1 of 1 callers	36
+0x8254fe	SYS_SaveAndReboot	src/system/system.c	name	36
+0x825522	SETTINGS_FactoryReset	src/storage/settings.c	name	68
+0x825566	SYS_OnClockChanged	src/system/system.c	name	8
+0x82556e	STATE_GetPhoneType	src/storage/settings.c	name	6
+0x825574	STATE_SetPhoneType	src/storage/settings.c	name	6
+0x82557a	SETTINGS_IsAutoHeartRateEnabled	src/storage/settings.c	name	12
+0x825586	SETTINGS_SetAutoHeartRateEnabled	src/storage/settings.c	name	28
+0x8255a2	SETTINGS_SetAutoSpo2Enabled	src/storage/settings.c	name	34
+0x8255c4	SETTINGS_IsAutoSpo2Enabled	src/storage/settings.c	name	12
+0x8255d0	SETTINGS_IsAutoStressEnabled	src/storage/settings.c	name	12
+0x8255dc	SETTINGS_SetAutoStressEnabled	src/storage/settings.c	name	18
+0x8255ee	SETTINGS_HasTimeBeenSynced	src/storage/settings.c	name	10
+0x8255f8	SETTINGS_MarkTimeSynced	src/storage/settings.c	name	22
+0x825614	SETTINGS_StoreTimeSyncStamp	src/storage/settings.c	name	6
+0x82561a	SETTINGS_SetImperialUnits	src/storage/settings.c	name	32
+0x82563a	SETTINGS_IsImperialUnits	src/storage/settings.c	name	10
+0x825644	SETTINGS_StoreUserProfile	src/storage/settings.c	name	30
+0x825662	SETTINGS_GetStepGoal	src/storage/settings.c	name	6
+0x825668	SETTINGS_GetCalorieGoal	src/storage/settings.c	name	6
+0x82566e	SETTINGS_GetDistanceGoal	src/storage/settings.c	name	6
+0x825674	SETTINGS_SetUserGoals	src/storage/settings.c	name	36
+0x825698	SETTINGS_SetMinuteGoals	src/storage/settings.c	name	28
+0x8256b4	SETTINGS_IsAutoHrvEnabled	src/storage/settings.c	name	12
+0x8256c0	SETTINGS_SetAutoHrvEnabled	src/storage/settings.c	name	18
+0x8256d2	SETTINGS_GetCommand19Mode	src/storage/settings.c	name	12
+0x8256de	SETTINGS_SetCommand19Mode	src/storage/settings.c	name	8
+0x825708	TIME_StartMinuteAlarm	src/system/time.c	name	80
+0x825758	FUN_00825758	src/unsorted/unsorted.c	callers and callees don't agree on a topic	54
+0x82578e	FUN_0082578e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	106
+0x8257f8	STATE_ClearFirstSetTime	src/storage/settings.c	name	8
+0x825800	STATE_StoreFirstTimeSync	src/storage/settings.c	name	14
+0x82580e	TIME_GetSecondsSince2000	src/system/time.c	name	62
+0x82584c	TIME_GetMilliseconds	src/system/time.c	name	36
+0x825870	TIME_GetUnixTimestamp	src/system/time.c	name	12
+0x82587c	TIME_ConvertUnixToDeviceTime	src/system/time.c	name	26
+0x825896	FUN_00825896	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
+0x8258c0	FUN_008258c0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
+0x8258ca	QRING_GetCommand9BStatus	src/protocol/qring.c	name	16
+0x825906	QRING_SendCommand90Reply	src/protocol/qring.c	name	28
+0x825922	QRING_SendCommand91Reply	src/protocol/qring.c	name	38
+0x825948	QRING_IgnoreCommand92	src/protocol/qring.c	name	2
+0x82594a	QRING_IgnoreCommand9F	src/protocol/qring.c	name	2
+0x82594c	FUN_0082594c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x82594e	QRING_StartFactoryTestTimer	src/protocol/qring.c	name	20
+0x825962	QRING_HandleFactoryCommand94	src/protocol/qring.c	name	38
+0x825988	QRING_HandleFactoryCommand95	src/protocol/qring.c	name	40
+0x8259b0	QRING_HandleFactoryCommand96	src/protocol/qring.c	name	40
+0x8259d8	QRING_IgnoreCommand97	src/protocol/qring.c	name	2
+0x8259da	OTA_FinishHook	src/ble/ota.c	name	2
+0x8259f6	QRING_SendCommand98Reply	src/protocol/qring.c	name	30
+0x8259fa	QRING_IgnoreCommand99	src/protocol/qring.c	name	2
+0x8259fc	QRING_SendCommand9AReply	src/protocol/qring.c	name	4
+0x825a00	QRING_SendCommand9BReply	src/protocol/qring.c	name	46
+0x825a2e	QRING_HandleFactoryPowerOff	src/protocol/qring.c	name	44
+0x825a5a	QRING_SendFirmwareVersionReply	src/protocol/qring.c	name	58
+0x825a94	QRING_SendHardwareVersionReply	src/protocol/qring.c	name	50
+0x825ac6	QRING_HandleFactoryStatus	src/protocol/qring.c	name	118
+0x825b3c	STATE_GetFactoryTestMode	src/storage/settings.c	name	8
+0x825b44	QRING_SendFactoryRawSensorPackets	src/protocol/qring.c	name	402
+0x825d02	QRING_HandleFactoryRawSensorTest	src/protocol/qring.c	name	242
+0x825df4	FUN_00825df4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x825e0c	FUN_00825e0c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	24
+0x825e24	FUN_00825e24	src/system/timers.c	guess: 1 of 1 callees	12
+0x825e30	STATE_GetFactoryStatusByte	src/storage/settings.c	name	8
+0x825e48	TIME_IsLeapYear	src/system/time.c	name	40
+0x825e70	FUN_00825e70	src/system/time.c	guess: 1 of 1 callers	50
+0x825ea2	TIME_DateToDaysSince2000	src/system/time.c	name	124
+0x825f1e	TIME_GetMonthLength	src/system/time.c	name	30
+0x825f3c	FUN_00825f3c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	28
+0x825f6e	TIME_SecondsToPackedDateTime	src/system/time.c	name	128
+0x825fee	FUN_00825fee	src/system/time.c	guess: 2 of 2 callees	26
+0x826008	FUN_00826008	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
+0x8260bc	TIME_DateToEpochSeconds	src/system/time.c	name	54
+0x8260f4	FUN_008260f4	src/system/time.c	guess: 2 of 2 callees	18
+0x826106	FUN_00826106	src/unsorted/unsorted.c	callers and callees don't agree on a topic	40
+0x82613a	TIME_GetCurrentDayIndex	src/system/time.c	name	16
+0x82614a	TIME_GetMinuteOfDay	src/system/time.c	name	24
+0x826162	FUN_00826162	src/unsorted/unsorted.c	callers and callees don't agree on a topic	24
+0x82618e	TIME_ConvertDayCountToDate	src/system/time.c	name	92
+0x8261f8	FUN_008261f8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	22
+0x82620e	TIME_SecondsInYear	src/system/time.c	name	18
+0x826230	FUN_00826230	src/unsorted/unsorted.c	callers and callees don't agree on a topic	180
+0x8262e4	FUN_008262e4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	86
+0x826350	FUN_00826350	src/platform/gpio.c	guess: 1 of 1 callees	24
+0x826368	FUN_00826368	src/platform/gpio.c	guess: 1 of 1 callees	22
+0x82637e	FUN_0082637e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	6
+0x826384	FUN_00826384	src/unsorted/unsorted.c	callers and callees don't agree on a topic	24
+0x8263de	BATT_ReadAdcSample	src/drivers/battery.c	name	164
+0x826482	BATT_ReadVoltage	src/drivers/battery.c	name	62
+0x8264c0	BATT_VoltageToPercent	src/drivers/battery.c	name	104
+0x826528	BATT_InitLevel	src/drivers/battery.c	name	58
+0x826562	BATT_MonitorMinute	src/drivers/battery.c	name	196
+0x82666c	BATT_GetLevelPercent	src/drivers/battery.c	name	12
+0x826678	FUN_00826678	src/drivers/charger.c	guess: 1 of 1 callers	14
+0x826686	BATT_GetVoltage	src/drivers/battery.c	name	8
+0x82668e	FUN_0082668e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	128
+0x82670e	FUN_0082670e	src/drivers/charger.c	guess: 1 of 1 callers	20
+0x826722	FUN_00826722	src/unsorted/unsorted.c	callers and callees don't agree on a topic	112
+0x826792	FUN_00826792	src/platform/gpio.c	guess: 1 of 1 callees	22
+0x8267a8	FUN_008267a8	src/platform/gpio.c	guess: 1 of 1 callees	22
+0x8267be	FUN_008267be	src/unsorted/unsorted.c	callers and callees don't agree on a topic	6
+0x8267c4	FUN_008267c4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	26
+0x8267de	BATT_IsCharging	src/drivers/battery.c	name	10
+0x8267e8	BATT_SetChargingFlag	src/drivers/battery.c	name	26
+0x82682c	CHARGER_ReadRegister	src/drivers/charger.c	name	46
+0x82685a	CHARGER_WriteRegister	src/drivers/charger.c	name	44
+0x826886	CHARGER_UpdateRegisterField	src/drivers/charger.c	name	46
+0x8268b4	FUN_008268b4	src/drivers/charger.c	guess: 1 of 1 callees	26
+0x8268ce	CHARGER_SetInputVoltageLimit	src/drivers/charger.c	name	26
+0x8268e8	CHARGER_SetInputCurrentLimit	src/drivers/charger.c	name	24
+0x82694a	CHARGER_SetChargeEnabled	src/drivers/charger.c	name	18
+0x82695c	CHARGER_SetUndervoltageLockout	src/drivers/charger.c	name	46
+0x82698a	CHARGER_ResetRegisters	src/drivers/charger.c	name	10
+0x82699e	CHARGER_SetChargeCurrent	src/drivers/charger.c	name	40
+0x8269c6	CHARGER_SetDischargeCurrentLimit	src/drivers/charger.c	name	44
+0x8269f2	CHARGER_SetTerminationCurrent	src/drivers/charger.c	name	34
+0x826a14	CHARGER_SetChargeVoltage	src/drivers/charger.c	name	46
+0x826a42	CHARGER_SetPrechargeThreshold	src/drivers/charger.c	name	18
+0x826a54	CHARGER_SetRechargeThreshold	src/drivers/charger.c	name	18
+0x826a66	CHARGER_SetDischargeWatchdogEnabled	src/drivers/charger.c	name	18
+0x826a78	CHARGER_SetWatchdogSeconds	src/drivers/charger.c	name	36
+0x826a9c	CHARGER_SetTerminationEnabled	src/drivers/charger.c	name	10
+0x826ab8	CHARGER_SetSafetyTimer	src/drivers/charger.c	name	28
+0x826ae6	CHARGER_SetNtcEnabled	src/drivers/charger.c	name	18
+0x826b64	CHARGER_SetPcbOtpEnabled	src/drivers/charger.c	name	18
+0x826bb0	CHARGER_SetSystemVoltage	src/drivers/charger.c	name	48
+0x826c4e	CHARGER_SetRegister10Bit2	src/drivers/charger.c	name	24
+0x826c66	CHARGER_SetRegister10Bit1Inverted	src/drivers/charger.c	name	24
+0x826c96	CHARGER_GetChipId	src/drivers/charger.c	name	6
+0x826c9c	CHARGER_IsInputPowerAbsent	src/drivers/charger.c	name	48
+0x826ccc	CHARGER_ApplyRegisterSetup	src/drivers/charger.c	name	112
+0x826d3c	CHARGER_SetInputPowerFlag	src/drivers/charger.c	name	12
+0x826d48	CHARGER_GetInputPowerPresent	src/drivers/charger.c	name	6
+0x826d4e	CHARGER_CompareChargeState	src/drivers/charger.c	name	74
+0x826d98	CHARGER_RequestPoll_00826d98	src/drivers/charger.c	name	24
+0x826db0	CHARGER_RequestPoll_00826db0	src/drivers/charger.c	name	2
+0x826db2	CHARGER_Initialize	src/drivers/charger.c	name	100
+0x826e1c	CHARGER_ShowStateOnLed	src/drivers/charger.c	name	128
+0x826e9c	CHARGER_HandleInputPowerRemoved	src/drivers/charger.c	name	20
+0x826eb0	CHARGER_HandlePoll	src/drivers/charger.c	name	284
+0x826fce	CHARGER_SetBatteryFetEnabled	src/drivers/charger.c	name	42
+0x826ff8	CHARGER_PowerOffRing	src/drivers/charger.c	name	64
+0x827064	FLASH_EraseSectorAtAddress	src/storage/flash.c	name	36
+0x827088	FUN_00827088	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
+0x8270ac	FLASH_WriteBytesMutexed	src/storage/flash.c	name	42
+0x8270d6	FLASH_ReadBytesMutexed	src/storage/flash.c	name	42
+0x82710c	FLASH_WriteBytes	src/storage/flash.c	name	18
+0x827128	FUN_00827128	src/unsorted/unsorted.c	callers and callees don't agree on a topic	28
+0x827144	FUN_00827144	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
+0x827156	SETTINGS_SaveToFlash	src/storage/settings.c	name	20
+0x82716a	SETTINGS_SaveIfChanged	src/storage/settings.c	name	36
+0x82718e	SETTINGS_EraseStoredSettings	src/storage/settings.c	name	44
+0x8271ba	STATE_SaveFactoryBlock	src/storage/settings.c	name	22
+0x8271d0	FUN_008271d0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	38
+0x8271f6	STATE_EraseFactoryBlock	src/storage/settings.c	name	40
+0x82721e	FUN_0082721e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	32
+0x82723e	STATE_SaveDeviceState	src/storage/settings.c	name	22
+0x827254	STATE_EraseDeviceState	src/storage/settings.c	name	30
+0x827272	LOG_EraseRegion	src/storage/logs.c	name	68
+0x8272b6	LOG_FindRecordSlot	src/storage/logs.c	name	204
+0x827382	LOG_StoreRecord	src/storage/logs.c	name	146
+0x827414	LOG_FindRecordWithKey	src/storage/logs.c	name	72
+0x82745c	FUN_0082745c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	50
+0x8274a8	FUN_008274a8	src/drivers/ppg.c	guess: 1 of 1 callees	86
+0x8274fe	LED_SetOutput	src/drivers/led_button_touch.c	name	96
+0x82755e	FUN_0082755e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	152
+0x8275f6	LED_StartBlinkPattern	src/drivers/led_button_touch.c	name	136
+0x82767e	FUN_0082767e	src/drivers/charger.c	guess: 2 of 3 callers	104
+0x8276e6	FUN_008276e6	src/drivers/charger.c	guess: 1 of 1 callees	34
+0x827708	LED_IsPatternActive	src/drivers/led_button_touch.c	name	8
+0x827710	FUN_00827710	src/unsorted/unsorted.c	callers and callees don't agree on a topic	38
+0x827736	FUN_00827736	src/system/timers.c	guess: 1 of 1 callees	32
+0x82776c	OS_RestartTimer	src/system/timers.c	name	44
+0x827798	OS_StopDeleteTimer	src/system/timers.c	name	24
+0x8277c6	FUN_008277c6	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x8277ca	FUN_008277ca	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x8277cc	QRING_ChecksumPacket	src/protocol/qring.c	name	26
+0x8277e6	FUN_008277e6	src/unsorted/unsorted.c	callers and callees don't agree on a topic	174
+0x827894	FUN_00827894	src/unsorted/unsorted.c	callers and callees don't agree on a topic	28
+0x8278b0	FUN_008278b0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	26
+0x8278ca	MEAS_ManualResult	src/health/measurement.c	name	576
+0x827b0a	MEAS_ManualHrTick	src/health/measurement.c	name	520
+0x827d36	FUN_00827d36	src/health/measurement.c	guess: 2 of 2 callees	30
+0x827d54	FUN_00827d54	src/unsorted/unsorted.c	callers and callees don't agree on a topic	26
+0x827d6e	FUN_00827d6e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
+0x827d7a	QRING_SendChunkedPacket	src/protocol/qring.c	name	78
+0x827dc8	QRING_SendShortAck	src/protocol/qring.c	name	34
+0x827dea	QRING_SendShortReply	src/protocol/qring.c	name	30
+0x827e08	QRING_HandleFindDevice	src/protocol/qring.c	name	24
+0x827e20	QRING_HandlePreferences	src/protocol/qring.c	name	118
+0x827e96	QRING_SendCommand2BAck	src/protocol/qring.c	name	38
+0x827ebc	QRING_HandleSetDateTime	src/protocol/qring.c	name	294
+0x827fe2	QRING_SendBatteryReply	src/protocol/qring.c	name	60
+0x82801e	QRING_SendErrorReply	src/protocol/qring.c	name	36
+0x828042	QRING_HandleDebugI2cAccess	src/protocol/qring.c	name	108
+0x8280d6	QRING_HandleDebugMemoryReadCd	src/protocol/qring.c	name	82
+0x828128	QRING_DeferCommand	src/protocol/qring.c	name	46
+0x828156	QRING_HandleDebugMemoryRead	src/protocol/qring.c	name	68
+0x82819a	QRING_SendCommand61Reply	src/protocol/qring.c	name	60
+0x8281d6	QRING_HandleTodayTotals	src/protocol/qring.c	name	120
+0x82824e	QRING_HandleGoals	src/protocol/qring.c	name	204
+0x82831a	QRING_HandleCommand0D	src/protocol/qring.c	name	46
+0x828354	QRING_HandleCommand0C	src/protocol/qring.c	name	52
+0x828388	QRING_HandleAutoStressPref	src/protocol/qring.c	name	82
+0x8283da	QRING_HandleAutoSpo2Pref	src/protocol/qring.c	name	74
+0x828424	QRING_HandleAutoHeartRatePref	src/protocol/qring.c	name	126
+0x8284a2	QRING_HandleStopMeasurement	src/protocol/qring.c	name	204
+0x828578	QRING_HandleManualMeasurement	src/protocol/qring.c	name	268
+0x828684	QRING_HandlePhoneName	src/protocol/qring.c	name	82
+0x8286d6	QRING_HandleCommand19	src/protocol/qring.c	name	82
+0x828728	QRING_HandleCameraCommand	src/protocol/qring.c	name	56
+0x828760	QRING_SendCommand3CReply	src/protocol/qring.c	name	50
+0x828792	QRING_DispatchCommandPacket	src/protocol/qring.c	name	674
+0x828a7e	QRING_V1WriteEntry	src/protocol/qring.c	name	16
+0x828a8e	FUN_00828a8e	src/protocol/qring.c	guess: 1 of 1 callees	24
+0x828aa6	QRING_SendChunkedReply	src/protocol/qring.c	name	82
+0x828af8	QRING_HandleHrvHistory	src/protocol/qring.c	name	122
+0x828b72	QRING_SetHrvAutoMeasure	src/protocol/qring.c	name	82
+0x828bc4	QRING_HandleSyncStress	src/protocol/qring.c	name	120
+0x828c40	BLE_CheckPhoneBonding	src/ble/ble.c	name	26
+0x828c5a	QRING_HandleTouchControl	src/protocol/qring.c	name	128
+0x828cdc	QRING_HandleStoredStrings	src/protocol/qring.c	name	246
+0x828dd2	SETTINGS_SetMacAddress	src/storage/settings.c	name	60
+0x828e0e	SETTINGS_CheckFactoryResetPassword	src/storage/settings.c	name	36
+0x828e32	QRING_HandleWorkoutControl	src/protocol/qring.c	name	22
+0x828f86	QRING_HandleSyncHeartRate	src/protocol/qring.c	name	212
+0x829058	ACT_SendHourlyActivityHistory	src/health/activity.c	name	398
+0x8291e6	QRING_RunDeferredCommand	src/protocol/qring.c	name	284
+0x829312	QRING_SendNotification	src/protocol/qring.c	name	154
+0x8293cc	FUN_008293cc	src/protocol/qring.c	guess: 2 of 2 callees	40
+0x829464	BLE_IsBonded	src/ble/ble.c	name	6
+0x82946a	FUN_0082946a	src/ble/ble.c	guess: 1 of 1 callees	12
+0x829476	BLE_HandleAuthStateChange	src/ble/ble.c	name	186
+0x829530	BLE_HandleConnectionParamUpdate	src/ble/ble.c	name	132
+0x8295b4	BLE_HandleMtuInfo	src/ble/ble.c	name	12
+0x8295c8	BLE_StartAdvertising	src/ble/ble.c	name	120
+0x829640	BLE_HandleConnectionStateChange	src/ble/ble.c	name	364
+0x8297ac	BLE_HandleDeviceStateChange	src/ble/ble.c	name	232
+0x8298c8	BLE_HandleGapMessage	src/ble/ble.c	name	254
+0x8299c6	FUN_008299c6	src/unsorted/unsorted.c	callers and callees don't agree on a topic	44
+0x8299f2	FUN_008299f2	src/unsorted/unsorted.c	callers and callees don't agree on a topic	80
+0x829a42	FUN_00829a42	src/ble/ble.c	guess: 3 of 3 callees	282
+0x829b80	FUN_00829b80	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
+0x829b92	BLE_RequestMtuExchangeOnce	src/ble/ble.c	name	22
+0x829bb8	FUN_00829bb8	src/ble/realtek_gap.c	guess: 1 of 1 callees	18
+0x829bca	SYS_HandleIoMessage	src/system/system.c	name	10
+0x829c14	BLE_GetMaxPacketSize	src/ble/ble.c	name	6
+0x829c1a	BLE_RequestDisconnect	src/ble/ble.c	name	20
+0x829c2e	BLE_IsPhoneConnected	src/ble/ble.c	name	16
+0x829c3e	BLE_DisconnectOrStopAdvertising	src/ble/ble.c	name	34
+0x829c60	FUN_00829c60	src/system/system.c	guess: 1 of 1 callees	20
+0x829c74	FUN_00829c74	src/system/system.c	guess: 1 of 1 callees	22
+0x829c8a	BLE_OnConnectionChangeHookA	src/ble/ble.c	name	2
+0x829c8c	BLE_OnConnectionChangeHookB	src/ble/ble.c	name	2
+0x829c94	BLE_BuildAdvertisingName	src/ble/ble.c	name	476
+0x829e70	FUN_00829e70	src/unsorted/unsorted.c	callers and callees don't agree on a topic	386
+0x829ff2	BLE_StoreDeviceName	src/ble/ble.c	name	52
+0x82a026	FUN_0082a026	src/ble/realtek_gap.c	guess: 6 of 7 callees	56
+0x82a0e4	FUN_0082a0e4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
+0x82a0f6	FUN_0082a0f6	src/unsorted/unsorted.c	callers and callees don't agree on a topic	184
+0x82a1ae	FUN_0082a1ae	src/ble/realtek_gap.c	guess: 1 of 1 callees	56
+0x82a21c	FUN_0082a21c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	42
+0x82a246	FUN_0082a246	src/unsorted/unsorted.c	callers and callees don't agree on a topic	86
+0x82a29c	FUN_0082a29c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	30
+0x82a2ba	FUN_0082a2ba	src/ble/realtek_gap.c	guess: 1 of 1 callees	58
+0x82a2f4	BLE_SendNotify	src/ble/ble.c	name	26
+0x82a334	FUN_0082a334	src/unsorted/unsorted.c	callers and callees don't agree on a topic	42
+0x82a35e	FUN_0082a35e	src/protocol/qring.c	guess: 1 of 1 callees	84
+0x82a3b2	FUN_0082a3b2	src/unsorted/unsorted.c	callers and callees don't agree on a topic	30
+0x82a3d0	FUN_0082a3d0	src/ble/realtek_gap.c	guess: 1 of 1 callees	60
+0x82a486	FUN_0082a486	src/unsorted/unsorted.c	callers and callees don't agree on a topic	170
+0x82a530	FUN_0082a530	src/unsorted/unsorted.c	callers and callees don't agree on a topic	110
+0x82a59e	FUN_0082a59e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	80
+0x82a5ee	FUN_0082a5ee	src/ble/realtek_gap.c	guess: 1 of 1 callees	68
+0x82a654	FUN_0082a654	src/ble/realtek_gap.c	guess: 1 of 1 callees	26
+0x82a66e	BLE_ScheduleTransmit	src/ble/ble.c	name	32
+0x82a68e	BLE_KickTransmitQueue	src/ble/ble.c	name	50
+0x82a6c0	QRING_QueueReplyPacket	src/protocol/qring.c	name	52
+0x82a6f4	FUN_0082a6f4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	168
+0x82a79c	BLE_OnConnectionChangeHookC	src/ble/ble.c	name	2
+0x82a7a0	FUN_0082a7a0	src/ble/realtek_gap.c	guess: 1 of 1 callers	30
+0x82a7be	QRING_V2SendFrame	src/protocol/qring.c	name	206
+0x82a8a0	TIME_BcdToBinary	src/system/time.c	name	30
+0x82a8be	TIME_PackBcdByte	src/system/time.c	name	30
+0x82a8dc	QRING_V2SendStatus	src/protocol/qring.c	name	52
+0x82a910	FUN_0082a910	src/lib/runtime.c	guess: 1 of 1 callees	18
+0x82a976	FUN_0082a976	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
+0x82a99a	FUN_0082a99a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	40
+0x82a9c2	FUN_0082a9c2	src/unsorted/unsorted.c	callers and callees don't agree on a topic	106
+0x82aa2c	FUN_0082aa2c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	128
+0x82aaac	QRING_V2ResetReceive	src/protocol/qring.c	name	26
+0x82aac6	FUN_0082aac6	src/unsorted/unsorted.c	callers and callees don't agree on a topic	174
+0x82ab74	FUN_0082ab74	src/unsorted/unsorted.c	callers and callees don't agree on a topic	28
+0x82abb0	FUN_0082abb0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	26
+0x82abf0	QRING_CalcCrc16	src/protocol/qring.c	name	34
+0x82ac12	FUN_0082ac12	src/unsorted/unsorted.c	callers and callees don't agree on a topic	30
+0x82ac38	FUN_0082ac38	src/ble/realtek_gap.c	guess: 1 of 1 callers	4
+0x82ac3c	SYS_ScheduleReboot	src/system/system.c	name	14
+0x82ac4a	FUN_0082ac4a	src/system/time.c	guess: 1 of 1 callees	20
+0x82ac5e	FUN_0082ac5e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	34
+0x82ac80	FUN_0082ac80	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
+0x82ac92	OTA_Start	src/ble/ota.c	name	118
+0x82ad08	OTA_GetProgressPercent	src/ble/ota.c	name	34
+0x82ad2a	OTA_WriteChunk	src/ble/ota.c	name	252
+0x82ae26	OTA_CheckLength	src/ble/ota.c	name	60
+0x82ae62	OTA_Finish	src/ble/ota.c	name	82
+0x82aeb4	OTA_NotifyCommand7	src/ble/ota.c	name	18
+0x82aed0	FUN_0082aed0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	38
+0x82af38	FUN_0082af38	src/unsorted/unsorted.c	callers and callees don't agree on a topic	50
+0x82af6a	FUN_0082af6a	src/system/timers.c	guess: 1 of 1 callees	84
+0x82afbe	FUN_0082afbe	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
+0x82afd0	QRING_V2SendHourlyActivity	src/protocol/qring.c	name	150
+0x82b066	QRING_V2SendSleepSummary	src/protocol/qring.c	name	68
+0x82b0aa	QRING_V2SendSleep	src/protocol/qring.c	name	178
+0x82b15c	QRING_V2Dispatch	src/protocol/qring.c	name	148
+0x82b25c	FUN_0082b25c	src/ble/ble.c	guess: 1 of 1 callees	16
+0x82b26c	BLE_StopAdvertisingTimer	src/ble/ble.c	name	26
+0x82b286	BLE_RestartAdvertising	src/ble/ble.c	name	30
+0x82b2a4	FUN_0082b2a4	src/drivers/charger.c	guess: 1 of 1 callers	20
+0x82b2c4	BLE_CloseConnection	src/ble/ble.c	name	16
+0x82b2d4	FUN_0082b2d4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	34
+0x82b2f6	FUN_0082b2f6	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x82b2f8	BLE_StartPairingTimer	src/ble/ble.c	name	28
+0x82b314	FUN_0082b314	src/unsorted/unsorted.c	callers and callees don't agree on a topic	22
+0x82b368	BLE_RequestConnectionParameters	src/ble/ble.c	name	26
+0x82b36e	BLE_SetConnectionProfile	src/ble/ble.c	name	154
+0x82b408	FUN_0082b408	src/ble/ble.c	guess: 1 of 1 callees	6
+0x82b40e	FUN_0082b40e	src/ble/ble.c	guess: 1 of 1 callees	32
+0x82b42e	FUN_0082b42e	src/ble/ble.c	guess: 1 of 1 callees	8
+0x82b468	BLE_SelectParamsForPhoneName	src/ble/ble.c	name	140
+0x82b4f4	BLE_StepConnectionParams	src/ble/ble.c	name	38
+0x82b550	FUN_0082b550	src/unsorted/unsorted.c	callers and callees don't agree on a topic	62
+0x82b58e	BLE_OnConnectionChangeHookD	src/ble/ble.c	name	2
+0x82b590	BLE_ResetConnectionProfile	src/ble/ble.c	name	32
+0x82b5b0	BLE_OnConnectionParamsUpdated	src/ble/ble.c	name	8
+0x82b5c4	FUN_0082b5c4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	6
+0x82b5ca	FUN_0082b5ca	src/ble/ble.c	guess: 1 of 1 callees	38
+0x82b600	FUN_0082b600	src/ble/ble.c	guess: 2 of 2 callees	28
+0x82b61c	BLE_ExtendNormalProfile	src/ble/ble.c	name	16
+0x82b62c	BLE_ReapplySlowProfile	src/ble/ble.c	name	16
+0x82b63c	FUN_0082b63c	src/ble/ble.c	guess: 2 of 2 callers	30
+0x82b684	FUN_0082b684	src/unsorted/unsorted.c	callers and callees don't agree on a topic	24
+0x82b69c	FUN_0082b69c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	72
+0x82b6e4	FUN_0082b6e4	src/system/system.c	guess: 1 of 1 callees	32
+0x82b704	FUN_0082b704	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x82b78a	BLE_GetBondedAddress	src/ble/ble.c	name	104
+0x82b838	FUN_0082b838	src/unsorted/unsorted.c	callers and callees don't agree on a topic	6
+0x82b83e	FUN_0082b83e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	50
+0x82b888	FUN_0082b888	src/lib/runtime.c	guess: 1 of 1 callees	206
+0x82b956	FUN_0082b956	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
+0x82b992	FUN_0082b992	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
+0x82b9a6	FUN_0082b9a6	src/unsorted/unsorted.c	callers and callees don't agree on a topic	6
+0x82b9ac	FUN_0082b9ac	src/unsorted/unsorted.c	callers and callees don't agree on a topic	422
+0x82bb52	FUN_0082bb52	src/unsorted/unsorted.c	callers and callees don't agree on a topic	170
+0x82bbfc	FUN_0082bbfc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	738
+0x82bf00	FUN_0082bf00	src/unsorted/unsorted.c	callers and callees don't agree on a topic	454
+0x82c0ca	FUN_0082c0ca	src/unsorted/unsorted.c	callers and callees don't agree on a topic	506
+0x82c2c4	FUN_0082c2c4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	754
+0x82c5c0	FUN_0082c5c0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
+0x82c5d2	FUN_0082c5d2	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
+0x82c5f6	FUN_0082c5f6	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
+0x82c61a	FUN_0082c61a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
+0x82c63e	FUN_0082c63e	src/storage/settings.c	guess: 1 of 1 callees	54
+0x82c674	FUN_0082c674	src/unsorted/unsorted.c	callers and callees don't agree on a topic	50
+0x82c6a6	FUN_0082c6a6	src/unsorted/unsorted.c	callers and callees don't agree on a topic	28
+0x82c6c2	FUN_0082c6c2	src/system/system.c	guess: 2 of 3 callees	62
+0x82c730	FUN_0082c730	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
+0x82c73a	FUN_0082c73a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	190
+0x82c7f8	SPORT_SaveWorkout	src/health/activity.c	name	184
+0x82c8b0	SPORT_EndWorkout	src/health/activity.c	name	50
+0x82c8e2	SPORT_StopWorkoutSession	src/health/activity.c	name	4
+0x82c8e6	FUN_0082c8e6	src/unsorted/unsorted.c	callers and callees don't agree on a topic	38
+0x82c916	FUN_0082c916	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
+0x82c920	FUN_0082c920	src/unsorted/unsorted.c	callers and callees don't agree on a topic	24
+0x82c938	thunk_FUN_0082c920	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x82c93a	FUN_0082c93a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
+0x82c944	FUN_0082c944	src/unsorted/unsorted.c	callers and callees don't agree on a topic	192
+0x82ca04	FUN_0082ca04	src/unsorted/unsorted.c	callers and callees don't agree on a topic	382
+0x82cb9e	thunk_FUN_0082ca04	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x82cbac	FUN_0082cbac	src/health/activity.c	guess: 1 of 1 callees	30
+0x82cbf8	SPORT_SerializeWorkoutField	src/health/activity.c	name	24
+0x82ccb2	V2_PackWorkoutRecord	src/protocol/v2.c	name	110
+0x82cd20	QRING_V2SendWorkoutDetail	src/protocol/qring.c	name	240
+0x82ce10	QRING_V2Workouts	src/protocol/qring.c	name	98
+0x82ce88	FUN_0082ce88	src/health/activity.c	guess: 1 of 1 callees	28
+0x82cea4	FUN_0082cea4	src/health/activity.c	guess: 1 of 1 callees	50
+0x82ced6	FUN_0082ced6	src/health/activity.c	guess: 1 of 1 callees	20
+0x82ceea	SPORT_AppendWorkoutRecord	src/health/activity.c	name	76
+0x82cf36	thunk_FUN_0082ce88	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x82cf38	FUN_0082cf38	src/lib/runtime.c	guess: 4 of 6 callees	138
+0x82cfc2	SPORT_ReadWorkoutById	src/health/activity.c	name	80
+0x82d012	SPORT_ReadWorkoutHeader	src/health/activity.c	name	68
+0x82d056	FUN_0082d056	src/unsorted/unsorted.c	callers and callees don't agree on a topic	210
+0x82d12e	SPORT_ReadWorkoutFlash	src/health/activity.c	name	18
+0x82d140	SPORT_EraseWorkoutPage	src/health/activity.c	name	14
+0x82d14e	FUN_0082d14e	src/health/activity.c	guess: 2 of 2 callees	122
+0x82d1e4	FUN_0082d1e4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	22
+0x82d1fa	ACT_PushDailySteps	src/health/activity.c	name	24
+0x82d212	ACT_BuildHourEntry	src/health/activity.c	name	62
+0x82d250	FUN_0082d250	src/health/activity.c	guess: 1 of 1 callers	56
+0x82d288	ACT_MarkHourStart	src/health/activity.c	name	50
+0x82d2ba	ACT_SaveHour	src/health/activity.c	name	90
+0x82d314	SLEEP_SaveSummary	src/health/sleep.c	name	38
+0x82d33c	ACT_LogHourEntry	src/health/activity.c	name	156
+0x82d3d8	FUN_0082d3d8	src/lib/runtime.c	guess: 1 of 1 callees	22
+0x82d3ee	SLEEP_MinuteStep	src/health/sleep.c	name	144
+0x82d47e	ACT_GetStepsSinceMark	src/health/activity.c	name	16
+0x82d48e	ACT_RollOverDay	src/health/activity.c	name	40
+0x82d4ba	ACT_FindDayRecord	src/health/activity.c	name	18
+0x82d4cc	SLEEP_GetDayRecord	src/health/sleep.c	name	70
+0x82d514	FUN_0082d514	src/unsorted/unsorted.c	callers and callees don't agree on a topic	76
+0x82d560	ACT_UpdateDistanceGoal	src/health/activity.c	name	46
+0x82d58e	ACT_RebuildAfterTimeChange	src/health/activity.c	name	180
+0x82d660	ACT_GetMeasurementBlockFlag	src/health/activity.c	name	8
+0x82d668	ACT_GetTodaySteps	src/health/activity.c	name	8
+0x82d670	FUN_0082d670	src/unsorted/unsorted.c	callers and callees don't agree on a topic	8
+0x82d678	ACT_GetTodayActiveMinutes	src/health/activity.c	name	10
+0x82d682	FUN_0082d682	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
+0x82d6a6	FUN_0082d6a6	src/lib/runtime.c	guess: 1 of 1 callees	30
+0x82d6cc	FUN_0082d6cc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
+0x82d6d8	FUN_0082d6d8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
+0x82d6e4	FUN_0082d6e4	src/health/sleep.c	guess: 1 of 1 callees	16
+0x82d6f4	ACT_StopHook	src/health/activity.c	name	2
+0x82d6f6	ACT_ClearHistory	src/health/activity.c	name	36
+0x82d71a	FUN_0082d71a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	248
+0x82d83a	ACT_GetTodayCalories	src/health/activity.c	name	8
+0x82d842	ACT_GetTodayDistance	src/health/activity.c	name	16
+0x82d85c	STATE_SetStepGoalReached	src/storage/settings.c	name	18
+0x82d8bc	STATE_SetSecondGoalReached	src/storage/settings.c	name	18
+0x82d8ce	TIME_GetCurrentSeconds	src/system/time.c	name	8
+0x82d8d6	SLEEP_RequestWearCheck	src/health/sleep.c	name	10
+0x82d8e0	SLEEP_HasSkinContact	src/health/sleep.c	name	8
+0x82d8e8	FUN_0082d8e8	src/ble/ble.c	guess: 1 of 1 callees	16
+0x82d934	FUN_0082d934	src/unsorted/unsorted.c	callers and callees don't agree on a topic	158
+0x82d9d2	FUN_0082d9d2	src/platform/gpio.c	guess: 1 of 1 callees	22
+0x82d9e8	FUN_0082d9e8	src/platform/gpio.c	guess: 1 of 1 callees	22
+0x82d9fe	FUN_0082d9fe	src/unsorted/unsorted.c	callers and callees don't agree on a topic	4
+0x82da44	FUN_0082da44	src/unsorted/unsorted.c	callers and callees don't agree on a topic	26
+0x82da5e	FUN_0082da5e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
+0x82da70	ACC_ReadRegistersAlt19	src/drivers/accelerometer.c	name	52
+0x82daa4	ACC_WriteRegisterAlt19	src/drivers/accelerometer.c	name	50
+0x82dad6	FUN_0082dad6	src/drivers/accelerometer.c	guess: 1 of 1 callees	44
+0x82db02	STK8321_ReadRegisters	src/drivers/accelerometer.c	name	52
+0x82db36	STK8321_WriteRegister	src/drivers/accelerometer.c	name	50
+0x82db68	ACC_ReadRegistersId44	src/drivers/accelerometer.c	name	52
+0x82db9c	ACC_WriteRegisterId44	src/drivers/accelerometer.c	name	50
+0x82dbce	ACC_ReadRegistersAddr20	src/drivers/accelerometer.c	name	52
+0x82dc02	FUN_0082dc02	src/platform/i2c.c	guess: 1 of 1 callees	50
+0x82dc34	FUN_0082dc34	src/drivers/accelerometer.c	guess: 2 of 2 callers	6
+0x82dc3a	FUN_0082dc3a	src/drivers/accelerometer.c	guess: 2 of 2 callees	96
+0x82dc9a	FUN_0082dc9a	src/drivers/accelerometer.c	guess: 2 of 2 callees	52
+0x82dcce	FUN_0082dcce	src/drivers/accelerometer.c	guess: 2 of 2 callees	52
+0x82dd52	STK8321_ConfigureMotionInterrupt	src/drivers/accelerometer.c	name	122
+0x82ddcc	FUN_0082ddcc	src/drivers/accelerometer.c	guess: 1 of 1 callees	28
+0x82dde8	FUN_0082dde8	src/drivers/accelerometer.c	guess: 2 of 2 callees	80
+0x82de38	FUN_0082de38	src/drivers/accelerometer.c	guess: 3 of 3 callees	60
+0x82de82	FUN_0082de82	src/drivers/accelerometer.c	guess: 5 of 6 callees	384
+0x82e002	FUN_0082e002	src/drivers/accelerometer.c	guess: 6 of 8 callees	170
+0x82e0ac	FUN_0082e0ac	src/drivers/accelerometer.c	guess: 3 of 4 callees	70
+0x82e0f2	ACC_CheckFifoStall	src/drivers/accelerometer.c	name	38
+0x82e118	ACC_DrainFifo	src/drivers/accelerometer.c	name	628
+0x82e392	FUN_0082e392	src/drivers/accelerometer.c	guess: 2 of 2 callees	68
+0x82e508	FUN_0082e508	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
+0x82e52c	FUN_0082e52c	src/drivers/accelerometer.c	guess: 2 of 2 callees	546
+0x82e74e	ACC_GetChipId	src/drivers/accelerometer.c	name	8
+0x82e778	ACC_Init	src/drivers/accelerometer.c	name	364
+0x82e904	FUN_0082e904	src/drivers/accelerometer.c	guess: 3 of 4 callees	76
+0x82e950	FUN_0082e950	src/drivers/accelerometer.c	guess: 5 of 7 callees	162
+0x82e9f2	FUN_0082e9f2	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
+0x82ea16	ACC_RequestWakeUpConfig	src/drivers/accelerometer.c	name	32
+0x82ea36	FUN_0082ea36	src/drivers/accelerometer.c	guess: 4 of 5 callees	98
+0x82ea98	ACC_ReadSamplesForPpg	src/drivers/accelerometer.c	name	188
+0x82eb54	FUN_0082eb54	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
+0x82eb68	FUN_0082eb68	src/system/time.c	guess: 1 of 1 callees	20
+0x82eb98	FUN_0082eb98	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
+0x82ebac	FUN_0082ebac	src/health/measurement.c	guess: 1 of 1 callees	20
+0x82ebc6	FUN_0082ebc6	src/unsorted/unsorted.c	callers and callees don't agree on a topic	562
+0x82ee0a	FUN_0082ee0a	src/system/timers.c	guess: 1 of 1 callees	34
+0x82ee2c	FUN_0082ee2c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	88
+0x82ee84	FUN_0082ee84	src/drivers/accelerometer.c	guess: 1 of 1 callees	48
+0x82eeb4	ACC_SetCameraMode	src/drivers/accelerometer.c	name	8
+0x82eebc	ACC_UnusedHook	src/drivers/accelerometer.c	name	2
+0x82ef4c	FUN_0082ef4c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	22
+0x82ef9a	FUN_0082ef9a	src/system/timers.c	guess: 1 of 1 callees	30
+0x82efb8	FUN_0082efb8	src/ble/ble.c	guess: 1 of 1 callees	26
+0x82efd2	FUN_0082efd2	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x82efd8	FUN_0082efd8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x82efda	FUN_0082efda	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x82f05a	FUN_0082f05a	src/system/timers.c	guess: 1 of 1 callees	34
+0x82f0a2	FUN_0082f0a2	src/unsorted/unsorted.c	callers and callees don't agree on a topic	64
+0x82f116	FUN_0082f116	src/unsorted/unsorted.c	callers and callees don't agree on a topic	152
+0x82f1ae	FUN_0082f1ae	src/lib/runtime.c	guess: 1 of 1 callees	46
+0x82f562	FUN_0082f562	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x82f564	FUN_0082f564	src/system/timers.c	guess: 1 of 1 callees	68
+0x82f5a8	FUN_0082f5a8	src/system/timers.c	guess: 1 of 1 callees	68
+0x82f5ec	FUN_0082f5ec	src/system/timers.c	guess: 1 of 1 callees	72
+0x82f634	FUN_0082f634	src/system/timers.c	guess: 1 of 1 callees	84
+0x82f688	FUN_0082f688	src/unsorted/unsorted.c	callers and callees don't agree on a topic	80
+0x82f6ec	TOUCH_StopHook	src/drivers/led_button_touch.c	name	2
+0x82f6ee	TOUCH_StartHook	src/drivers/led_button_touch.c	name	2
+0x82f6fc	I2C_InitBus	src/platform/i2c.c	name	136
+0x82f784	FUN_0082f784	src/unsorted/unsorted.c	callers and callees don't agree on a topic	30
+0x82f7a2	FUN_0082f7a2	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
+0x82f7ae	FUN_0082f7ae	src/unsorted/unsorted.c	callers and callees don't agree on a topic	6
+0x82f7b8	FUN_0082f7b8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	4
+0x82f7bc	FUN_0082f7bc	src/platform/gpio.c	guess: 1 of 1 callees	40
+0x82f7e4	FUN_0082f7e4	src/platform/gpio.c	guess: 1 of 1 callees	40
+0x82f860	FUN_0082f860	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
+0x82f8de	I2C_RecoverBus	src/platform/i2c.c	name	158
+0x82f908	IIC_MasterWrite	src/platform/i2c.c	name	136
+0x82f990	IIC_WriteRegisterData	src/platform/i2c.c	name	62
+0x82f9ce	IIC_DoTransferWithRetry	src/platform/i2c.c	name	142
+0x82fa5c	IIC_ReadDeviceRegs	src/platform/i2c.c	name	28
+0x82fa78	MEAS_PostStopRequest	src/health/measurement.c	name	26
+0x82fa92	MEAS_PostStartRequest	src/health/measurement.c	name	26
+0x82faac	FUN_0082faac	src/drivers/ppg.c	guess: 2 of 3 callees	76
+0x82faf8	FUN_0082faf8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	52
+0x82fb90	PPG_StartWearCheck	src/drivers/ppg.c	name	82
+0x82fbe2	FUN_0082fbe2	src/unsorted/unsorted.c	callers and callees don't agree on a topic	56
+0x82fc1a	FUN_0082fc1a	src/lib/runtime.c	guess: 1 of 1 callees	66
+0x82fc5c	PPG_ClearRawTestBuffers	src/drivers/ppg.c	name	24
+0x82fc74	PPG_GetRawTestStatB	src/drivers/ppg.c	name	8
+0x82fc7c	PPG_GetRawTestStatA	src/drivers/ppg.c	name	8
+0x82fc84	FUN_0082fc84	src/lib/runtime.c	guess: 1 of 1 callees	96
+0x82fce4	I2C_SetSlaveAddress	src/platform/i2c.c	name	20
+0x82fcf8	I2C_GetFlagState	src/platform/i2c.c	name	14
+0x82fd1c	SPO2_SetResult	src/health/spo2.c	name	44
+0x82fd48	SPO2_GetLatestValue	src/health/spo2.c	name	6
+0x82fd4e	SPO2_StoreMinMax	src/health/spo2.c	name	62
+0x82fd8c	SPO2_Tick	src/health/spo2.c	name	92
+0x82fdf0	SPO2_StartMeasurement	src/health/spo2.c	name	72
+0x82fe38	FUN_0082fe38	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x82fe3a	SPO2_GetDayHistory	src/health/spo2.c	name	122
+0x82feb4	QRING_V2SendSpo2	src/protocol/qring.c	name	80
+0x82ff04	SPO2_FlushRecord	src/health/spo2.c	name	46
+0x82ff32	SPO2_EraseRegion	src/health/spo2.c	name	10
+0x82ff4c	HR_StorePeriodic	src/health/heart_rate.c	name	62
+0x82ff8a	HR_GetDayHistory	src/health/heart_rate.c	name	98
+0x82ffec	HR_PeriodicTick	src/health/heart_rate.c	name	156
+0x830088	HR_StartPeriodicMeasurement	src/health/heart_rate.c	name	86
+0x8300de	MEAS_AbortMeasurements	src/health/measurement.c	name	36
+0x830102	FUN_00830102	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
+0x830114	FUN_00830114	src/unsorted/unsorted.c	callers and callees don't agree on a topic	32
+0x830134	SPO2_FlushPending	src/health/spo2.c	name	8
+0x83013c	LOG_ClearHealthHistory	src/storage/logs.c	name	26
+0x830156	FUN_00830156	src/unsorted/unsorted.c	callers and callees don't agree on a topic	80
+0x8301a6	HR_ResetPeriodicMeasurementState	src/health/heart_rate.c	name	12
+0x8301b2	HR_StopPeriodicMeasurement	src/health/heart_rate.c	name	30
+0x8301f4	BP_GetLatestEstimate	src/health/blood_pressure.c	name	12
+0x830216	BP_EstimateFromHeartRate	src/health/blood_pressure.c	name	292
+0x83033a	BP_AddRandomNoiseToEstimate	src/health/blood_pressure.c	name	132
+0x8303d4	SCHED_GetHourlySettingsStub	src/health/measurement.c	name	2
+0x8303d6	SCHED_ListDaysStub	src/health/measurement.c	name	4
+0x8303da	QRING_Command0DHook	src/protocol/qring.c	name	2
+0x8303dc	SCHED_SetHourlySettingsStub	src/health/measurement.c	name	4
+0x8303e2	FUN_008303e2	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x8303e4	FUN_008303e4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x8303e8	STRESS_Store	src/health/stress.c	name	54
+0x83041e	STRESS_GetDayHistory	src/health/stress.c	name	70
+0x830464	STRESS_SetResult	src/health/stress.c	name	26
+0x83047e	STRESS_GetLatestStress	src/health/stress.c	name	8
+0x830486	STRESS_ClearLatestValue	src/health/stress.c	name	10
+0x830490	STRESS_Tick	src/health/stress.c	name	132
+0x830514	STRESS_Start	src/health/stress.c	name	84
+0x830568	STRESS_EraseRegion	src/health/stress.c	name	10
+0x830572	FUN_00830572	src/unsorted/unsorted.c	callers and callees don't agree on a topic	22
+0x830598	HRV_Store	src/health/hrv.c	name	58
+0x8305d2	HRV_GetDayHistory	src/health/hrv.c	name	70
+0x830618	HRV_SetResult	src/health/hrv.c	name	26
+0x830632	HRV_GetLatestValue	src/health/hrv.c	name	8
+0x83063a	HRV_Tick	src/health/hrv.c	name	118
+0x8306b0	HRV_ClearLatestValue	src/health/hrv.c	name	10
+0x8306ba	HRV_Start	src/health/hrv.c	name	80
+0x83070a	HRV_EraseRegion	src/health/hrv.c	name	10
+0x830714	FUN_00830714	src/unsorted/unsorted.c	callers and callees don't agree on a topic	22
+0x830742	LOG_ClearHistoryHook	src/storage/logs.c	name	2
+0x83074e	QRING_V2UnusedHook	src/protocol/qring.c	name	2
+0x830750	BP_Estimate	src/health/blood_pressure.c	name	96
+0x8307b0	MEAS_GetType9Result	src/health/measurement.c	name	6
+0x8307b6	MEAS_ClearType9Result	src/health/measurement.c	name	8
+0x8307be	FUN_008307be	src/unsorted/unsorted.c	callers and callees don't agree on a topic	22
+0x8307e0	PPG_DelayMs	src/drivers/ppg.c	name	20
+0x8307f4	FUN_008307f4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	52
+0x83082a	PPG_WriteReg	src/drivers/ppg.c	name	50
+0x83085c	PPG_ReadRegs	src/drivers/ppg.c	name	52
+0x830890	PPG_ReadReg	src/drivers/ppg.c	name	22
+0x8308a6	PPG_CheckId	src/drivers/ppg.c	name	48
+0x8308d6	FUN_008308d6	src/drivers/ppg.c	guess: 1 of 1 callees	14
+0x8308e4	PPG_ReadFifo	src/drivers/ppg.c	name	382
+0x830a62	PPG_ReadLevels	src/drivers/ppg.c	name	100
+0x830ac6	FUN_00830ac6	src/drivers/ppg.c	guess: 1 of 1 callers	18
+0x830ad8	FUN_00830ad8	src/drivers/ppg.c	guess: 1 of 1 callees	36
+0x830afc	FUN_00830afc	src/drivers/ppg.c	guess: 4 of 4 callers	18
+0x830b0e	FUN_00830b0e	src/lib/runtime.c	guess: 1 of 1 callees	14
+0x830b3e	FUN_00830b3e	src/drivers/ppg.c	guess: 2 of 2 callers	32
+0x830b5e	FUN_00830b5e	src/system/timers.c	guess: 1 of 1 callees	18
+0x830b70	FUN_00830b70	src/drivers/ppg.c	guess: 2 of 3 callers	34
+0x830b92	FUN_00830b92	src/drivers/ppg.c	guess: 1 of 1 callers	24
+0x830baa	FUN_00830baa	src/drivers/ppg.c	guess: 1 of 1 callers	160
+0x830c6a	FUN_00830c6a	src/system/timers.c	guess: 1 of 1 callees	18
+0x830c7c	FUN_00830c7c	src/drivers/ppg.c	guess: 1 of 1 callers	34
+0x830c9e	PPG_StartMode	src/drivers/ppg.c	name	62
+0x830d86	FUN_00830d86	src/drivers/ppg.c	guess: 2 of 2 callees	24
+0x830d9e	FUN_00830d9e	src/drivers/ppg.c	guess: 1 of 1 callers	286
+0x830ebc	PPG_ProcessBlock	src/drivers/ppg.c	name	360
+0x831024	FUN_00831024	src/drivers/ppg.c	guess: 8 of 13 callees	216
+0x83113a	FUN_0083113a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	178
+0x8311f0	FUN_008311f0	src/drivers/ppg.c	guess: 3 of 5 callees	168
+0x831298	FUN_00831298	src/drivers/ppg.c	guess: 2 of 2 callees	64
+0x8312d8	PPG_HasSkinContact	src/drivers/ppg.c	name	16
+0x8312e8	PPG_GetContactState	src/drivers/ppg.c	name	6
+0x8312ee	HR_GetCurrentBpm	src/health/heart_rate.c	name	16
+0x8312fe	MEAS_ClearActiveMask	src/health/measurement.c	name	14
+0x83130c	MEAS_GetActiveMask	src/health/measurement.c	name	6
+0x831312	PPG_Shutdown	src/drivers/ppg.c	name	18
+0x831324	MEAS_StopAllMeasurements	src/health/measurement.c	name	10
+0x83132e	FUN_0083132e	src/drivers/ppg.c	guess: 1 of 1 callers	8
+0x831336	thunk_FUN_00831024	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x831368	FUN_00831368	src/drivers/ppg.c	guess: 4 of 4 callees	436
+0x83151c	FUN_0083151c	src/drivers/ppg.c	guess: 1 of 1 callers	12
+0x831528	FUN_00831528	src/drivers/ppg.c	guess: 3 of 4 callees	32
+0x831548	FUN_00831548	src/drivers/ppg.c	guess: 2 of 2 callees	142
+0x8315d6	FUN_008315d6	src/drivers/ppg.c	guess: 1 of 1 callees	22
+0x831604	PPG_SetLedIndicator	src/drivers/ppg.c	name	486
+0x8317ea	FUN_008317ea	src/drivers/ppg.c	guess: 2 of 2 callees	426
+0x831994	FUN_00831994	src/drivers/ppg.c	guess: 2 of 2 callees	116
+0x831a0c	FUN_00831a0c	src/drivers/ppg.c	guess: 2 of 2 callees	302
+0x831b3a	FUN_00831b3a	src/drivers/ppg.c	guess: 4 of 4 callees	432
+0x831cea	FUN_00831cea	src/drivers/ppg.c	guess: 4 of 4 callees	434
+0x831e9e	FUN_00831e9e	src/drivers/ppg.c	guess: 1 of 1 callees	92
+0x831efa	FUN_00831efa	src/drivers/ppg.c	guess: 3 of 3 callees	44
+0x831f26	FUN_00831f26	src/drivers/ppg.c	guess: 5 of 6 callees	650
+0x8321e8	PPG_InitMeasure	src/drivers/ppg.c	name	440
+0x8323a0	FUN_008323a0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	42
+0x8323ca	FUN_008323ca	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
+0x8323d6	FUN_008323d6	src/drivers/ppg.c	guess: 3 of 3 callees	74
+0x832420	FUN_00832420	src/drivers/ppg.c	guess: 1 of 1 callees	70
+0x832466	FUN_00832466	src/drivers/ppg.c	guess: 3 of 3 callees	70
+0x8324ac	PPG_ResetOnWearOff	src/drivers/ppg.c	name	154
+0x832546	PPG_SetMode	src/drivers/ppg.c	name	16
+0x8325a8	PPG_WearDetect	src/drivers/ppg.c	name	206
+0x832676	FUN_00832676	src/lib/runtime.c	guess: 2 of 2 callees	170
+0x832720	FUN_00832720	src/drivers/ppg.c	guess: 3 of 4 callees	76
+0x83276c	FUN_0083276c	src/drivers/ppg.c	guess: 2 of 3 callees	48
+0x8327dc	PPG_StopSampling	src/drivers/ppg.c	name	46
+0x83280a	FUN_0083280a	src/drivers/ppg.c	guess: 1 of 1 callers	16
+0x83281a	PPG_GetWearDetectState	src/drivers/ppg.c	name	6
+0x832820	FUN_00832820	src/unsorted/unsorted.c	callers and callees don't agree on a topic	50
+0x832852	PPG_ReadBlock	src/drivers/ppg.c	name	194
+0x832932	PPG_SetMeasureMode	src/drivers/ppg.c	name	6
+0x832938	FUN_00832938	src/drivers/ppg.c	guess: 2 of 2 callees	80
+0x832988	FUN_00832988	src/drivers/ppg.c	guess: 1 of 1 callers	8
+0x832990	FUN_00832990	src/drivers/ppg.c	guess: 2 of 3 callers	8
+0x832998	FUN_00832998	src/drivers/ppg.c	guess: 2 of 2 callers	12
+0x8329a4	FUN_008329a4	src/drivers/ppg.c	guess: 2 of 2 callers	10
+0x8329ae	PPG_SetOffsetDac	src/drivers/ppg.c	name	34
+0x8329d0	PPG_ReadChannelValue	src/drivers/ppg.c	name	16
+0x8329e0	PPG_FindOffset	src/drivers/ppg.c	name	108
+0x832a4c	FUN_00832a4c	src/drivers/ppg.c	guess: 1 of 1 callees	16
+0x832a5c	PPG_WriteThresholds	src/drivers/ppg.c	name	88
+0x832ab4	PPG_ConfigureMeasureRegisters	src/drivers/ppg.c	name	412
+0x832c50	FUN_00832c50	src/drivers/ppg.c	guess: 2 of 2 callers	36
+0x832c74	FUN_00832c74	src/drivers/ppg.c	guess: 3 of 4 callees	188
+0x832d56	FUN_00832d56	src/drivers/ppg.c	guess: 3 of 4 callees	210
+0x832e28	PPG_GetWearThreshold	src/drivers/ppg.c	name	66
+0x832e6a	PPG_UpdateWearThreshold	src/drivers/ppg.c	name	54
+0x832ea0	FUN_00832ea0	src/drivers/ppg.c	guess: 1 of 1 callers	72
+0x832ee8	PPG_Initialize	src/drivers/ppg.c	name	78
+0x832f36	PPG_StoreCalibration	src/drivers/ppg.c	name	28
+0x832f52	PPG_InitializeForCalibration	src/drivers/ppg.c	name	70
+0x832f98	PPG_CalibrateOffsets	src/drivers/ppg.c	name	106
+0x833002	FUN_00833002	src/drivers/charger.c	guess: 1 of 1 callers	26
+0x83301c	FUN_0083301c	src/drivers/ppg.c	guess: 2 of 2 callees	58
+0x8330ac	FUN_008330ac	src/drivers/ppg.c	guess: 4 of 4 callees	438
+0x833262	FUN_00833262	src/unsorted/unsorted.c	callers and callees don't agree on a topic	78
+0x8332b0	FUN_008332b0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
+0x8332bc	FUN_008332bc	src/lib/runtime.c	guess: 4 of 5 callees	156
+0x833358	FUN_00833358	src/drivers/ppg.c	guess: 4 of 4 callees	198
+0x83341e	FUN_0083341e	src/drivers/ppg.c	guess: 3 of 3 callees	66
+0x833460	FUN_00833460	src/drivers/ppg.c	guess: 2 of 2 callees	94
+0x8334be	FUN_008334be	src/drivers/ppg.c	guess: 3 of 3 callees	70
+0x833504	FUN_00833504	src/lib/runtime.c	guess: 1 of 1 callees	14
+0x833568	FUN_00833568	src/drivers/ppg.c	guess: 1 of 1 callers	54
+0x83359e	FUN_0083359e	src/lib/runtime.c	guess: 1 of 1 callees	322
+0x833722	FUN_00833722	src/unsorted/unsorted.c	callers and callees don't agree on a topic	78
+0x8337ca	FUN_008337ca	src/unsorted/unsorted.c	callers and callees don't agree on a topic	52
+0x833822	FUN_00833822	src/drivers/ppg.c	guess: 1 of 1 callers	18
+0x833834	FUN_00833834	src/drivers/ppg.c	guess: 1 of 1 callers	6
+0x83383a	FUN_0083383a	src/drivers/ppg.c	guess: 1 of 1 callers	76
+0x833886	FUN_00833886	src/drivers/ppg.c	guess: 1 of 1 callers	220
+0x833984	FUN_00833984	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x833986	FUN_00833986	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x833988	FUN_00833988	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x83398a	TOUCH_ApplyHook	src/drivers/led_button_touch.c	name	2
+0x83398c	FUN_0083398c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	14
+0x8339e0	FUN_008339e0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
+0x8339f2	FUN_008339f2	src/unsorted/unsorted.c	callers and callees don't agree on a topic	74
+0x833a3c	SYS_AllocateBuffer	src/system/system.c	name	16
+0x833ae8	SYS_FreeBuffer	src/system/system.c	name	8
+0x833afc	FUN_00833afc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	24
+0x833b70	FUN_00833b70	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
+0x833b8c	FUN_00833b8c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	180
+0x833c82	FUN_00833c82	src/unsorted/unsorted.c	callers and callees don't agree on a topic	30
+0x833ca0	PAD_Config	src/platform/gpio.c	name	96
+0x833d00	FUN_00833d00	src/unsorted/unsorted.c	callers and callees don't agree on a topic	38
+0x833d26	FUN_00833d26	src/unsorted/unsorted.c	callers and callees don't agree on a topic	40
+0x833d4e	FUN_00833d4e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	38
+0x833d74	FUN_00833d74	src/unsorted/unsorted.c	callers and callees don't agree on a topic	28
+0x833dda	FUN_00833dda	src/unsorted/unsorted.c	callers and callees don't agree on a topic	40
+0x833e02	thunk_FUN_00833dda	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x833e9c	FUN_00833e9c	src/platform/i2c.c	guess: 1 of 1 callers	38
+0x833ec2	FUN_00833ec2	src/unsorted/unsorted.c	callers and callees don't agree on a topic	40
+0x833f12	FUN_00833f12	src/unsorted/unsorted.c	callers and callees don't agree on a topic	40
+0x833fbc	FUN_00833fbc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	38
+0x833fe2	FUN_00833fe2	src/unsorted/unsorted.c	callers and callees don't agree on a topic	186
+0x83409c	FUN_0083409c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
+0x8340a6	FUN_008340a6	src/system/time.c	guess: 1 of 1 callers	24
+0x8340be	FUN_008340be	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
+0x8340e6	FUN_008340e6	src/system/time.c	guess: 1 of 1 callers	18
+0x8340f8	FUN_008340f8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
+0x83410c	FUN_0083410c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	32
+0x83414c	FUN_0083414c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
+0x8341a8	FUN_008341a8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	32
+0x8341c8	FUN_008341c8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	28
+0x834218	FUN_00834218	src/unsorted/unsorted.c	callers and callees don't agree on a topic	252
+0x8343cc	FUN_008343cc	src/platform/i2c.c	guess: 1 of 1 callers	88
+0x834424	FUN_00834424	src/unsorted/unsorted.c	callers and callees don't agree on a topic	78
+0x834528	FUN_00834528	src/platform/i2c.c	guess: 1 of 1 callers	376
+0x8346a0	I2C_DeInit	src/platform/i2c.c	name	36
+0x8346c4	FUN_008346c4	src/platform/i2c.c	guess: 1 of 1 callers	38
+0x8346ea	FUN_008346ea	src/platform/i2c.c	guess: 1 of 1 callers	20
+0x8346fe	FUN_008346fe	src/platform/i2c.c	guess: 2 of 3 callers	64
+0x83473e	I2C_MasterWrite	src/platform/i2c.c	name	86
+0x834794	FUN_00834794	src/platform/i2c.c	guess: 1 of 1 callees	126
+0x834812	I2C_RepeatRead	src/platform/i2c.c	name	188
+0x834990	FUN_00834990	src/unsorted/unsorted.c	callers and callees don't agree on a topic	184
+0x834a48	FUN_00834a48	src/unsorted/unsorted.c	callers and callees don't agree on a topic	26
+0x834a62	FUN_00834a62	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
+0x834a74	FUN_00834a74	src/unsorted/unsorted.c	callers and callees don't agree on a topic	8
+0x834a7c	FUN_00834a7c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
+0x834a8e	FUN_00834a8e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	54
+0x834b14	FUN_00834b14	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
+0x834b24	FUN_00834b24	src/unsorted/unsorted.c	callers and callees don't agree on a topic	276
+0x834c38	FUN_00834c38	src/unsorted/unsorted.c	callers and callees don't agree on a topic	82
+0x834c8a	ADC_Cmd	src/drivers/battery.c	name	144
+0x834d1a	FUN_00834d1a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
+0x834d2a	ADC_ReadRawData	src/drivers/battery.c	name	22
+0x834dce	ADC_BypassCmd	src/drivers/battery.c	name	46
+0x834dfc	ADC_GetIntFlagStatus	src/drivers/battery.c	name	16
+0x834e0c	ADC_ClearIntPendingBit	src/drivers/battery.c	name	10
+0x834e30	FUN_00834e30	src/lib/runtime.c	guess: 1 of 1 callees	218
+0x834f0a	FUN_00834f0a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	26
+0x834f24	FUN_00834f24	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
+0x834f3c	FUN_00834f3c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
+0x834f4e	FUN_00834f4e	src/lib/runtime.c	guess: 1 of 1 callees	30
+0x834fbc	BLE_SetServiceParameter	src/ble/ble.c	name	52
+0x834ff0	FUN_00834ff0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	74
+0x83503a	FUN_0083503a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	26
+0x835054	FUN_00835054	src/unsorted/unsorted.c	callers and callees don't agree on a topic	112
+0x83511a	FUN_0083511a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	100
+0x8351e0	BLE_SetBatteryServiceParameter	src/ble/ble.c	name	42
+0x83520a	FUN_0083520a	src/ble/realtek_gap.c	guess: 1 of 1 callees	24
+0x835222	FUN_00835222	src/ble/realtek_gap.c	guess: 1 of 1 callees	36
+0x835246	FUN_00835246	src/unsorted/unsorted.c	callers and callees don't agree on a topic	90
+0x8352a0	FUN_008352a0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	82
+0x8354f0	FUN_008354f0	src/ble/realtek_gap.c	guess: 2 of 3 callees	510
+0x835692	FUN_00835692	src/unsorted/unsorted.c	callers and callees don't agree on a topic	22
+0x835700	FUN_00835700	src/ble/realtek_gap.c	guess: 1 of 1 callers	12
+0x83570c	FUN_0083570c	src/ble/realtek_gap.c	guess: 3 of 4 callees	336
+0x835882	le_vendor_more_precise_32k_option	src/ble/realtek_gap.c	name	42
+0x8358ac	FUN_008358ac	src/ble/realtek_gap.c	guess: 1 of 1 callees	40
+0x83596c	FUN_0083596c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	38
+0x835992	FUN_00835992	src/ble/realtek_gap.c	guess: 1 of 1 callees	22
+0x8359b4	btif_vendor_cmd_req	src/ble/realtek_gap.c	name	26
+0x8359ce	btif_sw_reset_req	src/ble/realtek_gap.c	name	18
+0x835a50	gap_start_bt_stack	src/ble/realtek_gap.c	name	28
+0x835a6c	gap_register_app_cb	src/ble/realtek_gap.c	name	18
+0x835a7e	gap_set_param	src/ble/realtek_gap.c	name	28
+0x835a9a	gap_get_param	src/ble/realtek_gap.c	name	22
+0x835ab0	gap_set_pairable_mode	src/ble/realtek_gap.c	name	18
+0x835ae8	gap_handle_msg	src/ble/realtek_gap.c	name	14
+0x835af6	gap_buffer_free	src/ble/realtek_gap.c	name	20
+0x835b0a	gap_register_extend_cb	src/ble/realtek_gap.c	name	14
+0x835b26	le_gap_init	src/ble/realtek_gap.c	name	18
+0x835b58	le_register_app_cb	src/ble/realtek_gap.c	name	18
+0x835b6a	le_set_gap_param	src/ble/realtek_gap.c	name	28
+0x835c36	server_init	src/ble/realtek_gap.c	name	14
+0x835c44	server_builtin_service_reg	src/ble/realtek_gap.c	name	12
+0x835c50	server_add_service	src/ble/realtek_gap.c	name	44
+0x835c7c	server_add_service_by_start_handle	src/ble/realtek_gap.c	name	44
+0x835ca8	server_register_app_cb	src/ble/realtek_gap.c	name	14
+0x835cb6	server_attr_read_confirm	src/ble/realtek_gap.c	name	42
+0x835ce0	server_exec_write_confirm	src/ble/realtek_gap.c	name	28
+0x835d1a	server_send_data	src/ble/realtek_gap.c	name	42
+0x835d44	server_get_write_cmd_data_buffer	src/ble/realtek_gap.c	name	28
+0x835f48	client_send_exchange_mtu_req	src/ble/realtek_gap.c	name	20
+0x835f5c	le_adv_set_param	src/ble/realtek_gap.c	name	28
+0x835f8e	le_adv_start	src/ble/realtek_gap.c	name	18
+0x835fa0	le_adv_stop	src/ble/realtek_gap.c	name	18
+0x835fb2	le_adv_update_param	src/ble/realtek_gap.c	name	18
+0x835fd6	le_adv_set_tx_power	src/ble/realtek_gap.c	name	22
+0x83605c	le_get_conn_param	src/ble/realtek_gap.c	name	28
+0x836078	le_get_conn_info	src/ble/realtek_gap.c	name	26
+0x836092	le_get_conn_addr	src/ble/realtek_gap.c	name	28
+0x8360ae	le_get_conn_id	src/ble/realtek_gap.c	name	28
+0x8360ee	le_disconnect	src/ble/realtek_gap.c	name	20
+0x8361f4	le_update_conn_param	src/ble/realtek_gap.c	name	42
+0x836264	le_bond_set_param	src/ble/realtek_gap.c	name	30
+0x836280	le_bond_get_param	src/ble/realtek_gap.c	name	20
+0x8362a8	le_bond_get_display_key	src/ble/realtek_gap.c	name	22
+0x8362be	le_bond_passkey_input_confirm	src/ble/realtek_gap.c	name	28
+0x8362f0	le_bond_just_work_confirm	src/ble/realtek_gap.c	name	22
+0x836306	le_bond_passkey_display_confirm	src/ble/realtek_gap.c	name	22
+0x8363aa	le_link_check_conn_id_internal	src/ble/realtek_gap.c	name	22
+0x8363c0	le_get_conn_id_by_handle	src/ble/realtek_gap.c	name	22
+0x8363d6	flash_save_local_name	src/ble/realtek_gap.c	name	18
+0x836454	le_find_key_entry_by_idx	src/ble/realtek_gap.c	name	18
+0x836466	le_get_bond_dev_num	src/ble/realtek_gap.c	name	18
+0x836762	le_ext_adv_set_adv_data	src/ble/realtek_gap.c	name	28
+0x83677e	le_ext_adv_set_scan_response_data	src/ble/realtek_gap.c	name	26
+0x836962	gatt_register_callback	src/ble/realtek_gap.c	name	12
+0x83696e	gaps_set_parameter	src/ble/realtek_gap.c	name	28
+0x836a80	FUN_00836a80	src/unsorted/unsorted.c	callers and callees don't agree on a topic	66
+0x836ac2	ADC_ApplyCalibrationCurve	src/drivers/battery.c	name	82
+0x836b14	FUN_00836b14	src/unsorted/unsorted.c	callers and callees don't agree on a topic	456
+0x836cdc	ADC_GetVoltage	src/drivers/battery.c	name	132
+0x836d8c	FUN_00836d8c	src/ble/ble.c	guess: 1 of 1 callers	36
+0x836db4	FUN_00836db4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	50
+0x836dec	FUN_00836dec	src/unsorted/unsorted.c	callers and callees don't agree on a topic	44
+0x836e18	FUN_00836e18	src/unsorted/unsorted.c	callers and callees don't agree on a topic	34
+0x836e3a	FUN_00836e3a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	82
+0x836e8c	FUN_00836e8c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	90
+0x836ef8	FUN_00836ef8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	84
+0x836f50	FUN_00836f50	src/unsorted/unsorted.c	callers and callees don't agree on a topic	306
+0x837088	LIBC_Srand	src/lib/runtime.c	name	44
+0x8370b4	FUN_008370b4	src/lib/runtime.c	guess: 1 of 1 callees	4
+0x8370c4	LIBC_Strncmp	src/lib/runtime.c	name	154
+0x83717c	FUN_0083717c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	28
+0x837198	FUN_00837198	src/unsorted/unsorted.c	callers and callees don't agree on a topic	22
+0x8371ae	__aeabi_uidiv	src/lib/runtime.c	name	20
+0x8371c2	__aeabi_uidivmod	src/lib/runtime.c	name	324
+0x837308	LIBC_AddDoubleMagnitudes	src/lib/runtime.c	name	290
+0x83742a	LIBC_SubtractDoubleMagnitudes	src/lib/runtime.c	name	470
+0x837600	LIBC_AddDouble	src/lib/runtime.c	name	26
+0x83761a	LIBC_SubtractDouble	src/lib/runtime.c	name	22
+0x837660	LIBC_DivideDouble	src/lib/runtime.c	name	1050
+0x837a90	FUN_00837a90	src/lib/runtime.c	guess: 1 of 1 callees	20
+0x837aa8	LIBC_ConvertDoubleToInt	src/lib/runtime.c	name	98
+0x837b14	LIBC_ConvertDoubleToUint	src/lib/runtime.c	name	68
+0x837b9e	LIBC_ConvertIntToDouble	src/lib/runtime.c	name	82
+0x837bae	LIBC_ConvertUintToDouble	src/lib/runtime.c	name	6
+0x837bb4	LIBC_MultiplyDoubles	src/lib/runtime.c	name	558
+0x837dfc	FUN_00837dfc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	84
+0x837e5c	FUN_00837e5c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	334
+0x837fbc	FUN_00837fbc	src/lib/runtime.c	guess: 1 of 1 callers	76
+0x838008	MATH_FloatToUint	src/lib/runtime.c	name	48
+0x838080	MATH_IntToFloat	src/lib/runtime.c	name	88
+0x838090	MATH_ConvertUintToFloat	src/lib/runtime.c	name	6
+0x8380a0	LIBC_SetErrno	src/lib/runtime.c	name	12
+0x8380ac	FUN_008380ac	src/unsorted/unsorted.c	callers and callees don't agree on a topic	176
+0x838166	FUN_00838166	src/unsorted/unsorted.c	callers and callees don't agree on a topic	32
+0x83818c	FUN_0083818c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
+0x8381cc	FUN_008381cc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	30
+0x83826a	FUN_0083826a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	40
+0x838294	LIBC_CompareDoubleFlags	src/lib/runtime.c	name	140
+0x838324	LIBC_SqrtDoubleCore	src/lib/runtime.c	name	248
+0x838424	LIBC_GetErrnoAddress	src/lib/runtime.c	name	4
+0x83842c	LIBC_HandleFloatException	src/lib/runtime.c	name	46
+0x83845c	LIBC_CompareDoubleNan	src/lib/runtime.c	name	14
+0x838470	FUN_00838470	src/lib/runtime.c	guess: 1 of 1 callers	94
+0x8384ce	HRLIB_AverageMostFrequent	src/vendor/hr_library.c	name	298
+0x8385f8	BLE_SetMacAddress	src/ble/ble.c	name	70
+0x83865c	__ARM_common_switch8	src/lib/runtime.c	name	26
+0x838678	FUN_00838678	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
+0x8386ac	FUN_008386ac	src/unsorted/unsorted.c	callers and callees don't agree on a topic	32
+0x8386fc	FUN_008386fc	src/system/system.c	guess: 1 of 1 callers	174
+0x8387cc	FUN_008387cc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	14
+0x8387dc	FUN_008387dc	src/system/time.c	guess: 2 of 2 callees	56
+0x838818	FUN_00838818	src/lib/runtime.c	guess: 1 of 1 callees	16
+0x8388c8	FUN_008388c8	src/lib/runtime.c	guess: 3 of 3 callees	58
+0x838914	SYS_UpdateConfigItems	src/system/system.c	name	384
+0x838afc	FUN_00838afc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	198
+0x838c08	SLEEP_RandomDuration	src/health/sleep.c	name	138
+0x838c94	FUN_00838c94	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
+0x838cac	TIME_GetMinutesOfDay	src/system/time.c	name	24
+0x838cc4	TIME_GetDayIndex	src/system/time.c	name	14
+0x838cd8	TIME_IsNightTime	src/system/time.c	name	20
+0x838cf4	FUN_00838cf4	src/lib/runtime.c	guess: 1 of 1 callers	120
+0x838d74	FUN_00838d74	src/lib/runtime.c	guess: 1 of 1 callers	318
+0x838ecc	FUN_00838ecc	src/lib/runtime.c	guess: 1 of 1 callers	386
+0x83905c	FUN_0083905c	src/lib/runtime.c	guess: 3 of 3 callers	44
+0x83908c	FUN_0083908c	src/lib/runtime.c	guess: 2 of 2 callers	34
+0x8390b8	FUN_008390b8	src/lib/runtime.c	guess: 1 of 1 callers	86
+0x839118	FUN_00839118	src/unsorted/unsorted.c	callers and callees don't agree on a topic	278
+0x83923c	FUN_0083923c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
+0x83924c	FUN_0083924c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
+0x83925c	FUN_0083925c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
+0x83926c	FUN_0083926c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
+0x83927c	FUN_0083927c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
+0x83928c	FUN_0083928c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
+0x8392a0	FUN_008392a0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
+0x8392cc	FUN_008392cc	src/lib/runtime.c	guess: 6 of 10 callees	508
+0x8394e0	FUN_008394e0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
+0x8394f8	FUN_008394f8	src/lib/runtime.c	guess: 1 of 1 callees	24
+0x839514	STEP_SetUserProfile	src/health/step_detector.c	name	122
+0x839594	FUN_00839594	src/lib/runtime.c	guess: 1 of 1 callees	24
+0x8395b4	FUN_008395b4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	8
+0x8395c0	GESTURE_DetectWristMotion	src/health/step_detector.c	name	1338
+0x839b50	FUN_00839b50	src/lib/runtime.c	guess: 1 of 1 callers	24
+0x839b6c	FUN_00839b6c	src/lib/runtime.c	guess: 1 of 1 callees	132
+0x839bf4	FUN_00839bf4	src/drivers/accelerometer.c	guess: 1 of 1 callees	140
+0x839c88	FUN_00839c88	src/unsorted/unsorted.c	callers and callees don't agree on a topic	22
+0x839ca4	FUN_00839ca4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	86
+0x839d00	FUN_00839d00	src/unsorted/unsorted.c	callers and callees don't agree on a topic	6
+0x839d0c	FUN_00839d0c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	30
+0x839d5c	SLEEP_GenerateFakeNight	src/health/sleep.c	name	236
+0x839e4c	SLEEP_BuildSummary	src/health/sleep.c	name	138
+0x839edc	SLEEP_GetSleepState	src/health/sleep.c	name	6
+0x839ee8	FUN_00839ee8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	26
+0x839f08	FUN_00839f08	src/lib/runtime.c	guess: 1 of 1 callees	14
+0x839f4c	SLEEP_StateMachine	src/health/sleep.c	name	114
+0x83a024	FUN_0083a024	src/unsorted/unsorted.c	callers and callees don't agree on a topic	264
+0x83a138	FUN_0083a138	src/unsorted/unsorted.c	callers and callees don't agree on a topic	360
+0x83a2b0	FUN_0083a2b0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	484
+0x83a4a8	SLEEP_ResetNightState	src/health/sleep.c	name	22
+0x83a4c4	FUN_0083a4c4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	106
+0x83a534	SLEEP_CheckSegmentTime	src/health/sleep.c	name	46
+0x83a56c	SLEEP_PickRandomStage	src/health/sleep.c	name	248
+0x83a668	FUN_0083a668	src/health/sleep.c	guess: 1 of 1 callees	48
+0x83a6a0	FUN_0083a6a0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
+0x83a6cc	SLEEP_IsSessionActive	src/health/sleep.c	name	20
+0x83a6e4	SLEEP_PickNextStage	src/health/sleep.c	name	88
+0x83a744	FUN_0083a744	src/unsorted/unsorted.c	callers and callees don't agree on a topic	34
+0x83a770	SLEEP_IsSessionShort	src/health/sleep.c	name	26
+0x83a790	SLEEP_AppendSegment	src/health/sleep.c	name	352
+0x83a8f8	FUN_0083a8f8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	116
+0x83a974	FUN_0083a974	src/drivers/ppg.c	guess: 1 of 1 callers	16
+0x83a988	LIBC_SqrtDouble	src/lib/runtime.c	name	66
+0x83a9d0	FUN_0083a9d0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
+0x83a9e0	HRLIB_GetShortResult	src/vendor/hr_library.c	name	40
+0x83aa0c	HRLIB_SetLimitsForAge	src/vendor/hr_library.c	name	484
+0x83abf8	HRLIB_MeanAbsoluteDeviation	src/vendor/hr_library.c	name	60
+0x83ac34	HRLIB_ClassifyMotionIntensity	src/vendor/hr_library.c	name	542
+0x83ae5c	HRLIB_ResetMotionState	src/vendor/hr_library.c	name	180
+0x83af14	HRLIB_CalcSignalQuality	src/vendor/hr_library.c	name	894
+0x83b2a0	HRLIB_ProcessSample	src/vendor/hr_library.c	name	7154
+0x83cefc	FUN_0083cefc	src/drivers/ppg.c	guess: 2 of 2 callers	14
+0x83cf10	HRLIB_GetResult	src/vendor/hr_library.c	name	200
+0x83cfdc	HRLIB_ResetState	src/vendor/hr_library.c	name	402
+0x83d178	HRLIB_ResetOnWearChange	src/vendor/hr_library.c	name	10
+0x83d184	HRLIB_FeedBlock	src/vendor/hr_library.c	name	84
+0x83d1dc	FUN_0083d1dc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	8
+0x83d1ec	HRLIB_FindSpectralPeaks	src/vendor/hr_library.c	name	914
+0x83d58c	HRLIB_ClassifyMotionLevel	src/vendor/hr_library.c	name	956
+0x83d948	FUN_0083d948	src/drivers/ppg.c	guess: 1 of 1 callers	3592
+0x83e7a4	FUN_0083e7a4	src/drivers/ppg.c	guess: 1 of 1 callers	14
+0x83e7b8	FUN_0083e7b8	src/drivers/ppg.c	guess: 1 of 1 callers	78
+0x83e80c	FUN_0083e80c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	518
+0x83ea24	FUN_0083ea24	src/drivers/ppg.c	guess: 1 of 1 callers	8
+0x83ea2c	FUN_0083ea2c	src/drivers/ppg.c	guess: 1 of 1 callers	68
+0x83ea74	MATH_FindMaxByte	src/lib/runtime.c	name	24
+0x83ea8c	FUN_0083ea8c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	42
+0x83eabc	FUN_0083eabc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
+0x83ead8	FUN_0083ead8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	280
+0x83ebf4	HRLIB_CrossCorrelate	src/vendor/hr_library.c	name	262
+0x83ecfc	LIBC_CompareDouble	src/lib/runtime.c	name	100
+0x83ed64	LIBC_AddFloat	src/lib/runtime.c	name	134
+0x83edf0	LIBC_MultiplyFloat	src/lib/runtime.c	name	172
+0x83eeac	LIBC_SubFloat	src/lib/runtime.c	name	186
+0x83f076	FUN_0083f076	src/unsorted/unsorted.c	callers and callees don't agree on a topic	1
+0x83f68c	FUN_0083f68c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	6
+0x83f73e	FUN_0083f73e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
+0x83fc6e	FUN_0083fc6e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	48
+0x83fd6e	FUN_0083fd6e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	1
+0x84022c	FUN_0084022c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	72
+0x840c4c	FUN_00840c4c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	168

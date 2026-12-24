@@ -3,7 +3,12 @@
 
 The project databases are binary and rewritten on every save, so git ignores
 them. What git keeps is a Ghidra XML export of every program, which diffs line
-by line and rebuilds the projects exactly.
+by line, plus a sidecar file (ExportSidecar.java) for what the XML leaves out:
+signatures, analysis references, flow overrides, namespaces, overlay markup and
+the memory layout with the original file's bytes. A rebuild imports the XML's
+header, recreates the memory from the sidecar (RebuildProgram.java), loads the
+XML's markup and applies the sidecar (ApplySidecar.java). Together they rebuild
+the projects exactly.
 
   ghidra-project export  [--root DIR] [--quiet]
       Export every project DIR/<name>.gpr to DIR/export/<name>/. Ghidra must
@@ -32,6 +37,7 @@ SCRIPTS = REPO / "ghidra_scripts"
 DEFAULT_ROOT = REPO / "docs" / "re" / "ghidra"
 REPO_TOKEN = "$REPO_ROOT"
 LOCKED = 3
+PLACEHOLDER = "rebuild placeholder"  # RebuildProgram.java removes the block of this name
 
 
 class ExportError(Exception):
@@ -45,8 +51,11 @@ def headless(args: list[str]) -> str:
     if "Unable to lock project" in proc.stdout:
         raise PermissionError("the project is open in Ghidra")
     if proc.returncode != 0 or "ERROR REPORT" in proc.stdout:
-        tail = "\n".join(proc.stdout.splitlines()[-15:])
-        raise ExportError(f"analyzeHeadless {' '.join(args[:2])} failed:\n{tail}")
+        # Show the error lines themselves; a stack trace's tail hides the cause.
+        lines = proc.stdout.splitlines()
+        errors = [l for l in lines if "ERROR REPORT" in l or l.startswith("ERROR ")]
+        detail = "\n".join(errors[:10] or lines[-15:])
+        raise ExportError(f"analyzeHeadless {' '.join(args[:2])} failed:\n{detail}")
     return proc.stdout
 
 
@@ -84,9 +93,32 @@ def unmap_byte_mapped(xml: str) -> str:
     return xml
 
 
+def sort_symbols_at_same_address(xml: str) -> str:
+    """Ghidra writes the symbols at one address in the order they were created,
+    which a rebuild doesn't reproduce; which one is primary is an attribute, so
+    sorting them changes nothing in the program."""
+    lines = xml.split("\n")
+    out: list[str] = []
+    i = 0
+    address = re.compile(r'^\s*<SYMBOL ADDRESS="([^"]+)"')
+    while i < len(lines):
+        m = address.match(lines[i])
+        if not m:
+            out.append(lines[i])
+            i += 1
+            continue
+        j = i
+        while j < len(lines) and (n := address.match(lines[j])) and n.group(1) == m.group(1):
+            j += 1
+        out.extend(sorted(lines[i:j]))
+        i = j
+    return "\n".join(out)
+
+
 def normalise(xml: str, bytes_name: str) -> str:
     """Makes an export reproducible: same program, same text, on any machine."""
     xml = unmap_byte_mapped(xml)
+    xml = sort_symbols_at_same_address(xml)
     xml = re.sub(r'(<MEMORY_CONTENTS FILE_NAME=")[^"]*(")', rf'\g<1>{bytes_name}\g<2>', xml)
     # Bookkeeping that changes on every export or differs between a project and
     # its rebuild, without describing the program.
@@ -104,8 +136,9 @@ def export_project(gpr: Path, out_root: Path) -> tuple[int, int, int]:
     with tempfile.TemporaryDirectory(prefix="ghidra-export-") as tmp:
         raw, staged = Path(tmp, "raw"), Path(tmp, "staged")
         raw.mkdir()
-        headless([str(gpr.parent), name, "-process", "-recursive", "-readOnly", "-noanalysis",
-                  "-scriptPath", str(SCRIPTS), "-postScript", "ExportProgramXml.java", str(raw)])
+        out = headless([str(gpr.parent), name, "-process", "-recursive", "-readOnly", "-noanalysis",
+                        "-scriptPath", str(SCRIPTS), "-postScript", "ExportProgramXml.java", str(raw),
+                        "-postScript", "ExportSidecar.java", str(raw)])
         for xml_path in sorted(raw.rglob("*.xml")):
             rel = xml_path.relative_to(raw)
             program = xml_path.name.removesuffix(".xml")
@@ -119,6 +152,10 @@ def export_project(gpr: Path, out_root: Path) -> tuple[int, int, int]:
                     raise ExportError(f"{rel}: expected one bytes file, found {sorted(files)}")
                 shutil.copyfile(xml_path.parent / files.pop(), dest / bytes_name)
             (dest / (program + ".xml")).write_text(normalise(text, bytes_name), encoding="utf-8")
+            sidecar = xml_path.with_name(program + ".sidecar")
+            if not sidecar.is_file():
+                raise ExportError(f"{rel}: ExportSidecar.java wrote no sidecar")
+            shutil.copyfile(sidecar, dest / sidecar.name)
         return sync(staged, out_root / name)
 
 
@@ -172,6 +209,26 @@ def cmd_export(root: Path, quiet: bool) -> int:
 
 # --- rebuild -------------------------------------------------------------------
 
+def header_only(xml: str, rel: Path, placeholder_bytes: str) -> str:
+    """The export's XML up to its first section after the program header
+    (description, source, processor and compiler), plus a one-byte placeholder
+    block: enough for the XML loader to make an otherwise empty program with
+    the right name, language and image base."""
+    start = xml.find("\n<PROGRAM ")
+    body = xml.find("\n", start + 1) if start >= 0 else -1
+    m = re.compile(r"^\s*<(?!/|DESCRIPTION|INFO_SOURCE|PROCESSOR|COMPILER)[A-Z_]+[\s>]", re.M).search(xml, body + 1)
+    if body < 0 or not m:
+        raise ExportError(f"{rel}: can't find the end of the program header")
+    # Headless import refuses a program without initialised memory;
+    # RebuildProgram removes this block.
+    base = re.search(r'IMAGE_BASE="([^"]+)"', xml[start:body])
+    placeholder = (f'    <MEMORY_MAP>\n        <MEMORY_SECTION NAME="{PLACEHOLDER}" '
+                   f'START_ADDR="{base.group(1) if base else "0"}" LENGTH="0x1">\n'
+                   f'            <MEMORY_CONTENTS FILE_NAME="{placeholder_bytes}" FILE_OFFSET="0x0" />\n'
+                   f'        </MEMORY_SECTION>\n    </MEMORY_MAP>\n')
+    return xml[:m.start()] + placeholder + "</PROGRAM>\n"
+
+
 def rebuild_project(root: Path, name: str, replace: bool) -> None:
     source = root / "export" / name
     gpr, rep = root / f"{name}.gpr", root / f"{name}.rep"
@@ -197,15 +254,42 @@ def rebuild_project(root: Path, name: str, replace: bool) -> None:
             work = Path(tmp, str(len(list(Path(tmp).iterdir()))))
             work.mkdir()
             text = xml_path.read_text(encoding="utf-8").replace(REPO_TOKEN, str(REPO))
-            (work / program).write_text(text, encoding="utf-8")
+            full = work / "full" / (program + ".xml")
+            full.parent.mkdir()
+            full.write_text(text, encoding="utf-8")
             bytes_path = xml_path.with_name(program + ".bytes")
             if bytes_path.exists():
-                shutil.copyfile(bytes_path, work / bytes_path.name)
+                shutil.copyfile(bytes_path, full.parent / bytes_path.name)
+            sidecar = xml_path.with_name(program + ".sidecar")
+            if not sidecar.is_file():
+                raise ExportError(f"{rel}: no sidecar; export the project again")
             folder = "/".join((name, *rel.parent.parts))
+            # The XML loader makes the program from the export's header alone;
+            # RebuildProgram builds its memory from the sidecar (the XML can't
+            # describe file-backed or byte-mapped blocks) and loads the rest of
+            # the XML into it. The XML stores "undefined NAME(void)" for
+            # functions that had no stored signature; RestoreDefaultSignatures
+            # undoes that, so the decompiler infers their parameters as it did
+            # in the original. ApplySidecar restores the rest of what the XML
+            # doesn't carry.
+            (work / "placeholder.bytes").write_bytes(b"\0")
+            (work / program).write_text(header_only(text, rel, "placeholder.bytes"), encoding="utf-8")
+            scripts = ["-scriptPath", str(SCRIPTS),
+                       "-postScript", "RebuildProgram.java", str(full), str(sidecar),
+                       "-postScript", "RestoreDefaultSignatures.java",
+                       "-postScript", "ApplySidecar.java", str(sidecar)]
             out = headless([str(root), folder, "-import", str(work / program),
-                            "-loader", "XmlLoader", "-noanalysis"])
-            if "Import succeeded" not in out:
+                            "-loader", "XmlLoader", "-noanalysis", *scripts])
+            if not all(s in out for s in ("Import succeeded", "rebuilt memory:", "unstored signatures",
+                                          "applied sidecar")):
                 raise ExportError(f"importing {rel} failed")
+            # The XML loader logs what it couldn't load (such as a function at a
+            # non-instruction entry, which ApplySidecar then creates); the
+            # re-export check after the rebuild catches anything left wrong.
+            messages = re.findall(r"^java\.\S+: .*$|^\S.*(?:ERROR|Error|error).*$",
+                                  out[out.index("XML loader messages:"):], re.M) if "XML loader messages:" in out else []
+            for message in messages[:5]:
+                print(f"ghidra-project: {rel}: note: XML loader: {message.strip()}", file=sys.stderr)
     print(f"ghidra-project: rebuilt {name} ({len(programs)} programs) from {source}")
 
 

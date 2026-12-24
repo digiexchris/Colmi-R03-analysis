@@ -26,19 +26,21 @@ None of these start while charging, and the periodic ones don't start while the 
 
 ## BLE
 
-Advertising interval, connection parameters and slave latency weren't traced. They're in the SDK's app configuration; `0x81e94c` is a pre-init hook called at reset (the scatter loader itself runs from `0x8071e0`): when the bootloader passes `r3 = 0x3399` it stores `ota_base` and `data_base` from the boot header, and it clears RAM at `0x128000`–`0x12DABB` and `0x12F5CC` (0xA34 bytes). The BLE setup calls are elsewhere and still untraced. Measure them on air with a phone or nRF sniffer instead: Gadgetbridge's log shows the negotiated connection interval.
+**Connection settings** (traced 2026-12-24): normally 100–125 ms with latency 4, 25–50 ms just after connecting, and a faster setting for some V2 commands. The table (`0x81F110`) and the selection code (`0x80d2d4`) are the same as 3.00.17's, described in [../R02_3.00.17_240903/power.md](../R02_3.00.17_240903/power.md).
+
+The advertising interval wasn't traced; `0x81e94c` is a pre-init hook called at reset (the scatter loader itself runs from `0x8071e0`): when the bootloader passes `r3 = 0x3399` it stores `ota_base` and `data_base` from the boot header, and it clears RAM at `0x128000`–`0x12DABB` and `0x12F5CC` (0xA34 bytes). The BLE setup calls are elsewhere and still untraced. Measure advertising on air with a phone or nRF sniffer; Gadgetbridge's log shows the connection interval the phone granted.
 
 ## Open items
 
 1. ~~The voltage → percentage curve and the shutdown voltage.~~ Traced 2026-12-23 (above).
 2. The accelerometer's effective sample rate.
-3. BLE advertising and connection parameters.
+3. BLE advertising settings. (~~Connection parameters~~: traced 2026-12-24, above.)
 4. Sleep current: measure on the bench.
 
 ## Audit (2026-12-22)
 
 Static only, so every finding stays **inferred**.
 
-Corrected: `0x81e94c` is a pre-init hook (the scatter loader runs from `0x8071e0`), not BLE setup. The BLE connection parameters are set elsewhere and still untraced.
+Corrected: `0x81e94c` is a pre-init hook (the scatter loader runs from `0x8071e0`), not BLE setup. The BLE connection parameters are set elsewhere (traced 2026-12-24, see BLE above).
 
 Re-review (2026-12-23), confirmed against the code: the reset handler `0x81e93c` calls the pre-init hook `0x81e94c`, then branches to `0x8071e0` (stack, scatter loader `0x808b10`, main); the per-minute function is `0x819340`; the automatic power-off runs only while not charging (`0x109B10` = 0) and not already soft-off.

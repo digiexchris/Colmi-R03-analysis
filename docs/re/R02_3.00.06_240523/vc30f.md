@@ -17,7 +17,7 @@ All findings are **inferred** from static analysis. Confirm the register sequenc
 
 | Reg | Access | Use (inferred) |
 | --- | --- | --- |
-| `0x03` | R | FIFO write index, 7 bits. The driver keeps its own read index and computes how many samples are new (`0x81cab0`, `0x81cc94`) |
+| `0x03` | R | FIFO write index, 7 bits. The driver keeps its own read index and computes how many samples are new (`0x81cc94`); the LED control reads it to find the newest sample (`0x81cab0`) |
 | `0x07`–`0x0A` | R | Two 16-bit big-endian counters that tick with the VC30F's internal oscillator; used to calibrate it against the MCU RTC (`0x81cdb4`, `0x81cff8`) |
 | `0x10` | W | Slot/channel enables: bit n = slot n (0 = green/HR, 1–2 = red/IR for SpO₂, inferred). `0x81cf90` clears one bit to drop a slot |
 | `0x11` | R/W | Control. The driver ORs `0xE0`; bit 4 is set when a slot is dropped and cleared in HR/SpO₂ modes. Bit 4 is read back as a status bit (`0x81d134`) |
@@ -98,6 +98,18 @@ Each FIFO interrupt, for the active work mode:
 5. Publish: result +0x62 = 2 (done), with HR at +0x5E or SpO₂ at +0x5F/+0x60. The measurement code ([hr-hrv.md](hr-hrv.md)) reads these through `0x81241c`, `0x812454` and `0x812410`.
 
 **Raw stream:** when the app state byte at `0x1041E0+3` is 1 or 2 (set by command 0xC5), every batch is also sent on the V1 notify characteristic as `[C5, …11 bytes]`, carrying PPG and accelerometer samples (`0x81c95c`, `0x81c9f0`). This is what atc1441's "FasterRawValues" mod builds on; it changes one byte at `0x80CA0A` from `0x7D` to `0x20`.
+
+## Automatic LED control (`0x81cab0`, `0x81cb7c`)
+
+The driver adjusts each slot's LED current and photodiode gain itself while the PPG runs. The code is identical in 3.00.17 (`0x81d07c`, `0x81d148`). Inferred from static analysis.
+
+- **Input:** the newest raw 16-bit sample of the slot, read straight from the FIFO. It runs only when bit 0 of the driver's status flags is set.
+- **Decision:** at 3770 (`0xEBA`) or above, step up towards the slot's current and gain limits; below 320 (`0x140`), step down towards 0; in between, change nothing.
+- **Current first:** the current moves until it reaches its target, and only then does the gain move, by 1 at a time.
+- **Step size:** 1 to 32. It grows by 22/16 (from 1 to 2 to 3 at the start) while the direction stays the same, and shrinks to 11/16 when the direction reverses.
+- **Marking:** the FIFO entry taken at the change is flagged (`0x81cc94`), so samples before and after it can be told apart.
+
+Until 2026-12-24 `0x81cab0` was noted as a "new-sample count", which was wrong: it returns no count.
 
 ## Calibration learner (`0x810ad4`, `0x81e2e4`)
 

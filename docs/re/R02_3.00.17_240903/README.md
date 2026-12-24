@@ -21,7 +21,7 @@ Every finding is **inferred** (static analysis only), like the 3.00.06 notes. Ad
 | --- | --- |
 | [firmware-synopsis.md](firmware-synopsis.md) | What changed, which 3.00.06 bugs are fixed or carried over, new bugs, improvement ideas |
 | [address-map.md](address-map.md) | Every named 3.00.06 function and cited address, with its 3.00.17 address |
-| [protocol.md](protocol.md) | 0x39 HRV history, new 0x3C, 0x69 without the wipe, the date-time reply flag, 0x9C charger write (possibly ship mode) |
+| [protocol.md](protocol.md) | 0x39 HRV history, new 0x3C, 0x69 without the wipe, the date-time reply flag, 0x9C charger write (shipping mode) |
 | [log-formats.md](log-formats.md) | The HRV log; everything else unchanged |
 | [memory-map.md](memory-map.md) | Flash `0x79000` for HRV, RAM shift, the BLE MAC change |
 | [hr-hrv.md](hr-hrv.md) | The HRV algorithm and its schedule; stress now runs the PPG 40 s; Vcare HR library change |
@@ -60,7 +60,7 @@ In addition to the 3.00.06 checklist:
 - [ ] HRV: values stored only at `hh:00` and none while asleep; the late-afternoon slots read past the record ([log-formats.md](log-formats.md)).
 - [ ] Battery: read the ADC offset at RAM `0x10429A` (device state +0x1E) with command 0xC0, and compare the reported percentage with a bench supply at the table voltages ([power.md](power.md)).
 - [ ] `[9C, 9C]`: whether the ring stays off until it is put on the charger.
-- [ ] What the battery ADC reads while a charger is attached (3.00.17 assumes 4.5 V), and the charger IC's part number and register map.
+- [ ] What the battery ADC reads while a charger is attached (3.00.17 assumes 4.5 V, the charger's programmed system output), and the marking on the charger IC (its registers match the MPS MP2662).
 
 
 **Independent review (2026-12-23).** A second reviewer checked 144 claims against both images: 107 agreed, 6 were wrong, 27 partly right and 4 can't be decided statically. Every wrong and partly-right finding was re-checked against the code before it was fixed. The main corrections: the HRV beat gate (rate forced to 80, so 45–136 bpm), the HRV timing (50 s, very probably never in time, so the fallback), the HRV algorithm also running in every HR measurement and feeding 0x69 type 10, the charger register history (3.00.06 wrote register 10 bit 3, not register 6 bit 5), the region-erase addresses, the 0x39 packet sizes, `[A1, 06]`, the sleep rule order and table, and the match statistics. New: the record-31 log overflow probably crashes the ring (HRV here; stress in both versions).

@@ -21,4 +21,4 @@ All findings are **inferred** (static analysis only). **Unchanged from 3.00.06.*
 ## Related changes elsewhere
 
 - The 0x69 handler no longer wipes the settings and logs (B-03 fixed, [protocol.md](protocol.md)).
-- `[9C, 9C]` additionally sets charger register 6 bit 5, which might be ship mode (a guess; the chip is unidentified) ([power.md](power.md)). That is a power-off a phone app can trigger which, if it really is ship mode, only a charger undoes.
+- `[9C, 9C]` additionally sets charger register 6 bit 5, which is shipping mode on the MP2662, the charger whose registers match ([power.md](power.md)). That is a power-off a phone app can trigger that only a charger undoes.

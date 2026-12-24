@@ -1,0 +1,189 @@
+arm-none-eabi-gcc -std=gnu17 -mcpu=cortex-m0 -mthumb -ffreestanding -fno-builtin -fsyntax-only -w -fmax-errors=0 -Wno-error -Wno-int-conversion -Wno-incompatible-pointer-types
+30 files, 17 without errors, 135 errors
+
+    25  too few arguments to function '…'; expected 1, have 0
+    18  too many arguments to function '…'; expected 0, have 1
+    15  invalid use of void expression
+    11  too few arguments to function '…'; expected 4, have 3
+    10  too few arguments to function '…'; expected 3, have 2
+     9  too few arguments to function '…'; expected 4, have 2
+     7  too many arguments to function '…'; expected 3, have 4
+     6  too few arguments to function '…'; expected 2, have 0
+     5  cast specifies array type
+     5  too few arguments to function '…'; expected 4, have 0
+     4  too few arguments to function '…'; expected 2, have 1
+     4  too many arguments to function '…'; expected 4, have 5
+     3  too few arguments to function '…'; expected 4, have 1
+     3  too many arguments to function '…'; expected 4, have 9
+     2  subscripted value is neither array nor pointer nor vector
+     2  cast specifies function type
+     2  too many arguments to function '…'; expected 2, have 3
+     2  too many arguments to function '…'; expected 1, have 2
+     1  '…' undeclared (first use in this function)
+     1  too few arguments to function '…'; expected 5, have 4
+
+## src/ble/ble.c: 1 errors
+src/ble/ble.c:607:13: error: 'switchD_008104b2_caseD_0' undeclared (first use in this function)
+## src/ble/ota.c: 0 errors
+## src/drivers/accelerometer.c: 0 errors
+## src/drivers/battery.c: 0 errors
+## src/drivers/charger.c: 0 errors
+## src/drivers/led_button_touch.c: 0 errors
+## src/drivers/ppg.c: 7 errors
+src/drivers/ppg.c:55:11: error: too few arguments to function 'FUN_00810eac'; expected 2, have 0
+src/drivers/ppg.c:336:5: error: too few arguments to function 'FUN_0081e010'; expected 4, have 2
+src/drivers/ppg.c:504:3: error: too few arguments to function 'FUN_0081e010'; expected 4, have 2
+src/drivers/ppg.c:1037:15: error: too few arguments to function 'FUN_0081d038'; expected 4, have 2
+src/drivers/ppg.c:2350:7: error: too many arguments to function 'FUN_0081ea9c'; expected 3, have 4
+src/drivers/ppg.c:2435:5: error: too many arguments to function 'FUN_00811744'; expected 0, have 1
+src/drivers/ppg.c:2450:9: error: too many arguments to function 'FUN_0081ea9c'; expected 3, have 4
+## src/health/activity.c: 1 errors
+src/health/activity.c:757:5: error: too many arguments to function 'FUN_0081bb14'; expected 0, have 1
+## src/health/blood_pressure.c: 0 errors
+## src/health/heart_rate.c: 0 errors
+## src/health/hrv.c: 0 errors
+## src/health/measurement.c: 2 errors
+src/health/measurement.c:998:13: error: too few arguments to function 'FUN_0080f91c'; expected 1, have 0
+src/health/measurement.c:1071:5: error: too many arguments to function 'FUN_0081780c'; expected 0, have 1
+## src/health/sleep.c: 0 errors
+## src/health/spo2.c: 0 errors
+## src/health/step_detector.c: 0 errors
+## src/health/stress.c: 0 errors
+## src/lib/runtime.c: 0 errors
+## src/platform/gpio.c: 4 errors
+src/platform/gpio.c:322:13: error: too few arguments to function 'FUN_00819df4'; expected 1, have 0
+src/platform/gpio.c:325:13: error: too few arguments to function 'FUN_00819da8'; expected 2, have 1
+src/platform/gpio.c:353:31: error: subscripted value is neither array nor pointer nor vector
+src/platform/gpio.c:356:13: error: cast specifies function type
+## src/platform/i2c.c: 4 errors
+src/platform/i2c.c:84:3: error: too many arguments to function 'FUN_0080ea70'; expected 0, have 1
+src/platform/i2c.c:154:11: error: too few arguments to function 'FUN_0080eadc'; expected 1, have 0
+src/platform/i2c.c:335:11: error: too few arguments to function 'FUN_0080eadc'; expected 1, have 0
+src/platform/i2c.c:384:11: error: too few arguments to function 'FUN_0080eadc'; expected 1, have 0
+## src/platform/interrupts_dma.c: 1 errors
+src/platform/interrupts_dma.c:33:11: error: too few arguments to function 'FUN_00810cf4'; expected 1, have 0
+## src/protocol/qring.c: 10 errors
+src/protocol/qring.c:511:16: error: cast specifies array type
+src/protocol/qring.c:562:14: error: cast specifies array type
+src/protocol/qring.c:2372:3: error: too few arguments to function 'FUN_00819ce4'; expected 4, have 2
+src/protocol/qring.c:2570:11: error: too many arguments to function 'FUN_0080cd60'; expected 0, have 1
+src/protocol/qring.c:2573:11: error: too many arguments to function 'FUN_0080cd34'; expected 0, have 1
+src/protocol/qring.c:2576:11: error: too many arguments to function 'FUN_0080cd30'; expected 0, have 1
+src/protocol/qring.c:2579:11: error: too many arguments to function 'FUN_0080cdf6'; expected 0, have 1
+src/protocol/qring.c:2582:11: error: too many arguments to function 'FUN_0080cdc6'; expected 0, have 1
+src/protocol/qring.c:2585:11: error: too many arguments to function 'FUN_0080cdbc'; expected 0, have 1
+src/protocol/qring.c:2864:14: error: cast specifies array type
+## src/protocol/v2.c: 2 errors
+src/protocol/v2.c:364:41: error: subscripted value is neither array nor pointer nor vector
+src/protocol/v2.c:367:19: error: cast specifies function type
+## src/storage/flash.c: 1 errors
+src/storage/flash.c:258:11: error: too few arguments to function 'FUN_00811284'; expected 2, have 0
+## src/storage/logs.c: 4 errors
+src/storage/logs.c:240:22: error: too few arguments to function 'FUN_00816a3c'; expected 4, have 2
+src/storage/logs.c:519:13: error: too few arguments to function 'FUN_008191c8'; expected 4, have 3
+src/storage/logs.c:527:13: error: too few arguments to function 'FUN_008100c8'; expected 4, have 3
+src/storage/logs.c:696:12: error: too few arguments to function 'FUN_00816a3c'; expected 4, have 3
+## src/storage/settings.c: 0 errors
+## src/system/system.c: 32 errors
+src/system/system.c:958:14: error: cast specifies array type
+src/system/system.c:976:14: error: cast specifies array type
+src/system/system.c:1131:3: error: too many arguments to function 'FUN_008199a0'; expected 0, have 1
+src/system/system.c:1151:3: error: too few arguments to function 'FUN_0080dcec'; expected 4, have 3
+src/system/system.c:1416:7: error: too few arguments to function 'FUN_008183e0'; expected 5, have 4
+src/system/system.c:1478:12: error: invalid use of void expression
+src/system/system.c:1496:3: error: too few arguments to function 'FUN_00819c14'; expected 4, have 2
+src/system/system.c:1559:18: error: invalid use of void expression
+src/system/system.c:1574:19: error: too few arguments to function 'FUN_008100c8'; expected 4, have 3
+src/system/system.c:1677:15: error: too few arguments to function 'FUN_0081ac0c'; expected 1, have 0
+src/system/system.c:1705:3: error: too few arguments to function 'FUN_008169d0'; expected 1, have 0
+src/system/system.c:1991:11: error: too few arguments to function 'FUN_0080f894'; expected 3, have 2
+src/system/system.c:2077:3: error: too few arguments to function 'FUN_0080a9b8'; expected 2, have 1
+src/system/system.c:2111:11: error: too few arguments to function 'FUN_0080f894'; expected 3, have 2
+src/system/system.c:2364:9: error: too many arguments to function 'FUN_0081b85c'; expected 2, have 3
+src/system/system.c:2420:11: error: too many arguments to function 'FUN_00813c38'; expected 0, have 1
+src/system/system.c:2424:11: error: too few arguments to function 'FUN_00813ac0'; expected 4, have 1
+src/system/system.c:2428:11: error: too few arguments to function 'FUN_00813b4c'; expected 2, have 1
+src/system/system.c:2432:11: error: too many arguments to function 'FUN_00813a2c'; expected 0, have 1
+src/system/system.c:2436:11: error: too many arguments to function 'FUN_00813a70'; expected 0, have 1
+src/system/system.c:2440:11: error: too many arguments to function 'FUN_00813a18'; expected 0, have 1
+src/system/system.c:2693:5: error: too few arguments to function 'FUN_0080dc2c'; expected 1, have 0
+src/system/system.c:3071:5: error: too many arguments to function 'FUN_008117b4'; expected 1, have 2
+src/system/system.c:3073:3: error: too many arguments to function 'FUN_008117b4'; expected 1, have 2
+src/system/system.c:3138:3: error: too few arguments to function 'FUN_0080dcec'; expected 4, have 3
+src/system/system.c:3341:3: error: too many arguments to function 'FUN_00810894'; expected 0, have 1
+src/system/system.c:3403:11: error: too few arguments to function 'FUN_0080f894'; expected 3, have 2
+src/system/system.c:3420:11: error: too few arguments to function 'FUN_0080f894'; expected 3, have 2
+src/system/system.c:3438:11: error: too few arguments to function 'FUN_0080f894'; expected 3, have 2
+src/system/system.c:3454:3: error: too few arguments to function 'FUN_008126c4'; expected 4, have 2
+src/system/system.c:3484:11: error: too few arguments to function 'FUN_0080f894'; expected 3, have 2
+src/system/system.c:3518:11: error: too few arguments to function 'FUN_0080f894'; expected 3, have 2
+## src/system/time.c: 0 errors
+## src/system/timers.c: 0 errors
+## src/unsorted/unsorted.c: 66 errors
+src/unsorted/unsorted.c:173:5: error: too few arguments to function 'FUN_008051c0'; expected 2, have 0
+src/unsorted/unsorted.c:226:3: error: too many arguments to function 'FUN_00806922'; expected 2, have 3
+src/unsorted/unsorted.c:264:3: error: too many arguments to function 'FUN_00805466'; expected 3, have 4
+src/unsorted/unsorted.c:266:5: error: too many arguments to function 'FUN_00805466'; expected 3, have 4
+src/unsorted/unsorted.c:267:5: error: too many arguments to function 'FUN_00805466'; expected 3, have 4
+src/unsorted/unsorted.c:270:3: error: too many arguments to function 'FUN_00805466'; expected 3, have 4
+src/unsorted/unsorted.c:271:3: error: too many arguments to function 'FUN_00805466'; expected 3, have 4
+src/unsorted/unsorted.c:307:11: error: too few arguments to function 'FUN_00806460'; expected 1, have 0
+src/unsorted/unsorted.c:314:5: error: too many arguments to function 'FUN_008054b2'; expected 4, have 9
+src/unsorted/unsorted.c:347:11: error: too few arguments to function 'FUN_00806460'; expected 1, have 0
+src/unsorted/unsorted.c:408:11: error: too few arguments to function 'FUN_00806460'; expected 1, have 0
+src/unsorted/unsorted.c:453:11: error: too few arguments to function 'FUN_00806460'; expected 1, have 0
+src/unsorted/unsorted.c:491:11: error: too few arguments to function 'FUN_00806460'; expected 1, have 0
+src/unsorted/unsorted.c:503:5: error: too many arguments to function 'FUN_008054b2'; expected 4, have 9
+src/unsorted/unsorted.c:527:11: error: too few arguments to function 'FUN_00806460'; expected 1, have 0
+src/unsorted/unsorted.c:540:5: error: too many arguments to function 'FUN_008054b2'; expected 4, have 9
+src/unsorted/unsorted.c:574:11: error: too few arguments to function 'FUN_00806460'; expected 1, have 0
+src/unsorted/unsorted.c:634:11: error: too few arguments to function 'FUN_00806460'; expected 1, have 0
+src/unsorted/unsorted.c:715:11: error: too few arguments to function 'FUN_00806460'; expected 1, have 0
+src/unsorted/unsorted.c:972:13: error: too few arguments to function 'FUN_00805cf4'; expected 4, have 3
+src/unsorted/unsorted.c:996:9: error: invalid use of void expression
+src/unsorted/unsorted.c:997:32: error: too many arguments to function 'FUN_00805ccc'; expected 4, have 5
+src/unsorted/unsorted.c:997:30: error: invalid use of void expression
+src/unsorted/unsorted.c:998:5: error: too few arguments to function 'FUN_00805e8c'; expected 4, have 0
+src/unsorted/unsorted.c:1011:9: error: invalid use of void expression
+src/unsorted/unsorted.c:1012:32: error: too many arguments to function 'FUN_00805ce0'; expected 4, have 5
+src/unsorted/unsorted.c:1012:30: error: invalid use of void expression
+src/unsorted/unsorted.c:1013:5: error: too few arguments to function 'FUN_00805e8c'; expected 4, have 0
+src/unsorted/unsorted.c:1037:9: error: invalid use of void expression
+src/unsorted/unsorted.c:1050:11: error: invalid use of void expression
+src/unsorted/unsorted.c:1052:7: error: too few arguments to function 'FUN_00805e8c'; expected 4, have 0
+src/unsorted/unsorted.c:1078:9: error: invalid use of void expression
+src/unsorted/unsorted.c:1092:11: error: invalid use of void expression
+src/unsorted/unsorted.c:1094:7: error: too few arguments to function 'FUN_00805e8c'; expected 4, have 0
+src/unsorted/unsorted.c:1237:11: error: too few arguments to function 'FUN_008134b4'; expected 2, have 0
+src/unsorted/unsorted.c:1282:3: error: too few arguments to function 'FUN_00813450'; expected 4, have 0
+src/unsorted/unsorted.c:1341:3: error: too few arguments to function 'FUN_00819790'; expected 1, have 0
+src/unsorted/unsorted.c:1616:3: error: too few arguments to function 'FUN_00813e64'; expected 4, have 1
+src/unsorted/unsorted.c:1624:3: error: too few arguments to function 'FUN_00813e64'; expected 4, have 1
+src/unsorted/unsorted.c:1700:11: error: too few arguments to function 'FUN_0080d376'; expected 2, have 0
+src/unsorted/unsorted.c:2112:11: error: too few arguments to function 'FUN_00813020'; expected 1, have 0
+src/unsorted/unsorted.c:2116:11: error: too few arguments to function 'FUN_0081066e'; expected 4, have 2
+src/unsorted/unsorted.c:2128:11: error: too few arguments to function 'FUN_00813020'; expected 1, have 0
+src/unsorted/unsorted.c:2132:11: error: too many arguments to function 'FUN_0081068c'; expected 4, have 5
+src/unsorted/unsorted.c:2144:11: error: too few arguments to function 'FUN_00813020'; expected 1, have 0
+src/unsorted/unsorted.c:2148:11: error: too many arguments to function 'FUN_0081070c'; expected 4, have 5
+src/unsorted/unsorted.c:2239:11: error: too few arguments to function 'FUN_00818a08'; expected 2, have 1
+src/unsorted/unsorted.c:2288:22: error: too few arguments to function 'FUN_00816a3c'; expected 4, have 2
+src/unsorted/unsorted.c:2290:14: error: invalid use of void expression
+src/unsorted/unsorted.c:2450:13: error: too few arguments to function 'FUN_008105a8'; expected 2, have 0
+src/unsorted/unsorted.c:2557:14: error: invalid use of void expression
+src/unsorted/unsorted.c:2634:11: error: invalid use of void expression
+src/unsorted/unsorted.c:2841:13: error: too many arguments to function 'FUN_0080c93c'; expected 0, have 1
+src/unsorted/unsorted.c:2899:13: error: too few arguments to function 'FUN_0080cc48'; expected 1, have 0
+src/unsorted/unsorted.c:3034:11: error: too few arguments to function 'FUN_0081ab6c'; expected 1, have 0
+src/unsorted/unsorted.c:3056:3: error: too few arguments to function 'FUN_00819408'; expected 3, have 2
+src/unsorted/unsorted.c:3057:3: error: too few arguments to function 'FUN_00819408'; expected 3, have 2
+src/unsorted/unsorted.c:3173:15: error: invalid use of void expression
+src/unsorted/unsorted.c:3266:3: error: too few arguments to function 'FUN_008133e4'; expected 3, have 2
+src/unsorted/unsorted.c:3574:11: error: too few arguments to function 'FUN_0080d318'; expected 4, have 3
+src/unsorted/unsorted.c:3809:12: error: too few arguments to function 'FUN_00816a3c'; expected 4, have 3
+src/unsorted/unsorted.c:3811:14: error: invalid use of void expression
+src/unsorted/unsorted.c:3856:11: error: too few arguments to function 'FUN_008191c8'; expected 4, have 3
+src/unsorted/unsorted.c:4215:3: error: too many arguments to function 'FUN_00810894'; expected 0, have 1
+src/unsorted/unsorted.c:4339:18: error: too few arguments to function 'FUN_00819be8'; expected 1, have 0
+src/unsorted/unsorted.c:5285:15: error: too few arguments to function 'FUN_0081d038'; expected 4, have 3
+## src/vendor/hr_library.c: 0 errors

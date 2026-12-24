@@ -18,7 +18,7 @@ A summary of how Colmi's R02 firmware 3.00.17 (3 September 2024) differs from 3.
 | Stress | Still `30 + rand() % 20`; the PPG now runs 40 s instead of 20 s | [hr-hrv.md](hr-hrv.md) |
 | Sleep staging | Motion weighs more (`A / 4`, was `A / 7`); a 144-entry table (new first 17 h, then 3.00.06's tail shifted 2 h later); **REM by a fixed sequence rule** (deep → light → REM, at most 3 periods of about 30 min, only in place of light) | [steps-sleep.md](steps-sleep.md) |
 | Battery | Retuned 11-point curve: 100 % at 4080 mV, 0 % at 3150 mV (was 4050 and 3250). A learned ADC offset (expects 4.5 V on the charger). "Done" no longer jumps to 100 % | [power.md](power.md) |
-| Charger IC | Charge current 24 → 16 mA, termination 10 → 3 mA; no longer sets register 10 bit 3 when input power is absent; `[9C, 9C]` now sets charger register 6 bit 5 (purpose unknown, possibly ship mode); a failed ID check at boot still enables the charger interrupt and starts the battery monitor, which 3.00.06 skipped | [power.md](power.md), [stk8321.md](stk8321.md) |
+| Charger IC | Charge current 24 → 16 mA, termination 10 → 3 mA; no longer sets register 10 bit 3 when input power is absent; `[9C, 9C]` now sets charger register 6 bit 5 (shipping mode on the MP2662, whose registers match); a failed ID check at boot still enables the charger interrupt and starts the battery monitor, which 3.00.06 skipped | [power.md](power.md), [stk8321.md](stk8321.md) |
 | Soft-off | The battery is checked every 10 min instead of every hour; accelerometer interrupts are only cleared | [power.md](power.md), [stk8321.md](stk8321.md) |
 | Command 0x69 | Rewritten without the calibration-triggered wipe (B-03 fixed) | [protocol.md](protocol.md) |
 | Factory 0xA1 | `[A1, 01]` backs up the VC30F calibration to RAM, new `[A1, 02]` restores it, and new `[A1, 06]` relearns it without the settings-and-log wipe | [vc30f.md](vc30f.md) |
@@ -27,7 +27,7 @@ A summary of how Colmi's R02 firmware 3.00.17 (3 September 2024) differs from 3.
 | BLE MAC | No longer replaces the SDK default MAC (3.00.06 saved the device state only on that path) | [memory-map.md](memory-map.md) |
 | Hardware | **None.** A hardware audit found the same pins, I²C bus and speed, device addresses, register maps and VC30F set-up as 3.00.06; the differences above are tuning and features | [README.md](README.md), "Hardware audit" |
 
-**Unchanged:** the boot and OTA code ([boot-ota.md](boot-ota.md)), the V1 and V2 transports, all log formats except the new HRV log ([log-formats.md](log-formats.md)), steps and activity, periodic and manual HR, SpO₂, the Vcare libraries, and every `rand()` call except the new HRV fallback.
+**Unchanged:** the BLE connection settings, now traced ([power.md](power.md)), the boot and OTA code ([boot-ota.md](boot-ota.md)), the V1 and V2 transports, all log formats except the new HRV log ([log-formats.md](log-formats.md)), steps and activity, periodic and manual HR, SpO₂, the Vcare libraries, and every `rand()` call except the new HRV fallback.
 
 ## Bug status
 
@@ -57,7 +57,7 @@ The IDs are from the 3.00.06 synopsis.
 | --- | --- | --- | --- |
 | B-31 | HRV | Made-up values. No result by tick 50 gives `40 + rand() % 20`, which is very probably every hourly run; fewer than 16 beats gives `100 + 6 × (ppg % 10)`. The RR intervals include `ppg % 40` ms of pseudo-random dither | Any HRV value may be invented, and the real ones carry up to 40 ms of noise per beat |
 | B-32 | HRV | Measured only at minute 0, only while awake, not charging | Odd half-hour slots stay empty, and there is no overnight HRV, the most useful kind |
-| B-33 | Charger | `[9C, 9C]` sets charger register 6 bit 5 (purpose unknown, possibly ship mode) from an unauthenticated command, and nothing clears it | If it is ship mode, any BLE client can turn the ring off until it is put on a charger |
+| B-33 | Charger | `[9C, 9C]`, an unauthenticated command, sets charger register 6 bit 5, which is shipping mode on the MP2662, whose registers match this charger | Any BLE client can turn the ring off until it is put on a charger |
 | B-40 | HRV | The beat-interval gate's rate is forced to 80, so only beats of about 45–136 bpm are used; the 100-entry RR buffers have no bounds check | No HRV above about 136 bpm; a small RAM overrun at sustained HR of about 125–136 bpm |
 
 ## Improvements for the rewrite
@@ -71,13 +71,13 @@ The full list (I-01 to I-30) is in the 3.00.06 synopsis and applies unchanged. W
   - measure overnight.
 - **I-22 and I-28 (battery):**
   - 3.00.17's table is a better starting curve than 3.00.06's.
-  - Its 4.5 V offset learning needs confirming on the bench ring before it is copied.
-- **Charger settings:** the 16 mA charge and 3 mA termination currents are Colmi's latest choice for this cell. Start from them, after confirming the charger IC and its register map.
+  - Its 4.5 V offset learning fits the charger's programmed 4500 mV system output. Confirm it on the bench ring before it is copied.
+- **Charger settings:** the 16 mA charge and 3 mA termination currents are Colmi's latest choice for this cell. Start from them, after confirming the charger IC: its registers match the MPS MP2662 ([power.md](power.md)). Stock turns the charger's temperature protections off, most likely because no thermistor is fitted: both need one on the charger's NTC pin, and board protection also costs about 8 µA. Check that pin on the bench ring; without a thermistor, keep both off.
 - **REM:** 3.00.17's rule-based REM shows why Gadgetbridge users now see REM. Measurement-based staging (I-02) should replace it rather than copy it.
 
 ## Open unknowns
 
-- What the battery ADC measures while a charger is attached (the 4.5 V assumption), and the charger IC's identity.
+- Whether the battery ADC really measures the charger's 4.5 V system output while a charger is attached, and the marking on the charger IC (its registers match the MPS MP2662).
 - What command 0x3C is for, and what the new 0x01 capability bit means.
 - Whether anything reads the HRV score that `0x818590` computes.
 - Whether the hourly HRV ever completes in time on a real ring (confirm on the bench ring), and whether the record-31 overflow really crashes it.

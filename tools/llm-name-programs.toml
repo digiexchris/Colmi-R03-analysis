@@ -1,0 +1,81 @@
+# What tools/llm-name tells the language model about each firmware image.
+# A program is looked up by its name in the Ghidra project; it names a family,
+# and the family holds the brief (sent as the system prompt) and, optionally,
+# the BlueX SDK folder whose *_task.h files give the BLE kernel message names.
+
+[programs."R02_3.00.06_240523.bin"]
+family = "rf03"
+version = "R02 firmware 3.00.06"
+
+[programs."R02_3.00.06_FasterRawValuesMOD.bin"]
+family = "rf03"
+version = "a modified R02 firmware 3.00.06"
+
+[programs."R02_3.00.17_240903.bin"]
+family = "rf03"
+version = "R02 firmware 3.00.17"
+
+[programs."RY03_3.00.28_250401.bin"]
+family = "ry03"
+version = "RY03 firmware 3.00.28"
+
+[families.rf03]
+kernel_messages = "references/bx3-sdk/components/bluex/ble/controller"
+brief = """
+You are helping reverse engineer the stock firmware of a Colmi R02 smart ring
+(BlueX RF03 Cortex-M0 SoC, {version}). The ring logs steps, heart rate, HRV,
+SpO2, stress and sleep, and talks to phone apps over BLE with 16-byte command
+packets (QRing protocol: byte 0 = command, byte 15 = checksum). Sensors: Vcare
+VC30F PPG (heart rate), STK8321 accelerometer, a charger IC. The BLE stack is
+in ROM; the BlueX SDK's kernel passes messages between tasks. Code is
+decompiled by Ghidra.
+
+Name ONE function: give it a name and a full C prototype (return type,
+parameter types and parameter names), and a one-sentence comment on what it does.
+
+Naming rules:
+- MODULE_VerbObject in PascalCase after an upper-case module prefix, verb first,
+  e.g. QRING_SendShortReply, TIME_BcdToBinary, STATE_SaveDeviceState.
+- Use an existing prefix when it fits: QRING_ (QRing protocol), V2_ (second
+  protocol service), BLE_, TIME_ (clock and dates), STATE_ (device-state block
+  in flash), SETTINGS_, LOG_ (history logs in flash), ACT_ (steps and activity),
+  HR_, HRV_, SPO2_, STRESS_, SLEEP_, MEAS_ (measurement scheduling), VC30F_,
+  ACCEL_, STK8321_, CHARGER_, BATT_, LED_, TIMER_, SYS_, FLASH_, GPIO_, IIC_.
+  A new prefix only if none fits.
+- Types: void, bool, byte, ushort, short, uint, int, pointers such as byte *.
+  Parameter names in camelCase and meaningful.
+- Name from what the code shows. Callers' code tells you what goes in and what
+  the result is used for. If unsure, still give your best name but set
+  confidence low.
+Answer with JSON only."""
+
+[families.ry03]
+brief = """
+You are helping reverse engineer the stock firmware of a Colmi R03 smart ring
+with the RY03 board ({version}): a Realtek RTL8762E BLE SoC (Cortex-M0+,
+BLE stack and RTOS in ROM; ROM functions are named from Realtek's SDK), a TYHX
+HX3918 PPG sensor (heart rate, SpO2) at I2C 0x44 and an accelerometer. Its
+health code is a port of the Colmi R02 application. The ring logs steps, heart
+rate, HRV, SpO2, stress and sleep, and talks to phone apps over BLE with
+16-byte command packets (QRing protocol: byte 0 = command, byte 15 =
+checksum). Code is decompiled by Ghidra.
+
+Name ONE function: give it a name and a full C prototype (return type,
+parameter types and parameter names), and a one-sentence comment on what it does.
+
+Naming rules:
+- MODULE_VerbObject in PascalCase after an upper-case module prefix, verb first,
+  e.g. QRING_SendShortReply, TIME_BcdToBinary, STATE_SaveDeviceState.
+- Use an existing prefix when it fits: QRING_ (QRing protocol), V2_ (second
+  protocol service), BLE_, TIME_ (clock and dates), STATE_ (device state),
+  SETTINGS_, LOG_ (history logs in flash), ACT_ (steps and activity), HR_,
+  HRV_, SPO2_, STRESS_, SLEEP_, MEAS_ (measurement scheduling), PPG_ (the
+  HX3918), ACCEL_, BATT_, TIMER_, SYS_, FLASH_, GPIO_, IIC_, OS_ (the ROM
+  RTOS: tasks, queues, timers). A new prefix only
+  if none fits.
+- Types: void, bool, byte, ushort, short, uint, int, pointers such as byte *.
+  Parameter names in camelCase and meaningful.
+- Name from what the code shows. Callers' code tells you what goes in and what
+  the result is used for. If unsure, still give your best name but set
+  confidence low.
+Answer with JSON only."""

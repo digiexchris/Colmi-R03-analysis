@@ -33,4 +33,28 @@ This is the same idea as the R02 (bug B-30: the level follows time while chargin
 
 `SCHED_MinuteTick` (`0x825134`) runs once a minute: battery, then, when the time is set and the device state is 3, the measurement starters ([hr-hrv.md](hr-hrv.md)); at minute 0 also `0x830134` (record housekeeping, `0x82ff04`) and `SETTINGS_SaveIfChanged` (`0x82716a`); the sleep step every minute; and `0x82d48e` once a day at midnight (when the time in seconds is a multiple of 86 400). Starters are skipped while charging, before the time is set, and in sleep state 1 ("not worn").
 
-Not analysed: BLE connection and advertising parameters, low-power modes and the charger (no charger IC was found in the code that was read).
+## Charger IC
+
+Found 2026-12-24 while naming functions; an earlier version said the code had no charger driver. It is the R02's charger: I²C `0x07`, ID in register `0x0A` bits 7:4 = `0xE` (`CHARGER_Initialize` `0x826db2`, up to 5 reads), and the same register fields, which match the MPS MP2662 ([../R02_3.00.17_240903/power.md](../R02_3.00.17_240903/power.md), "Charger IC setup").
+
+- **Setup** (`CHARGER_ApplyRegisterSetup` `0x826ccc`): the same values as R02 3.00.17, including 16 mA charge current, 3 mA termination, 4200 mV charge voltage and a 4500 mV system output, with the watchdog and temperature protections off (probably because no thermistor is fitted; see the R02 note).
+- **Status** (register `0x08`): bit 1 = input power present (`CHARGER_IsInputPowerAbsent` `0x826c9c` returns 0 when it is set), bits 4:3 = charge state (`CHARGER_CompareChargeState` `0x826d4e`).
+- **Power-off uses shipping mode.** `CHARGER_PowerOffRing` `0x826ff8`, called by `SYS_PowerOffDevice` (`0x825476`), sets register 6 bit 5 (`CHARGER_SetBatteryFetEnabled` `0x826fce`), which on the MP2662 disconnects the battery until a charger is plugged in. If input power appears instead, the ring resets.
+
+## BLE connection settings
+
+Found 2026-12-24. The ring asks the phone for new settings through `BLE_SetConnectionProfile` `0x82b36e`, from the table at `0x83f618` (entries of latency, a second byte, minimum and maximum interval in 1.25 ms units), with a 5 s supervision timeout. The structure is the R02's ([../R02_3.00.17_240903/power.md](../R02_3.00.17_240903/power.md), "BLE connection settings").
+
+| Profile | Interval | Latency | When |
+| --- | --- | --- | --- |
+| 0 | 25–50 ms | 0 | For 10 s after bonding (`0x82946a`), then profile 2 |
+| 1 | Depends on the phone, usually 12.5–15 ms | 0 | V2 commands 0x01, 0x02, 0x21, 0x31, 0x35, 0x36 and 0x61 |
+| 2 | 100–125 ms | 4 | The normal idle state |
+| 3 | 250–312.5 ms | 5 | Requested by `0x82b600` |
+| 4 | 7.5 ms | 0 | Debug command C3 |
+
+- **Phone-specific settings for profile 1:** phone type 1 (from command 0x04) gets 18.75–37.5 ms. DUK-AL20, VOG-AL00, SM-G975U and SM-N970U get 12.5–15 ms, and CLT-AL00 gets 18.75–25 ms (table at `0x83f638`), as on the R02.
+- **If the phone refuses profile 1,** the ring tries 12.5–37.5, 12.5–25 and 18.75–37.5 ms in turn (`BLE_StepConnectionParams` `0x82b4f4`). The R02 has no such fallback in the code read so far.
+- **Advertising interval:** 1000 ms (`BLE_StartAdvertising` `0x8295c8`).
+
+Not analysed: low-power modes.

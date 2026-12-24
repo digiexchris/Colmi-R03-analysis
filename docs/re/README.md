@@ -39,8 +39,14 @@ Scripts in `ghidra_scripts/` (run headless with `analyzeHeadless … -scriptPath
 | `CreatePointedFunctions.java [BLOCK [LOW HIGH]]` | Creates functions at Thumb pointers in data tables (GATT handlers, timers), repeating until nothing new is found; with no arguments it scans the RF03 image |
 | `ListNoReturn.java [fix …]` | Lists or clears no-return flags |
 | `DecompileAll.java <out.c> [lo hi]` | Writes every function's C, each with a `//==== name @ addr (callers: n)` header |
+| `ExportCSource.java <outdir> <lo> <hi>` | Read-only: writes every function's C with its callers and callees, the globals and the types; used by `tools/ghidra-decompile`, which turns them into the files in [ghidra/decompiled/](ghidra/decompiled/README.md) |
 | `ExportAnnotations.java <out>` | Exports the memory map, function names, user symbols and comments, as a quick summary |
 | `ExportProgramXml.java <outdir>` | Exports the program as Ghidra XML; used by `tools/ghidra-project`, which keeps the projects in git |
+| `ExportSidecar.java <outdir>` | Writes `<program>.sidecar`, what the XML leaves out (signatures and their sources, analysis and stack references, local variables, flow overrides, namespaces and classes, symbol sources, tree order, overlay comments and references, and the memory layout with the original file's bytes); used by `tools/ghidra-project` |
+| `RebuildProgram.java <program.xml> <program.sidecar>` | Run by `rebuild` on a header-only import: recreates the file bytes and memory blocks from the sidecar, writes the bytes from the XML, then loads the XML's markup |
+| `ApplySidecar.java <file.sidecar> [merge]` | Applies a sidecar's markup after `RebuildProgram.java`. `merge` applies it to a project that has newer work, keeping user names and comments; it was used once to repair 3.00.06 |
+| `RestoreDefaultSignatures.java` | Turns the empty `undefined NAME(void)` signatures an XML import stores back into unstored ones, so the decompiler infers them again; run by `rebuild` |
+| `ApplySignaturesFromTsv.java <file.tsv>` | Applies function names, prototypes and comments from a table (address, name, prototype, comment) |
 | `RestoreStockByte.java` | Puts back the stock byte `0x7D` at `0x80CA0A` in the modified image |
 | `ExportFunctionFingerprints.java <out.tsv>` | One line per function: entry, name, size, callers, callees and a fingerprint of its instructions with addresses and large constants masked |
 | `ApplyFunctionMatches.java <matches.tsv>` | Carries names, plate comments and tags from one version to another using `tools/match-functions` output; marks comments on changed bodies "recheck" |
@@ -49,6 +55,10 @@ Scripts in `ghidra_scripts/` (run headless with `analyzeHeadless … -scriptPath
 | `SetupRTL8762.java` | Memory blocks and entry point for a Colmi Realtek (RY02/RY03) image loaded at `0x824000` |
 | `FixArmccSwitch8.java [helper]` | Resolves armcc `__ARM_common_switch8` jump tables at every call of the helper: the given address, or every function named `__ARM_common_switch8…`; `FixRF03Switches.java` uses it |
 | `AnnotateFromTsv.java <file.tsv> [force]` | Applies function names, labels and plate comments from a tab-separated list (address, name, comment) |
+| `ApplyRomSymbols.java <symbol file>` | Names ROM functions and labels from an SDK symbol table: armlink symdefs (`0x… T name`, BlueX) or GNU ld (`name = 0x… ;`, Realtek's `rom_symbol_gcc.axf`); renames only default-named functions |
+| `ExportNamingContext.java <out.json>` | Read-only: writes every function (name, signature, callers, callees, decompiled C and the data words it reads) and the user labels as JSON; used by `tools/llm-name` |
+| `ApplyModelNames.java <file.tsv>` | Applies names, prototypes and plate comments from a table (address, prototype, comment, review); skips functions that are no longer default-named and bookmarks the ones marked for review; used by `tools/llm-name` |
+| `ApplyReviewedNames.java <file.tsv> <date>` | Records a review of the model's names from a table (address, `=` or new name or prototype, comment): corrects them, marks the plate comment as reviewed and removes the review bookmark; leaves functions named by hand alone |
 
 Import used for the reference program:
 

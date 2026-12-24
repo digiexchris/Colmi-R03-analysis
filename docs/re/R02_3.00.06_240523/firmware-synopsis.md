@@ -28,7 +28,7 @@ It has no display, no vibration motor and no status LED: the only visible feedba
 | BlueX RF03 (BX2400 "apollo00") | — | Cortex-M0, 512 KB QSPI flash at `0x800000`, SRAM `0x100000`–`0x12FFFF`, 128 KB mask ROM with the BLE stack, kernel and C library | [memory-map.md](memory-map.md) |
 | Vcare VC30F PPG | I²C `0x33`, INT on GPIO 17 | HR, SpO₂ and wear detection; its LED doubles as the indicator. Reports chip ID `0x21` and uses the VC31B register map, so it behaves as a VC31B for driving; it isn't the same part (red LED, live-detection and temperature pins the VC31B lacks) | [vc30f.md](vc30f.md) |
 | Accelerometer | I²C, one of `0x27` (DA2xx), `0x19` (SC7A20), `0x1F` (STK8321); INT on GPIO 23 | Steps, motion counts, sleep input | Probed at boot in that order ([stk8321.md](stk8321.md)) |
-| Charger IC | I²C `0x07`, INT probably on GPIO 22 | Charge state (register `0x08`); ID check register `0x0A` bits 7:4 = `0xE` | [stk8321.md](stk8321.md), [power.md](power.md) |
+| Charger IC (registers match the MPS MP2662) | I²C `0x07`, INT probably on GPIO 22 | Charge state (register `0x08`); ID check register `0x0A` bits 7:4 = `0xE` | [stk8321.md](stk8321.md), [power.md](power.md) |
 | Battery | ADC | Level 0–100 % | An 11-point voltage table with heavy smoothing; while charging, a time ramp ([power.md](power.md)) |
 | I²C bus | IIC0, SCL GPIO 2, SDA GPIO 15, 400 kHz, 7-bit | Carries every device above | 9-clock bus recovery at boot; pin map in [memory-map.md](memory-map.md), "Board wiring" |
 
@@ -77,6 +77,8 @@ The OTA file contains only the application. The bootloader exists only in the fu
 
 Full command tables are in [protocol.md](protocol.md).
 
+The ring chooses the link speed (traced 2026-12-24, inferred): 25–50 ms for about 10 s after connecting, then 100–125 ms with latency 4, and 12.5–15 ms after some V2 commands that Gadgetbridge doesn't send. The phone-name command (0x04) picks special settings for five Huawei and Samsung models. Details are in [../R02_3.00.17_240903/power.md](../R02_3.00.17_240903/power.md), "BLE connection settings".
+
 ### Control flow
 
 The firmware is event-driven on the BlueX SDK kernel (messages and timers in ROM). The main pieces:
@@ -104,6 +106,8 @@ Every PPG use goes through one scheduler (`0x812560` start / `0x812610` stop, by
 | Scheduled hourly (0x0C–0x0E) | Off by default; every interval inside a set window (probably QRing's blood-pressure schedule; Gadgetbridge doesn't use it) | ≤ 21 s | HR, or `70 + rand() % 5` if none by tick 20; one entry per hour in its own log |
 
 Skin contact is known only while the PPG runs: the VC30F's wear detector sets a "no contact" byte on each sample batch, and it keeps its last value between measurements ([hr-hrv.md](hr-hrv.md)).
+
+While the PPG runs, the driver adjusts each slot's LED current, then its photodiode gain, to keep the raw signal between 320 and 3770 counts ([vc30f.md](vc30f.md), "Automatic LED control"; the same in 3.00.17). PPG samples therefore contain steps that the algorithms have to cope with.
 
 ### Health algorithms
 
@@ -263,7 +267,7 @@ Colmi's R02 3.00.17 (September 2024) is analysed in [../R02_3.00.17_240903/](../
 
 These are still unanswered after static analysis; the area notes have the details:
 
-- What the battery ADC measures while a charger is attached (3.00.17 assumes 4.5 V there), and the BLE connection parameters ([power.md](power.md)).
+- What the battery ADC measures while a charger is attached (3.00.17 assumes 4.5 V there), and the BLE advertising settings ([power.md](power.md)).
 - The stress record's header as Gadgetbridge sees it, the remaining settings fields, the 0x0E reply layout, and commands 0x07, 0x44, 0x77 and 0x81 ([protocol.md](protocol.md), [log-formats.md](log-formats.md)).
 - Which code posts sleep-detector events 1, 2, 4, 5 and 6 ([steps-sleep.md](steps-sleep.md)).
 - The accelerometer's effective sample rate: about 25 Hz by the datasheet (10 ms low-power sleep, every 4th sample kept), still to be measured ([stk8321.md](stk8321.md)).

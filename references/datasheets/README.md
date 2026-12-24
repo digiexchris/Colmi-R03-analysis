@@ -12,6 +12,7 @@ Vendor datasheets for the parts that Colmi's ring firmware drives, for both R03 
 | `Silan_SC7A20_v0.4_zh.pdf` | Silan SC7A20, specification v0.4, in Chinese | RF03 and RY03 | Accelerometer at I²C `0x19`, WHO_AM_I (`0x0F`) = `0x11` | [LCSC, part C5126709](https://datasheet.lcsc.com/datasheet/pdf/cb3f81cb7184f8526c664ffdd22fa485.pdf) | `89ae1261ceff21d6e0833704ff0139b814336c64691473ab74334a9b279bb307` |
 | `ST_LIS2DW12_DS11811-Rev9.pdf` | ST LIS2DW12 (DS11811 Rev 9, September 2024) | RY03 | Accelerometer, ID `0x44`: WHO_AM_I is fixed at `0x44`; detection soft-resets it (CTRL2 `0x21` = `0x44`), and the `0x44` branch writes exactly this part's CTRL1, CTRL3, CTRL4_INT1, CTRL6, CTRL7 and wake-up registers (`0x20`–`0x25`, `0x34`, `0x35`, `0x3F`) | [st.com](https://www.st.com/resource/en/datasheet/lis2dw12.pdf) | `5208623aa91c63a33be0e930518c20f5210c4eb76932350f35369687ae1d0dd5` |
 | `ST_LIS3DH_DocID17530-Rev2.pdf` | ST LIS3DH (DocID17530 Rev 2) | RY03 | The image contains a separate SPI driver named `lis3dh_spi.c`, and helper routines branch on ID `0x33`, the LIS3DH's WHO_AM_I (the boot check treats `0x33` as a failure, so how this part is used isn't clear) | [st.com](https://www.st.com/resource/en/datasheet/lis3dh.pdf) | `852bfcf1a993f04cc147f26a26612a22fdc307c234f3e53d2c24c850ad421533` |
+| `MPS_MP2662_Rev1.01.pdf` | Monolithic Power Systems MP2662 (Rev 1.01, 2019-04-22) | RF03 and RY03 | Battery charger at I²C `0x07`. The address, the register `0x0A` value (`0xE0`) and the position, offset and step of every field both firmwares write match this datasheet ([power.md](../../docs/re/R02_3.00.17_240903/power.md), "Charger IC setup"). The firmware also writes register `0x0A` bits 1 to 3, which the datasheet marks as reserved, so the fitted chip may be a compatible part; its marking hasn't been read | [zlgmcu.com](https://www.zlgmcu.com/data/upload/file/ppowermanage/MP2662-sjsc.pdf) | `b126a83ca6ea90c150360497cb742c15b2ddc9c90a8c1cb077183ef94864ea36` |
 
 ## Still missing
 
@@ -19,14 +20,14 @@ Vendor datasheets for the parts that Colmi's ring firmware drives, for both R03 
 
 - **VC30F register map:** no Vcare document with registers is public. The setup comes from the stock firmware ([vc30f.md](../../docs/re/R02_3.00.06_240523/vc30f.md)) and Espruino's VC31B driver; to confirm with an I²C trace.
 - **RF03 reference manual** (peripheral registers, flash controller, boot): none is public. The BlueX SDK's `doc/编程手册.pdf` (in `references/bx3-sdk`) is an SDK programming guide, not a chip manual; the SDK's register headers are the nearest thing to one.
-- **Charger IC** at I²C `0x07`: the part isn't identified. Read the marking off the bench ring.
+- **Charger IC** at I²C `0x07`: its registers match the MP2662 above. Read the marking off the bench ring to confirm the part.
 - **Battery:** the cell's datasheet (capacity, discharge curve, cut-off). Only "17 mAh LiPo" is known.
 
 **RY03 board**
 
 - **TYHX HX3918** (PPG sensor, I²C `0x44`, chip ID `0x27`): no public datasheet (searched 2026-12-23). It was identified from a vendor driver (`hx3918.c` in [HK-bruc1/jl_ac701N_ear](https://github.com/HK-bruc1/jl_ac701N_ear/tree/main/SDK/apps/common/device/sensor/hr_sensor/hx3918), which has no licence, so it is read for register facts only) that matches the RY03 driver register for register ([sensors.md](../../docs/re/RY03_3.00.28_250401/sensors.md)). Two TYHX datasheets that were checked are **not** this part: HX3690Q (ID `0x69`) and HX3605 (ID `0x25`).
-- **The Realtek SoC:** the exact part (RTL8762 family) isn't known.
+- **The Realtek SoC:** an RTL8762E (identified 2026-12-24 from its ROM symbol table, [memory-map.md](../../docs/re/RY03_3.00.28_250401/memory-map.md)). The only RTL8762E datasheets found are marked confidential and preliminary, so none is added here.
 - **The accelerometers probed at I²C `0x20`:** detection keeps whatever WHO_AM_I (`0x0F`) a chip at `0x20` returns. The code sets up `0x28`, accepts `0x48`, and names `0x33` and `0x15` in helper routines. None is identified: `0x33` is the LIS3DH's ID, but the LIS3DH's own I²C addresses are `0x18`/`0x19` ([sensors.md](../../docs/re/RY03_3.00.28_250401/sensors.md)).
-- **Charger IC** and **battery:** not identified; no charger driver was found in the code read so far.
+- **Battery:** not identified. The charger is the same as the RF03 board's.
 
 **Checked and not added:** the Silan SC7A20H (v0.7) is register-compatible with the SC7A20 and also answers WHO_AM_I `0x11`, so both firmwares would treat it as an SC7A20. Its VERSION register (`0x70`) reads `0x28`, and the RY03's detection reads `0x70` at `0x19`, but only to see whether a chip answers there: the ID it keeps comes from `0x0F`. Nothing ties an SC7A20H to either ring, so its datasheet isn't here.

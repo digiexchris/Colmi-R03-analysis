@@ -5,7 +5,7 @@ Stock OTA images from Colmi's own update server, kept so the reverse-engineering
 | File | Hardware string | SoC | Size (bytes) | SHA-256 | Source | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | `R02_3.00.17_240903.bin` | R02_V3.0 | BlueX RF03 | 118688 | `df02a578fc90bd88703768cc0f94d17a1f2f65a32c0151b7297d48102a521701` | <http://api2.qcwxkjvip.com/download/ota/R02_V3.0/R02_3.00.17_240903.bin> (URL listed in atc1441's `OTA_firmwares/Firmware_URLs.txt`) | Newest known RF03 image. RF03-based R02 and R03 rings run it; RingCLI's author reports Colmi's app calls it up to date. Notes: `docs/re/R02_3.00.17_240903/` |
-| `RY03_3.00.28_250401.bin` | RY03_V3.0 | Realtek (Cortex-M0-class; exact part unconfirmed) | 118116 | `638cf60a919486aa1da4bd7b1d4ff15cf2ba3aecec692452c5f8cfd30d0b2ff9` | <http://api2.qcwxkjvip.com/download/ota/RY03_V3.0/RY03_3.00.28_250401.bin> | Newest known image for current R03s, reported on a real R03 in email-blip/Pulse-one PR #47. Notes: `docs/re/RY03_3.00.28_250401/` |
+| `RY03_3.00.28_250401.bin` | RY03_V3.0 | Realtek RTL8762E (identified from its ROM symbols) | 118116 | `638cf60a919486aa1da4bd7b1d4ff15cf2ba3aecec692452c5f8cfd30d0b2ff9` | <http://api2.qcwxkjvip.com/download/ota/RY03_V3.0/RY03_3.00.28_250401.bin> | Newest known image for current R03s, reported on a real R03 in email-blip/Pulse-one PR #47. Notes: `docs/re/RY03_3.00.28_250401/` |
 
 Downloaded 2026-12-23. Older images, including R02 3.00.06 (the first one analysed), are in the `references/ATC_RF03_Ring` submodule under `OTA_firmwares/`.
 

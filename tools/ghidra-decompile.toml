@@ -1,0 +1,103 @@
+# Which file tools/ghidra-decompile puts a named function in. "prefixes" match
+# the part of the name before the first "_"; "patterns" are regular expressions
+# matched against the whole name and win over prefixes.
+
+[files."protocol/qring"]
+about = "QRing protocol: 16-byte command packets"
+prefixes = ["QRING"]
+[files."protocol/v2"]
+about = "Second (V2) protocol service: bulk transfers"
+prefixes = ["V2"]
+
+[files."ble/ble"]
+about = "BLE advertising, connections and bonding"
+prefixes = ["BLE", "PROFILE"]
+[files."ble/realtek_gap"]
+about = "Realtek SDK: GAP and GATT library"
+patterns = ["(le|gap|gaps|gatt|server|client|btif|flash_save)_"]
+[files."ble/ota"]
+about = "Firmware update over BLE"
+prefixes = ["OTA"]
+
+[files."health/heart_rate"]
+about = "Heart rate"
+prefixes = ["HR"]
+[files."health/hrv"]
+about = "Heart-rate variability"
+prefixes = ["HRV"]
+[files."health/spo2"]
+about = "Blood oxygen"
+prefixes = ["SPO2"]
+[files."health/stress"]
+about = "Stress"
+prefixes = ["STRESS"]
+[files."health/blood_pressure"]
+about = "Blood pressure"
+prefixes = ["BP"]
+[files."health/sleep"]
+about = "Sleep"
+prefixes = ["SLEEP"]
+[files."health/activity"]
+about = "Steps, distance, calories and sport sessions"
+prefixes = ["ACT", "SPORT"]
+[files."health/step_detector"]
+about = "Step detector and wrist gesture"
+prefixes = ["STEP", "GESTURE"]
+[files."health/measurement"]
+about = "Measurement scheduling"
+prefixes = ["MEAS", "SCHED"]
+
+[files."drivers/ppg"]
+about = "PPG sensor (Vcare VC30F or TYHX HX3918)"
+prefixes = ["VC30F", "PPG"]
+[files."drivers/accelerometer"]
+about = "Accelerometers"
+prefixes = ["ACCEL", "ACC", "STK8321", "SC7A20", "DA213"]
+[files."drivers/charger"]
+about = "Charger IC"
+prefixes = ["CHARGER"]
+[files."drivers/battery"]
+about = "Battery level and ADC"
+prefixes = ["BATT", "ADC"]
+[files."drivers/led_button_touch"]
+about = "LED, button and touch input"
+prefixes = ["LED", "BUTTON", "TOUCH"]
+
+[files."storage/logs"]
+about = "History logs in flash"
+prefixes = ["LOG"]
+[files."storage/settings"]
+about = "Settings and device state in flash"
+prefixes = ["SETTINGS", "STATE"]
+[files."storage/flash"]
+about = "Flash driver"
+prefixes = ["FLASH"]
+
+[files."system/system"]
+about = "Start-up, power, reset, factory mode"
+prefixes = ["SYS", "BOARD", "FACTORY", "APP", "Reset", "Default"]
+[files."system/time"]
+about = "Clock and dates"
+prefixes = ["TIME", "RTC"]
+[files."system/timers"]
+about = "Software timers and RTOS glue"
+prefixes = ["TIMER", "OS"]
+
+[files."platform/gpio"]
+about = "GPIO and pads"
+prefixes = ["GPIO", "PAD"]
+[files."platform/i2c"]
+about = "I2C buses"
+prefixes = ["IIC", "I2C", "IIC0", "IIC1"]
+[files."platform/interrupts_dma"]
+about = "DMA, crypto and external interrupts"
+prefixes = ["DMA", "DMAC", "ECC", "EXT", "RNG"]
+
+[files."vendor/hr_library"]
+about = "The sensor vendor's heart-rate and SpO2 library"
+prefixes = ["VCARE", "HRLIB"]
+
+[files."lib/runtime"]
+about = "Compiler runtime, C library and maths"
+prefixes = ["MATH", "LIBC", "RUNTIME"]
+patterns = ["__aeabi_", "__ARM_"]

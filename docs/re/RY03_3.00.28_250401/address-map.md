@@ -1,6 +1,6 @@
 # Address map (RY03 3.00.28)
 
-Every name given in the Ghidra program `Colmi-RY03` / `RY03_3.00.28_250401.bin`, with what it is and the note that describes it. The same list is applied to the project by `ghidra_scripts/AnnotateFromTsv.java`. All **inferred** (static analysis).
+The names in the Ghidra program `Colmi-RY03` / `RY03_3.00.28_250401.bin` that these notes describe, with what each one is and the note about it. The program has several hundred more function names, given on 2026-12-24 with `tools/llm-name` and then reviewed against the code; each one's plate comment says what the function does, and they are all in the text export (`docs/re/ghidra/export/Colmi-RY03/`). All **inferred** (static analysis).
 
 Functions are named by area: `QRING_` protocol, `OTA_`, `SCHED_`, `BATT_`, `HR_`, `HRLIB_` (vendor HR library), `HRV_`, `STRESS_`, `SPO2_`, `BP_`, `MEAS_` (manual measurements), `SLEEP_`, `ACT_`, `SPORT_`, `PPG_`, `ACC_`, `SETTINGS_`; `g_` marks data.
 
@@ -15,6 +15,10 @@ Functions are named by area: `QRING_` protocol, `OTA_`, `SCHED_`, `BATT_`, `HR_`
 | `0x8264C0` | `BATT_VoltageToPercent` | Linear interpolation over the 11-point table at 0x83f054 (same as R02 3.00.06). | [power.md](power.md) |
 | `0x826528` | `BATT_InitLevel` | Startup level: keeps the stored level if the curve value is within 20 of it, else the curve value (unless the 0x826d48 flag is set). | [power.md](power.md) |
 | `0x826562` | `BATT_MonitorMinute` | Shown level moves 1 %/min toward the curve when discharging; ~97 %/h ramp when charging. Level 0 -> power off. | [power.md](power.md) |
+| `0x82682C` | `CHARGER_ReadRegister` | Reads a register of the charger at I²C `0x07`. | [power.md](power.md) |
+| `0x826CCC` | `CHARGER_ApplyRegisterSetup` | Writes the charger's settings. | [power.md](power.md) |
+| `0x826DB2` | `CHARGER_Initialize` | Charger ID check and first setup. | [power.md](power.md) |
+| `0x826FCE` | `CHARGER_SetBatteryFetEnabled` | Register 6 bit 5: shipping mode when called with 0. | [power.md](power.md) |
 | `0x82716A` | `SETTINGS_SaveIfChanged` | Hourly: compares the 0xE8-byte settings block in flash with RAM, saves if different. | [memory-map.md](memory-map.md) |
 | `0x8278CA` | `MEAS_ManualResult` | 0x69 result: HR 40-220 else 95+r%4; SpO2 raw; HRV 30-50 else 30+r%20; stress 20-65 else 30+r%20; BP via BP_Estimate; any type but 10 still 0 -> 95+r%4. | [hr-hrv.md](hr-hrv.md) |
 | `0x827B0A` | `MEAS_ManualHrTick` | 0x69 manual HR timer: after tick 7 with contact, replies with HR + r%3 - 1 (made-up jitter, as RF03 0x69). | [hr-hrv.md](hr-hrv.md) |
@@ -29,6 +33,7 @@ Functions are named by area: `QRING_` protocol, `OTA_`, `SCHED_`, `BATT_`, `HR_`
 | `0x828AF8` | `QRING_HandleHrvHistory` | 0x39 HRV history (answered; RF03 3.00.06 sends nothing). | [protocol.md](protocol.md) |
 | `0x8291E6` | `QRING_RunDeferredCommand` | Runs commands queued by QRING_DeferCommand. 0x0E, 0x72, 0x7A and 0xC7 have no branch and are dropped; 0x3A's reply is built but never sent. | [protocol.md](protocol.md) |
 | `0x829312` | `QRING_SendNotification` | Sends a 0x73 notification; the argument is the sub-type (0x0C battery level, 0x2B after an HRV store, 0x2C after a stress store). | [power.md](power.md) |
+| `0x8295C8` | `BLE_StartAdvertising` | Advertising parameters (1000 ms) and start. | [power.md](power.md) |
 | `0x82A8DC` | `QRING_V2SendStatus` | V2 status reply [0xBC, id, len 1, crc16, status]. | [protocol.md](protocol.md) |
 | `0x82AC92` | `OTA_Start` | V2 OTA 2: [type 1\|4, length, ...]; length - 0x2800 < 0x22851. | [memory-map.md](memory-map.md) |
 | `0x82AD2A` | `OTA_WriteChunk` | V2 OTA 3: sequence must increment, chunk <= 0x600. First chunk: Colmi magic 0x81BDC3E5; type 1 also needs hardware "RY03_V3.0". Writes staging at 0x84D000. Byte sum never checked here. | [memory-map.md](memory-map.md) |
@@ -44,6 +49,7 @@ Functions are named by area: `QRING_` protocol, `OTA_`, `SCHED_`, `BATT_`, `HR_`
 | `0x82D314` | `SLEEP_SaveSummary` | Saves the 100-byte night summary (0x876000). | [steps-sleep.md](steps-sleep.md) |
 | `0x82D3EE` | `SLEEP_MinuteStep` | Per-minute sleep update. | [steps-sleep.md](steps-sleep.md) |
 | `0x82E778` | `ACC_Init` | Accelerometer init: IDs 0x11 (SC7A20), 0x23 (STK8321), 0x28, 0x44; LIS3DH SPI driver also present. | [sensors.md](sensors.md) |
+| `0x82F6FC` | `I2C_InitBus` | I2C0 on pads `0x14` and `0x15`, 300 kHz. | [sensors.md](sensors.md) |
 | `0x82FD1C` | `SPO2_SetResult` | SpO2 < 91 -> 93+r%4; > 100 -> 100. | [hr-hrv.md](hr-hrv.md) |
 | `0x82FD4E` | `SPO2_StoreMinMax` | Updates the hour's SpO2 max/min (0x877000). | [hr-hrv.md](hr-hrv.md) |
 | `0x82FD8C` | `SPO2_Tick` | SpO2 tick: no result after tick 64 -> 93+r%7; hourly min/max store. | [hr-hrv.md](hr-hrv.md) |

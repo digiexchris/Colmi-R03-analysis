@@ -19,8 +19,8 @@ The image starts with Realtek's own header at `0x824000` (the file offset `0x50`
 
 ## CPU and address space
 
-- **Core:** the application uses only Thumb-1 instructions (no `umull`, no Thumb-2 data processing), so it is built for a **Cortex-M0-class** core, not the Cortex-M4F of the RTL8762C. The exact Realtek part is not confirmed.
-- **ROM:** `0x000000`–`0x05FFFF` (calls such as the mutex at `0x133f4` and `memcpy`-like `0x3f848`). No ROM dump exists, so ROM functions are unnamed.
+- **SoC: Realtek RTL8762E** (identified 2026-12-24; inferred, static analysis). The RTL8762E SDK's ROM symbol table, from [atc1441/ATC_RTL_BLE_OEPL](https://github.com/atc1441/ATC_RTL_BLE_OEPL) (commit `6b3b782`, `ATC_RTL_BLE_OEPL_8762ESL/sdk/lib/rom_symbol_gcc.axf`), names all 79 ROM functions the application calls (795 calls), for example `SystemCall_Stack` at `0x4926`, `__aeabi_memcpy` at `0x3f848` and `os_mutex_take` at `0x133f4`; the RTL8762A (Bee1) and RTL8762C tables match none of them. The RTL8762E is an ARMv6-M (Cortex-M0+) part, which fits the application using only Thumb-1 instructions (no `umull`, no Thumb-2 data processing). Which package (RTL8762E**SL**, **MF**, **KF** …) is not known.
+- **ROM:** `0x000000`–`0x05FFFF`. No ROM dump exists, but `ApplyRomSymbols.java` named the 71 ROM functions in the Ghidra program and added the table's 350 other symbols as labels, from the SDK table above.
 - **Flash:** memory-mapped from `0x800000`; the application at `0x824000`–`0x840D14`.
 - **RAM:** `0x200000`–`0x21FFFF`, plus buffer RAM near `0x28D000`.
 - **Peripherals:** from `0x40000000` (the ADC at `0x40010000`, [power.md](power.md)).

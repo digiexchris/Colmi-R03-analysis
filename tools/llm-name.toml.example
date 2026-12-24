@@ -1,0 +1,31 @@
+# Settings for tools/llm-name. Copy this file to tools/llm-name.toml (which git
+# ignores, so the server's address stays out of the repository) and set url
+# and model. Everything else is optional; the values below are the defaults.
+
+# The Ollama server, as http://HOST:PORT. Everything the tool sends it is
+# decompiled firmware and names from the Ghidra project.
+url = "http://ollama-host:11434"
+
+# The model, as `ollama list` shows it.
+model = "qwen4:35b-a3b"
+
+# Context window in tokens. The tool keeps 8192 of it for the answer and
+# shortens a prompt that wouldn't fit; an answer that runs out of room is
+# treated as failed and asked again.
+# num_ctx = 20480
+
+# Sampling temperature; low keeps names consistent.
+# temperature = 0.2
+
+# Let the model think before it answers (slower, better names).
+# think = true
+
+# Seconds to wait for one answer.
+# timeout = 900
+
+# Times a function is asked: answers rated high or medium are applied, and the
+# rest are asked again once the names from the pass are in place.
+# passes = 2
+
+# How many calls away from named code to go when picking functions.
+# rings = 3

@@ -9,7 +9,7 @@ Colmi ships two unrelated boards under the same ring names:
 | Line | Hardware string | SoC | PPG sensor | Images |
 | --- | --- | --- | --- | --- |
 | **RF03** (the project's target) | `R02_V3.0` | BlueX RF03, Cortex-M0, BLE stack in ROM | Vcare VC30F (VC31B register map), I²C `0x33` | R02 3.00.06, R02 3.00.17 (newest known) |
-| **Realtek** | `RY03_V3.0` (R03), `RY02_V3.0` (R02) | Realtek, Cortex-M0-class (Thumb-1 code), exact part unknown | TYHX HX3918 (I²C `0x44`, ID `0x27`; from TYHX's driver, no public datasheet) | RY03 3.00.28 (newest known for R03s), RY02 3.00.33 (not analysed) |
+| **Realtek** | `RY03_V3.0` (R03), `RY02_V3.0` (R02) | Realtek RTL8762E (Cortex-M0+; identified from its ROM symbol table) | TYHX HX3918 (I²C `0x44`, ID `0x27`; from TYHX's driver, no public datasheet) | RY03 3.00.28 (newest known for R03s), RY02 3.00.33 (not analysed) |
 
 **The two RF03 images drive identical hardware.** A hardware audit of R02 3.00.06 against 3.00.17 (2026-12-23) found the same GPIO pins (I²C SCL 2 and SDA 15, VC30F INT 17, charger INT 22, accelerometer INT 23), the same IIC0 bus at 400 kHz, the same device addresses and register maps, and the same VC30F set-up; only tuning and features differ ([R02_3.00.17_240903/README.md](R02_3.00.17_240903/README.md), "Hardware audit"; pin map in [R02_3.00.06_240523/memory-map.md](R02_3.00.06_240523/memory-map.md), "Board wiring").
 
@@ -129,9 +129,23 @@ RY03 needs larger movements to count a step.
 | Curve (100 % … 0 %) | 4050 … 3250 mV | **4080 … 3150 mV**, retuned | 4050 … 3250 mV (3.00.06's) |
 | ADC correction | — | Learned offset (expects 4.5 V on the charger) | Fixed conversion, or the SDK's calibrated one |
 | Charging level | +1 % per 40 s | Same; "done" no longer jumps to 100 % | +~1.6 % per minute (~97 %/h) |
+| Charger | Registers match the MPS MP2662; 24 mA charge, 10 mA termination | Same chip; 16 mA, 3 mA; `[9C, 9C]` = shipping mode | Same chip and settings as 3.00.17; every power-off uses shipping mode |
 | Discharging level | Only falls | Same | 1 %/min toward the curve; rises only from ≤ 29 % to a curve ≥ 61 % |
 
 At start-up RY03 keeps the stored level if the measured one is within ±20 of it, and otherwise takes the measured one; the R02's start-up rule wasn't compared. The full curves are in [R02_3.00.17_240903/power.md](R02_3.00.17_240903/power.md) and [RY03_3.00.28_250401/power.md](RY03_3.00.28_250401/power.md).
+
+### BLE connection settings
+
+All three ask the phone for the same kinds of setting ([R02](R02_3.00.17_240903/power.md), [RY03](RY03_3.00.28_250401/power.md)):
+
+| | R02 (both versions) | RY03 3.00.28 |
+| --- | --- | --- |
+| At the start | 25–50 ms, latency 0, for 10 s, about 5 s after connecting | The same setting, for 10 s after bonding |
+| Idle | 100–125 ms, latency 4 | Same |
+| Transfers | Usually 12.5–15 ms | Same, with three fallbacks if the phone refuses |
+| Slowest | — | 250–312.5 ms, latency 5 |
+| Supervision timeout | 6 s | 5 s |
+| Advertising interval | Not traced | 1000 ms |
 
 ## Protocol differences that matter to Gadgetbridge
 

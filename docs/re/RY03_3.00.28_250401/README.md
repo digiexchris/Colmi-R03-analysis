@@ -8,11 +8,12 @@ The general rules for these notes are in [../README.md](../README.md).
 
 ## How it was analysed
 
-1. Imported into its own Ghidra project, `docs/re/ghidra/Colmi-RY03`, with `SetupRTL8762.java` as the pre-script (`-loader BinaryLoader -loader-baseAddr 0x824000 -loader-fileOffset 0x50 -loader-length 0x1cd14 -loader-blockName app`). It adds the ROM, RAM, flash and peripheral blocks and the entry point. There is no ROM dump and no SDK symbol table, so calls into ROM stay unnamed.
+1. Imported into its own Ghidra project, `docs/re/ghidra/Colmi-RY03`, with `SetupRTL8762.java` as the pre-script (`-loader BinaryLoader -loader-baseAddr 0x824000 -loader-fileOffset 0x50 -loader-length 0x1cd14 -loader-blockName app`). It adds the ROM, RAM, flash and peripheral blocks and the entry point. There is no ROM dump; see step 6 for the ROM's names.
 2. `CreatePointedFunctions.java app 0x824000 0x840d14` created functions at code pointers in data, and `FixArmccSwitch8.java 0x83865c` resolved the armcc `switch8` tables (same format as the RF03's). The command dispatcher at `0x828792`, reached only by a tail branch, was created by hand. Result: 1094 functions covering 94,814 of 118,036 code bytes.
 3. Because RY03 runs the same Colmi application as the R02, each function's integer constants were compared with every R02 3.00.17 function (TF-IDF cosine similarity) to find its counterpart. The health paths compared in these notes were checked by reading both functions; a few others (the shake gesture, the blood-pressure helpers) are "same" by their constants only, and say so. Weak matches that the code contradicted were dropped (for example `0x82fd4e`, first matched to a VC30F function, is the SpO₂ min/max store).
 4. The protocol dispatchers were walked for every command byte, every `rand()` call (39 in 14 functions) was followed, and the health, sensor, storage, battery and OTA paths were read in full.
 5. `AnnotateFromTsv.java` applied the names and plate comments listed in [address-map.md](address-map.md).
+6. `ApplyRomSymbols.java` named the calls into ROM (2026-12-24) from the RTL8762E SDK's ROM symbol table in [atc1441/ATC_RTL_BLE_OEPL](https://github.com/atc1441/ATC_RTL_BLE_OEPL) (commit `6b3b782`, `ATC_RTL_BLE_OEPL_8762ESL/sdk/lib/rom_symbol_gcc.axf`): 71 ROM functions named and 350 labels added. That every ROM call target is in this table is what identifies the SoC as an RTL8762E ([memory-map.md](memory-map.md)).
 
 Every finding is **inferred** (static analysis only). Addresses are in the RY03 image unless marked otherwise.
 

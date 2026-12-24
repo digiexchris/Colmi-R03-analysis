@@ -11,3 +11,10 @@ docs/re/ghidra/*.rep/
 docs/re/ghidra/*.lock
 docs/re/ghidra/*.lock~
 docs/re/ghidra/backup/
+
+# tools/llm-name: the local config (it holds the Ollama server address) and its run logs
+tools/llm-name.toml
+docs/re/ghidra/llm-runs/
+
+# Copies that tools/ghidra-decompile --replace sets aside; the code itself is tracked
+docs/re/ghidra/decompiled/backup/

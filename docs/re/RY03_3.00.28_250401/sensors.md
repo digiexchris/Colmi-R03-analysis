@@ -57,6 +57,8 @@ The thresholds' initial values come from the RW data that `APP_InitData` (`0x824
 
 ## Accelerometer
 
+**I²C bus** (`0x82f6fc`, found 2026-12-24): I2C0 on pads `0x14` (SCL) and `0x15` (SDA), P2_4 and P2_5 in Realtek's numbering, at 300 kHz. After 30 failed transfers the bus is reset and set up again (`0x82f8de`). The charger at `0x07` is on the same bus ([power.md](power.md)).
+
 **Detection** (`0x82e002`, read from the disassembly 2026-12-23) tries three I²C addresses in turn and keeps one ID byte:
 
 1. **`0x19`:** it reads register `0x70` only to see whether a chip answers. If one does, it writes `0x21 = 0x44` (on the LIS2DW12, CTRL2: soft reset with address auto-increment), waits 50 ms and reads WHO_AM_I (`0x0F`). `0x44` is kept; **anything else is recorded as `0x11`** (SC7A20). A register-compatible Silan SC7A20H (WHO_AM_I `0x11`, VERSION `0x70` = `0x28`) would also end up as `0x11`.

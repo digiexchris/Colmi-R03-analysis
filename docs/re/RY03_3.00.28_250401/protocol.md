@@ -10,7 +10,7 @@ The packet formats are the R02's: 16-byte V1 commands with the command byte firs
 
 | Handling | Commands |
 | --- | --- |
-| Handled directly, with no reply | C3 (posts state events through `0x829c1a`, `0x825574` and `0x82b36e`; purpose not identified), C5 (turns the raw-sample stream on or off) |
+| Handled directly, with no reply | C3 (debug: disconnects, sets the phone type or sets the BLE connection profile, through `0x829c1a`, `0x825574` and `0x82b36e`; [power.md](power.md)), C5 (turns the raw-sample stream on or off) |
 | Handled directly | 02 `0x828728`, 03 `0x827fe2`, 04 `0x828684`, 0A `0x827e20`, 0C `0x828354`, 0D `0x8303da`, 10 `0x827e08`, 16 `0x828424`, 19 `0x8286d6`, 21 `0x82824e`, 2B `0x827e96`, 2C `0x8283da`, 36 `0x828388`, 3C `0x828760`, 48 `0x8281d6`, 50 `0x83130c`, 61 `0x82819a`, 69 `0x828578`, 6A `0x8284a2`, 90–9C, 9E, 9F, A0 (`0x8259xx`/`0x825Axx`), C0 `0x828156`, CD `0x8280d6`, CE `0x828042`, FE `0x839d5c` |
 | Queued for the deferred runner (`QRING_DeferCommand` `0x828128`, run by `0x8291e6`) | 01, 08, 15, 18, 37, 38, **39**, 3A, 3B, 43, 77, 81, A1, C6, FF |
 | Queued, then dropped: the runner has no branch for them, so they get no reply and do nothing (B-42) | 0E, 72, 7A, C7 |

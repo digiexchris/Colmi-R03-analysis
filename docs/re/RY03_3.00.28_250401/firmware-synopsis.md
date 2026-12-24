@@ -4,9 +4,9 @@ A summary of Colmi's firmware for the **Realtek-based R03** ("RY03"), version 3.
 
 ## What it is
 
-- **Different hardware.** Hardware string `RY03_V3.0`. A Realtek SoC with a Cortex-M0-class core (the code is Thumb-1 only), not the BlueX RF03. A different PPG sensor: the **Tianyihexin (TYHX) HX3918** at I²C `0x44`, ID `0x27`, identified from TYHX's own driver (no public datasheet), not the Vcare VC30F ([sensors.md](sensors.md)). The accelerometer driver sets up the R02's SC7A20 and STK8321, an ST LIS2DW12 (ID `0x44`) and an unidentified part (ID `0x28`, read from a chip at I²C `0x20`); it also names IDs `0x33`, `0x15` and `0x48`, and contains an SPI LIS3DH driver. The HR library is probably TYHX's.
+- **Different hardware.** Hardware string `RY03_V3.0`. A **Realtek RTL8762E** (Cortex-M0+, identified 2026-12-24 from its ROM symbol table, which names every ROM call the application makes; [memory-map.md](memory-map.md)), not the BlueX RF03. A different PPG sensor: the **Tianyihexin (TYHX) HX3918** at I²C `0x44`, ID `0x27`, identified from TYHX's own driver (no public datasheet), not the Vcare VC30F ([sensors.md](sensors.md)). The accelerometer driver sets up the R02's SC7A20 and STK8321, an ST LIS2DW12 (ID `0x44`) and an unidentified part (ID `0x28`, read from a chip at I²C `0x20`); it also names IDs `0x33`, `0x15` and `0x48`, and contains an SPI LIS3DH driver. The HR library is probably TYHX's.
 - **Same application, ported.** The Colmi application code is the R02's, recompiled for the new chip: the protocol dispatcher, the step detector, the sleep state machine, the battery table, the `rand()` substitutions and most constants match the R02's, function by function. What differs is the BLE stack and SDK (Realtek's), the PPG driver and HR library, sleep staging, and a few health rules.
-- **This project's firmware can't run on it.** The rewrite targets the BlueX RF03 and its SDK. A RY03 ring would need a port to an undocumented Realtek part, so owners should check the version string first ([../firmware-versions.md](../firmware-versions.md)).
+- **This project's firmware can't run on it.** The rewrite targets the BlueX RF03 and its SDK. A RY03 ring would need a port to the RTL8762E, whose SDK Realtek distributes only to registered developers, so owners should check the version string first ([../firmware-versions.md](../firmware-versions.md)).
 
 ## How the health code compares with the R02
 
@@ -22,6 +22,7 @@ A summary of Colmi's firmware for the **Realtek-based R03** ("RY03"), version 3.
 | Sleep staging | **Random** (targets of < 40 % deep and < 20 % REM, random durations); no table | Fixed table plus motion; REM by a sequence rule |
 | Wear detection | PPG chip, between and during measurements, with hysteresis | VC30F, only while the PPG runs |
 | Battery | R02 3.00.06's table; 1 %/min smoothing; ~97 %/h charging ramp | Retuned table; learned ADC offset; 1 % per 40 s ramp |
+| Charger | The same charger and settings as 3.00.17; every power-off puts it in shipping mode | Shipping mode only on command `[9C, 9C]` |
 
 Which routine is HRV and which is stress follows the protocol (0x39 and 0x37), as Gadgetbridge shows them; an earlier version of these notes had the two the other way round (corrected 2026-12-23, [hr-hrv.md](hr-hrv.md), "Schedule").
 
@@ -33,6 +34,7 @@ Details: [hr-hrv.md](hr-hrv.md), [steps-sleep.md](steps-sleep.md), [sensors.md](
 - **Protocol:** the R02's V1 16-byte commands and V2 `0xBC` frames ([protocol.md](protocol.md)). Real-time HR (0x1E) is missing; there are new commands 0xCD and 0xCE (debug memory and I²C access) and 0xFE (writes a made-up night), and V2 IDs for workouts, sleep summaries and hourly activity.
 - **Scheduler:** a one-minute tick runs the battery monitor, the measurement starters and the sleep step ([power.md](power.md)).
 - **Storage:** separate flash regions per data type, with 128–512-byte daily records, plus workout records ([memory-map.md](memory-map.md)).
+- **BLE link:** the R02's scheme, with fast settings for transfers and 100–125 ms with latency 4 when idle; advertises every 1000 ms ([power.md](power.md)).
 - **OTA:** Colmi's own V2 OTA into a staging area at `0x84D000`; the application doesn't verify the image ([memory-map.md](memory-map.md)).
 
 ## Bug status
@@ -90,9 +92,9 @@ RY03 adds no new ideas to the list in [../R02_3.00.06_240523/firmware-synopsis.m
 ## Open unknowns
 
 - The HX3918's datasheet (not public); the vendor HR library's internals.
-- The Realtek part, its boot code and what it checks before installing an update.
+- The RTL8762E package, its boot code and what it checks before installing an update.
 - Reply layouts of the V1 commands (only the dispatcher and the health paths were read).
 - Record layouts in flash beyond what the V2 senders show; where the settings block lives.
-- BLE parameters, power modes and the charger.
+- Low-power modes, and the marking on the charger IC (its registers match the MPS MP2662).
 - What V2 0x43 does, and what reads the sleep code's HR values at `+0x42` and `0x2084BD`.
 - Which of the HR library's two extra output fields it means as HRV (the protocol's labels are used here).

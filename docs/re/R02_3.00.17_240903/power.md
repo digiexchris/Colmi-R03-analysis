@@ -19,7 +19,7 @@ Same as 3.00.06, with these changes:
 - **Offset learning** (`BATT_SampleAdcChannels`, `0x80fa88`). This is a 1 s timer that runs only while input power is present.
   - It stops itself after three polls without input power in total (the counter at `0x109b94` is only reset when it reaches 3, so the polls needn't be in a row). Each time that happens it also reapplies the charger setup, clears the charging flag and sets the LED.
   - If the offset is still unset (0 or `0xFFFF`), it learns it once: `offset = 4500 − ADC mV`. The offset is kept only if it is within ±500 mV, then saved with the device state. The boot check (`0x80aa00`) also clears an offset outside ±500 mV.
-  - **Why it expects 4500 mV:** the firmware assumes the measured node sits at 4.5 V whenever a charger is attached. That can't be the cell itself, which the charger limits to 4.2 V. It is probably the charger's system output, which would also explain why the percentage ignores the voltage while charging (below). To confirm on the bench ring: read RAM `0x10429A` with command 0xC0, and measure the ADC pin.
+  - **Why it expects 4500 mV:** the firmware assumes the measured node sits at 4.5 V whenever a charger is attached. That can't be the cell itself, which the charger limits to 4.2 V. It is very probably the charger's system output: the charger setup programs that output to exactly 4500 mV (`0x810c38`, called with 4600 − 100; see "Charger IC setup"). That also explains why the percentage ignores the voltage while charging (below). To confirm on the bench ring: read RAM `0x10429A` with command 0xC0, and measure the ADC pin.
 - **ADC trim code.** At boot `0x80bd94` reads chip identification bytes. For some chip variants it then sets a flag (`0x105B08`) that makes the same 1 s timer step an ADC configuration code (`0x14 → 0x21 → 0x24 → 0x33`) until three readings fall within 4400–4600 mV. On the `0x21 → 0x24` step it also stores `0x24` to device state `+0x1C` (`0x80fb60`), which ends the trim at the next poll, so in practice the stepping stops at `0x24` after at most two steps (3.00.06 `0x80f4a0` does the same). It stores the code at device state `+0x1C`. Other variants pick the code from 5 internal measurements instead. This code is the same as in 3.00.06.
 
 ## Voltage → percentage
@@ -83,20 +83,63 @@ This logic is the same as 3.00.06 apart from the 3.00.17 changes noted above, pl
 
 ## Charger IC setup
 
-`0x810ab4` (3.00.06 `0x810440`) programs the charger at I²C `0x07` from the charger poll. It writes fields through setters with these formulas. The chip isn't identified, so all of these are inferred, and the meanings are guesses from the formulas. (An earlier version compared them with TI's BQ2560x register map; nothing supports that, so it is withdrawn.)
+`0x810ab4` (3.00.06 `0x810440`) programs the charger at I²C `0x07` from the charger poll. It writes fields through setters with these formulas.
 
-| Register, field | Setter, formula | 3.00.06 | 3.00.17 | Likely meaning |
+**The chip is an MPS MP2662 or a register-compatible part** (found 2026-12-24, inferred). Every field below has the same position, offset and step in the MP2662 datasheet ([references/datasheets/](../../../references/datasheets/README.md)), its I²C address is `0x07`, and its register `0x0A` reads `0xE0`, which is the ID the firmware checks for. One thing doesn't fit: the firmware also writes register `0x0A` bits 1 to 3, which that datasheet marks as reserved, so it may be a compatible part from another maker. Read the marking off the bench ring.
+
+| Register, field | Setter, formula | 3.00.06 | 3.00.17 | Meaning (MP2662 name) |
 | --- | --- | --- | --- | --- |
-| 2 [5:0] | `0x810a40`, (p − 8) / 8 | 24 | **16** | Charge current, mA |
-| 3 [3:0] | `0x810b30`, (p − 1) / 2 | 10 | **3** | Termination current, mA |
-| 3 [7:4] | `0x810a6e`, (p − 200) / 200 | 2000 | 2000 | Precharge setting |
-| 4 [7:2] | `0x810bcc`, (p − 3600) / 15 | 4200 | 4200 | Charge voltage, mV |
+| 0 [7:4] | `0x810c00`, (p − 3880) / 80 | 4600 | 4600 | Minimum input voltage, mV (VIN_MIN) |
+| 0 [3:0] | `0x810a9a`, (p − 50) / 30 | 500 | 500 | Input current limit, mA (IIN_LIM) |
+| 1 [2:0] | `0x8108cc`, (p − 2400) / 90 | 2760 | 2760 | Battery undervoltage lockout, mV (VBATT_UVLO) |
+| 1 [3] | `0x810948`, inverted | — | — | Charge enable (CEB) |
+| 2 [5:0] | `0x810a40`, (p − 8) / 8 | 24 | **16** | Charge current, mA (ICC) |
+| 3 [3:0] | `0x810b30`, (p − 1) / 2 | 10 | **3** | Termination current, mA (ITERM) |
+| 3 [7:4] | `0x810a6e`, (p − 200) / 200 | 2000 | 2000 | Battery-to-system discharge current limit, mA (IDSCHG); an earlier version guessed "precharge" |
+| 4 [7:2] | `0x810bcc`, (p − 3600) / 15 | 4200 | 4200 | Charge voltage, mV (VBATT_REG) |
+| 4 [1] | `0x810bb2`, inverted | 3.0 V | 3.0 V | Pre-charge to fast-charge threshold (VBATT_PRE) |
+| 4 [0] | `0x810c20`, inverted | 100 mV | 100 mV | Recharge threshold below the charge voltage (VRECH) |
+| 5 [6:5], [7] | `0x810c70`, `0x8109da` | off | off | Watchdog, and watchdog while discharging |
+| 5 [4] | `0x8109ca` | on | on | Charge termination (EN_TERM) |
+| 5 [2:1] | `0x810960` | 5 h | 5 h | Fast-charge safety timer (CHG_TMR) |
+| 6 [7] | `0x81099a` | off | off | Battery temperature sensing (EN_NTC) |
+| 7 [7] | `0x8109b2`, inverted | off | off | Board over-temperature protection (EN_PCB_OTP) |
+| 7 [3:0] | `0x810c38`, (p − 4200) / 50 | 4500 | 4500 | System output voltage, mV (VSYS_REG) |
+| 10 [2] | `0x810982` | 1 | 1 | Reserved in the MP2662 datasheet |
 
 - **Charge current:** 16 mA is about 1 C for the 17 mAh cell, so a full charge takes about an hour, which matches the 90 %/h display ramp. 3.00.06 charged at 24 mA, about 1.4 C. 3.00.17 is gentler on the cell.
 - **Termination:** 3 mA instead of 10 mA, so the charge now runs closer to full before "done".
-- **`[9C, 9C]`** sets register 6 bit 5 through `CHARGER_UpdateRegisterField` (`0x810b84`). What that bit does is unknown; ship mode (battery disconnected until a charger is attached) is only a guess. 3.00.06 never wrote it; what 3.00.06 did write when input power was absent was register 10 bit 3, which 3.00.17 dropped ([stk8321.md](stk8321.md), [protocol.md](protocol.md)).
+- **`[9C, 9C]` puts the charger in shipping mode.** It sets register 6 bit 5 through `CHARGER_UpdateRegisterField` (`0x810b84`). On the MP2662 that bit is FET_DIS: after a delay (1 s by default) the chip disconnects the battery, and it reconnects it only when a charger is plugged in for 2 s or its INT pin is pulled low. 3.00.06 never wrote it; what 3.00.06 did write when input power was absent was register 10 bit 3, which 3.00.17 dropped ([stk8321.md](stk8321.md), [protocol.md](protocol.md)).
+- **No temperature protection while charging:** both versions turn off the charger's battery temperature sensing and board over-temperature protection, so nothing in the charger setup stops a charge because the cell is hot or cold. The chip's own 120 °C thermal regulation keeps its default.
+  - **Probable reason: no thermistor is fitted** (owner's suggestion, 2026-12-24; inferred, not checked on a board). Both functions read the same pin, NTC (B1), which needs an external thermistor and resistor divider; the chip doesn't measure the battery or board temperature itself. Board protection is on by default, and when it trips it turns off both the input and battery switches, so with no divider fitted the reading would mean nothing and could cut the ring's power. The datasheet also gives a power reason: the battery quiescent current is 6.5 µA typical with board protection off and 14.5 µA with it on.
+  - **To confirm on the bench ring:** whether pin B1 goes to a thermistor and divider, is tied to VDD (what the datasheet asks for when the pin is unused), or is left open. If there is no thermistor, our firmware must keep both functions off.
 
 **Polarity correction (applies to 3.00.06 too):** `CHARGER_IsInputPowerPresent` (`0x80f96c`, 3.00.06 `0x80f37c`) returns **0 when input power is present** (register `0x08` bit 1 set) and 1 when it is absent or the I²C read fails 3 times. The callers treat it that way. Its name is kept so the projects stay comparable.
+
+## BLE connection settings
+
+Found 2026-12-24 while reviewing function names; inferred (static analysis). 3.00.06 has the same table (`0x81F110`) and the same selection code (`0x80d2d4`, `0x80d3a8`).
+
+The ring asks the phone for new connection settings through `BLE_SetConnectionProfile` (`0x80d904`), which picks one of these. Every request uses a 6 s supervision timeout (`0x80fd94`). The phone may refuse it.
+
+| Profile | Interval | Latency | When |
+| --- | --- | --- | --- |
+| 0 | 25–50 ms | 0 | About 5 s after connecting, for 10 s; then profile 2 |
+| 1 | Depends on the phone, usually 12.5–15 ms | 0 | V2 commands 0x01, 0x02, 0x21, 0x31, 0x35, 0x36, 0x61 and 0x82 (`0x80bf34`). No timed return to profile 2 was found |
+| 2 | 100–125 ms | 4 | The normal idle state |
+| 2, version byte 1–7 | 62.5–87.5 ms | 3 | See below |
+| 2, version byte 8–23 | 62.5–87.5 ms | 4 | See below |
+| 3 | No change | — | Set when sleep state 1 or 7 starts while profile 0 is active |
+| 4 | 7.5 ms | 0 | No caller found |
+
+**The phone-name command (0x04) selects the variants** (`QRING_HandlePhoneName` `0x809eb4`, `BLE_SelectParamsForPhoneName` `0x80d9d8`):
+
+- **Byte 1 = 1:** byte 3 is kept as a version byte, which picks the profile 2 variant. The limits 8 and 23 suggest the phone's OS version, but that is a guess. Profile 1 becomes 18.75–37.5 ms.
+- **Any other byte 1, with byte 2 not 0:** the 12 bytes from byte 3 are compared with five phone models: DUK-AL20, VOG-AL00, SM-G975U and SM-N970U get 12.5–15 ms for profile 1, and CLT-AL00 gets 18.75–25 ms. Any other name gets 12.5–15 ms.
+
+**Gadgetbridge** sends `[04, 02, 0A, 'G', 'B']`. It therefore gets the default fast entry, and its idle link is 100–125 ms with latency 4, so the ring needs to answer only about every 0.5–0.6 s. The V2 commands it uses, 0x27 and 0x2A, don't trigger the fast profile.
+
+**For the rewrite:** latency 4 affects only when the ring must listen; it can still send at any connection event, so a gesture event waits at most one interval (125 ms) here. That uses up much of the 200 ms latency target, so the planned 50 ms interval with some latency fits better. Advertising settings are still untraced.
 
 ## Improvements for the rewrite
 

@@ -14,3 +14,11 @@
 	path = references/bx3-sdk
 	url = https://github.com/osresearch/bx3-sdk.git
 	shallow = true
+[submodule "references/ATC_RTL_BLE_OEPL"]
+	shallow = true
+	path = references/ATC_RTL_BLE_OEPL
+	url = https://github.com/atc1441/ATC_RTL_BLE_OEPL.git
+[submodule "references/MIOT-RTL8762E-B12G"]
+	path = references/MIOT-RTL8762E-B12G
+	url = https://github.com/shan-hongzhi/MIOT-RTL8762E-B12G.git
+	shallow = true

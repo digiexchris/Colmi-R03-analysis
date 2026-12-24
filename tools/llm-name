@@ -1,0 +1,669 @@
+#!/usr/bin/env python3
+"""llm-name: propose names and signatures for unnamed functions in a Ghidra
+project with a language model on an Ollama server, and apply the good ones.
+
+  llm-name check
+      Check the config, and that the server answers and has the model.
+  llm-name run PROJECT PROGRAM [--root DIR] [--functions FILE] [--rings N] [--passes N]
+      Name functions in PROGRAM (as Ghidra names it) of DIR/PROJECT.gpr.
+
+What `run` does:
+  1. Exports the naming context from the project (ghidra_scripts/
+     ExportNamingContext.java): every function's decompiled code, callers,
+     callees and the data it reads, and every named global.
+  2. Picks the functions to name: the unnamed application functions that
+     named functions call (ring 1), the unnamed functions those call (ring 2),
+     and so on, up to --rings. --functions FILE (one address per line) names
+     exactly those instead.
+  3. For each ring, asks the model about each function: its code, its callers'
+     code around the call, the short unnamed functions it calls, and what the
+     globals it reads hold. Answers rated high or medium that pass the checks
+     are applied (ghidra_scripts/ApplyModelNames.java); medium ones are marked
+     for review with a bookmark. The rest are asked again in the next pass,
+     which sees the names just applied. What is still unnamed after the last
+     pass is listed in the run's unresolved.tsv.
+  4. Exports the project to docs/re/ghidra/export/ (tools/ghidra-project).
+
+It copies the project to DIR/backup/ before changing it, and keeps every
+prompt and answer in DIR/llm-runs/. Ghidra must not have the project open.
+
+The server and model are set in tools/llm-name.toml (gitignored; copy
+tools/llm-name.toml.example). What it tells the model about each program is
+in tools/llm-name-programs.toml. Everything sent to the server is decompiled
+firmware and names from the project.
+
+Exit status: 0 ok, 1 error, 2 config or server problem, 3 the project is open in Ghidra.
+"""
+import argparse
+import datetime
+import json
+import keyword
+import re
+import shutil
+import subprocess
+import sys
+import time
+import tomllib
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+SCRIPTS = REPO / "ghidra_scripts"
+DEFAULT_ROOT = REPO / "docs" / "re" / "ghidra"
+CONFIG = REPO / "tools" / "llm-name.toml"
+PROGRAMS = REPO / "tools" / "llm-name-programs.toml"
+GHIDRA_PROJECT = REPO / "tools" / "ghidra-project"
+
+DEFAULTS = {"num_ctx": 20480, "temperature": 0.2, "think": True, "timeout": 900, "passes": 2, "rings": 3}
+TYPES = {"url": str, "model": str, "num_ctx": int, "temperature": (int, float), "think": bool,
+         "timeout": int, "passes": int, "rings": int}
+ACCEPTED = ("high", "medium")       # the process that won the A/B test of 2026-12-24
+REPLY_TOKENS = 8192                 # room kept for the answer, thinking included
+CHARS_PER_TOKEN = 3                 # a conservative estimate for decompiled C
+MAX_CALLERS = 3
+SHORT_CALLEE_LINES = 25
+MAX_SHORT_CALLEES = 4
+CALLER_LINES = 70
+CALL_WINDOW = 10
+LABEL_WINDOW = 0x400                # how far past an unsized label an offset still counts
+
+
+class Failure(Exception):
+    code = 1
+
+
+class SetupError(Failure):
+    code = 2
+
+
+class Locked(Failure):
+    code = 3
+
+
+class BadAnswer(Exception):
+    """The model's answer can't be used; the function is asked again."""
+
+
+def say(msg: str) -> None:
+    print(f"llm-name: {msg}", flush=True)
+
+
+# --- config ---------------------------------------------------------------------
+
+def load_config(path: Path) -> dict:
+    if not path.exists():
+        raise SetupError(f"no config at {path}; copy {path.name}.example to {path.name} and set url and model")
+    try:
+        cfg = tomllib.loads(path.read_text())
+    except tomllib.TOMLDecodeError as e:
+        raise SetupError(f"{path}: {e}") from e
+    unknown = sorted(set(cfg) - set(TYPES))
+    if unknown:
+        raise SetupError(f"{path}: unknown setting {', '.join(unknown)}")
+    for key in ("url", "model"):
+        if not cfg.get(key):
+            raise SetupError(f"{path}: set {key}")
+    out = {**DEFAULTS, **cfg}
+    for key, kind in TYPES.items():
+        if not isinstance(out[key], kind) or (kind is int and isinstance(out[key], bool)):
+            raise SetupError(f"{path}: {key} has the wrong type")
+    if out["passes"] < 1 or out["rings"] < 1 or out["num_ctx"] <= REPLY_TOKENS:
+        raise SetupError(f"{path}: passes and rings must be at least 1, num_ctx above {REPLY_TOKENS}")
+    return out
+
+
+def shown(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(REPO))
+    except ValueError:
+        return str(path)
+
+
+def load_program(programs: Path, name: str) -> dict:
+    try:
+        table = tomllib.loads(programs.read_text())
+    except (OSError, tomllib.TOMLDecodeError) as e:
+        raise SetupError(f"{shown(programs)}: {e}") from e
+    prog = table.get("programs", {}).get(name)
+    if prog is None:
+        raise SetupError(f"{name} isn't in {shown(programs)}; add it with its family and version")
+    family = table["families"][prog["family"]]
+    messages = {}
+    if family.get("kernel_messages"):
+        messages = kernel_messages(REPO / family["kernel_messages"])
+    return {"brief": family["brief"].strip().replace("{version}", prog["version"]), "messages": messages}
+
+
+def kernel_messages(folder: Path) -> dict[int, str]:
+    """BlueX kernel message IDs (task << 8 | index) from the SDK's *_task.h headers."""
+    if not (folder / "rwip_task.h").exists():
+        raise SetupError(f"{folder} isn't there; run git submodule update --init references/bx3-sdk")
+    tasks = {k: int(v) for k, v in re.findall(r"(TASK_ID_\w+)\s*=\s*(\d+)", (folder / "rwip_task.h").read_text())}
+    out = {}
+    for header in sorted(folder.glob("*_task.h")):
+        text = re.sub(r"//[^\n]*|/\*.*?\*/", "", header.read_text(errors="replace"), flags=re.S)
+        for body in re.findall(r"enum\s+\w*msg_id\w*\s*\{(.*?)\}", text, re.S):
+            current = None
+            for item in (i.strip() for i in body.split(",")):
+                first = re.match(r"(\w+)\s*=\s*TASK_FIRST_MSG\((\w+)\)", item)
+                if first and first.group(2) in tasks:
+                    current, name = tasks[first.group(2)] << 8, first.group(1)
+                elif re.fullmatch(r"\w+", item) and current is not None:
+                    current, name = current + 1, item
+                else:
+                    continue
+                out[current] = name
+    return out
+
+
+# --- the server -----------------------------------------------------------------
+
+class Ollama:
+    SCHEMA = {"type": "object", "properties": {
+        "name": {"type": "string"}, "prototype": {"type": "string"}, "comment": {"type": "string"},
+        "confidence": {"type": "string", "enum": ["high", "medium", "low"]}},
+        "required": ["name", "prototype", "comment", "confidence"]}
+
+    def __init__(self, cfg: dict):
+        self.cfg = cfg
+        self.url = cfg["url"].rstrip("/")
+
+    def _call(self, path: str, body: dict | None, timeout: int) -> dict:
+        data = None if body is None else json.dumps(body).encode()
+        req = urllib.request.Request(self.url + path, data=data, headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.load(r)
+        except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError) as e:
+            raise SetupError(f"the Ollama server at {self.url} failed: {getattr(e, 'reason', e)}") from e
+
+    def check(self) -> None:
+        models = [m["name"] for m in self._call("/api/tags", None, 30).get("models", [])]
+        model = self.cfg["model"]
+        if model not in models and f"{model}:latest" not in models:
+            raise SetupError(f"the server has no model {model}; it has {', '.join(models) or 'none'}")
+
+    def ask(self, system: str, prompt: str) -> tuple[dict, dict]:
+        """Returns (answer, raw response). Raises BadAnswer for an answer that can't be used."""
+        body = {"model": self.cfg["model"], "stream": False, "format": self.SCHEMA, "think": self.cfg["think"],
+                "options": {"num_ctx": self.cfg["num_ctx"], "temperature": self.cfg["temperature"]},
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}]}
+        raw = self._call("/api/chat", body, self.cfg["timeout"])
+        if raw.get("done_reason") != "stop":
+            raise BadAnswer(f"the answer ended with done_reason {raw.get('done_reason')!r}: the context is too small")
+        if (raw.get("prompt_eval_count") or 0) >= self.cfg["num_ctx"] - 64:
+            raise BadAnswer(f"the prompt filled the {self.cfg['num_ctx']}-token context")
+        try:
+            answer = json.loads(raw["message"]["content"])
+        except (KeyError, TypeError, json.JSONDecodeError) as e:
+            raise BadAnswer(f"the answer isn't JSON: {e}") from e
+        if not isinstance(answer, dict) or any(not isinstance(answer.get(k), str) for k in self.SCHEMA["required"]):
+            raise BadAnswer("the answer lacks a field")
+        return answer, raw
+
+
+# --- Ghidra ---------------------------------------------------------------------
+
+def headless(root: Path, project: str, program: str, *script: str, read_only: bool) -> str:
+    args = ["analyzeHeadless", str(root), project, "-process", program, "-noanalysis",
+            "-scriptPath", str(SCRIPTS), "-postScript", *script]
+    if read_only:
+        args.insert(5, "-readOnly")
+    proc = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=False)
+    if "Unable to lock project" in proc.stdout:
+        raise Locked(f"{project} is open in Ghidra; exit Ghidra first")
+    if proc.returncode != 0 or "ERROR REPORT" in proc.stdout:
+        lines = proc.stdout.splitlines()
+        errors = [l for l in lines if "ERROR REPORT" in l or l.startswith("ERROR ")]
+        raise Failure(f"{script[0]} failed:\n" + "\n".join(errors[:10] or lines[-15:]))
+    return proc.stdout
+
+
+def script_lines(output: str, script: str) -> list[str]:
+    """The lines a Ghidra script printed, without the log prefix and suffix."""
+    out = []
+    for line in output.splitlines():
+        m = re.search(re.escape(script) + r"> (.*?) \(GhidraScript\)\s*$", line)
+        if m:
+            out.append(m.group(1))
+    return out
+
+
+class Context:
+    """What ExportNamingContext.java wrote."""
+
+    def __init__(self, path: Path):
+        data = json.loads(path.read_text())
+        self.funcs = {int(f["entry"], 16): f for f in data["functions"]}
+        self.by_name = {f["name"]: a for a, f in self.funcs.items()}
+        self.labels = sorted(((int(l["address"], 16), l) for l in data["labels"]), key=lambda x: (x[0], x[1]["name"]))
+        self.label_names = {l["name"]: l for _, l in self.labels}
+        self.reads = {}
+        for f in data["functions"]:
+            for addr, word in f.get("reads", []):
+                self.reads[int(addr, 16)] = None if word is None else int(word, 16)
+
+    def unnamed(self, a: int) -> bool:
+        f = self.funcs.get(a)
+        return bool(f and f["default_name"] and f["in_app"] and not f["thunk"] and f.get("c"))
+
+    def prefixes(self) -> list[str]:
+        counts = {}
+        for f in self.funcs.values():
+            m = re.match(r"([A-Z][A-Z0-9]*)_[A-Za-z0-9]", f["name"])
+            if f["in_app"] and not f["default_name"] and m:
+                counts[m.group(1)] = counts.get(m.group(1), 0) + 1
+        return [p for p, _ in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+
+def export_context(root: Path, project: str, program: str, out: Path) -> Context:
+    headless(root, project, program, "ExportNamingContext.java", str(out), read_only=True)
+    return Context(out)
+
+
+def rings(ctx: Context, count: int) -> list[list[int]]:
+    """Unnamed application functions by how many calls they are from named code."""
+    distance = {}
+    frontier = {a for a, f in ctx.funcs.items() if not f["default_name"]}
+    for ring in range(1, count + 1):
+        reached = set()
+        for a in frontier:
+            for callee in ctx.funcs[a]["callees"]:
+                c = int(callee, 16)
+                if ctx.unnamed(c) and c not in distance:
+                    distance[c] = ring
+                    reached.add(c)
+        frontier = reached
+    return [sorted(a for a, d in distance.items() if d == ring) for ring in range(1, count + 1)]
+
+
+# --- prompts --------------------------------------------------------------------
+
+LITERAL = re.compile(r"\b(?:DAT|PTR_\w*?)_([0-9a-f]{8})\b")
+HEX = re.compile(r"\b0x([0-9a-f]{3,4})\b")
+
+
+def code_lines(c: str) -> list[str]:
+    return [l for l in c.splitlines() if l.strip() and "WARNING:" not in l]
+
+
+def calls(line: str, name: str) -> bool:
+    return re.search(r"\b" + re.escape(name) + r"\s*\(", line) is not None
+
+
+def excerpt(c: str, name: str, max_lines: int, window: int) -> str:
+    """A caller's code: whole if short, else its start and the lines around each call."""
+    body = code_lines(c)
+    if len(body) <= max_lines:
+        return "\n".join(body)
+    keep = set(range(min(6, len(body))))
+    for i, line in enumerate(body):
+        if calls(line, name):
+            keep |= set(range(max(0, i - window), min(len(body), i + window + 1)))
+    out, last = [], -1
+    for i in sorted(keep):
+        if i != last + 1:
+            out.append("  /* ... */")
+        out.append(body[i])
+        last = i
+    return "\n".join(out)
+
+
+def describe(ctx: Context, value: int) -> str | None:
+    f = ctx.funcs.get(value & ~1)
+    if f is not None:
+        return f"the address of function {f['name']}"
+    best = None
+    for addr, label in ctx.labels:
+        if addr > value:
+            break
+        span = label["size"] or LABEL_WINDOW
+        if value < addr + span:
+            best = (addr, label)
+    if best is None:
+        return None
+    addr, label = best
+    where = f"+0x{value - addr:x} into " if value != addr else ""
+    note = f" ({' '.join(label['comment'].split())})" if label.get("comment") else ""
+    return f"{where}{label['name']}{note}"
+
+
+def build_prompt(ctx: Context, program: dict, a: int, *, callers: int, caller_lines: int,
+                 short_callees: int) -> str:
+    f = ctx.funcs[a]
+    name = f["name"]
+    own = "\n".join(code_lines(f["c"]))
+    parts = [f"Function to name: {name} at 0x{a:x}\n\n```c\n{own}\n```\n"]
+    seen_code = [own]
+    callee_code = []
+    caller_entries = [int(c, 16) for c in f["callers"] if int(c, 16) in ctx.funcs and ctx.funcs[int(c, 16)].get("c")]
+    caller_entries.sort(key=lambda c: (ctx.funcs[c]["default_name"], c))  # named callers first
+    if caller_entries and callers:
+        parts.append("Its callers (named ones were already identified):\n")
+        for c in caller_entries[:callers]:
+            text = excerpt(ctx.funcs[c]["c"], name, caller_lines, CALL_WINDOW)
+            parts.append(f"```c\n// caller {ctx.funcs[c]['name']}\n{text}\n```\n")
+            seen_code.append(text)
+    elif not f["callers"]:
+        parts.append("No direct callers found (it may be called through a function pointer).\n")
+    callees = [int(c, 16) for c in f["callees"] if int(c, 16) in ctx.funcs]
+    if callees:
+        parts.append("Functions it calls:\n" + "\n".join(f"- {ctx.funcs[c]['signature']}" for c in callees) + "\n")
+        short = [c for c in callees if ctx.unnamed(c) and len(code_lines(ctx.funcs[c]["c"])) <= SHORT_CALLEE_LINES]
+        if short and short_callees:
+            parts.append("Bodies of the short unnamed functions it calls:\n")
+            for c in short[:short_callees]:
+                body = "\n".join(code_lines(ctx.funcs[c]["c"]))
+                parts.append(f"```c\n{body}\n```\n")
+                seen_code.append(body)
+                callee_code.append(body)
+    known = []
+    text = "\n".join(seen_code)
+    for tok in sorted(set(LITERAL.findall(text))):
+        addr = int(tok, 16)
+        if addr in ctx.reads and ctx.reads[addr] is not None:
+            value = ctx.reads[addr]
+            meaning = describe(ctx, value)
+            known.append(f"- the literal at 0x{tok} holds 0x{value:x}" + (f" = {meaning}" if meaning else ""))
+    for label in sorted(set(re.findall(r"\b\w+\b", text)) & set(ctx.label_names)):
+        if ctx.label_names[label].get("comment"):
+            known.append(f"- {label}: {' '.join(ctx.label_names[label]['comment'].split())}")
+    if program["messages"]:
+        for h in sorted(set(HEX.findall("\n".join([own, *callee_code])))):
+            msg = program["messages"].get(int(h, 16))
+            if msg:
+                known.append(f"- the constant 0x{h} may be the BLE kernel message {msg} (IDs are task << 8 | index)")
+    if known:
+        parts.append("Known values (Ghidra shows globals as DAT_ literals; these are what they hold):\n"
+                     + "\n".join(known) + "\n")
+    return "\n".join(parts)
+
+
+def prompt_for(ctx: Context, program: dict, a: int, num_ctx: int) -> str | None:
+    """The fullest prompt that fits the context; None if even the function alone doesn't."""
+    budget = (num_ctx - REPLY_TOKENS) * CHARS_PER_TOKEN
+    for callers, lines, short in ((MAX_CALLERS, CALLER_LINES, MAX_SHORT_CALLEES), (MAX_CALLERS, 0, 0),
+                                  (1, 0, 0), (0, 0, 0)):
+        prompt = build_prompt(ctx, program, a, callers=callers, caller_lines=lines, short_callees=short)
+        if len(prompt) <= budget:
+            return prompt
+    return None
+
+
+def system_prompt(ctx: Context, program: dict) -> str:
+    used = ", ".join(p + "_" for p in ctx.prefixes()[:40])
+    return program["brief"] + (f"\n\nModule prefixes already used in this firmware, most used first: {used}"
+                               if used else "")
+
+
+# --- checking answers -----------------------------------------------------------
+
+TYPE_ALIASES = {"uint8_t": "byte", "uint16_t": "ushort", "uint32_t": "uint", "int32_t": "int", "int16_t": "short",
+                "int8_t": "char", "unsigned int": "uint", "unsigned short": "ushort", "unsigned char": "byte",
+                "size_t": "uint", "boolean": "bool", "u8": "byte", "u16": "ushort", "u32": "uint",
+                "unsigned long": "uint", "long": "int", "signed char": "char", "_Bool": "bool",
+                "uint64_t": "ulonglong", "int64_t": "longlong", "uint64": "ulonglong", "int64": "longlong",
+                "unsigned long long": "ulonglong", "long long": "longlong", "u64": "ulonglong"}
+BASE_TYPE = re.compile(r"^(void|bool|byte|char|ushort|short|uint|int|ulonglong|longlong|undefined[1248]?|float|double)$")
+NAME_RULE = re.compile(r"^[A-Z][A-Z0-9]*_[A-Za-z0-9]+$")
+IDENT = re.compile(r"^[A-Za-z_]\w*$")
+
+
+def type_ok(text: str) -> str | None:
+    """The type in Ghidra's spelling, or None if it isn't one the answer may use."""
+    text = re.sub(r"\bconst\b|\bvolatile\b", "", text)
+    stars = text.count("*")
+    base = " ".join(text.replace("*", " ").split())
+    base = TYPE_ALIASES.get(base, base)
+    if not BASE_TYPE.match(base):
+        return None
+    return base + (" " + "*" * stars if stars else "")
+
+
+def check(answer: dict, taken: set[str]) -> str:
+    """The prototype to apply, in Ghidra's types. Raises BadAnswer."""
+    if answer["confidence"] not in ("high", "medium", "low"):
+        raise BadAnswer(f"confidence {answer['confidence']!r}")
+    m = re.match(r"^\s*(.+?)\s*\b(\w+)\s*\((.*)\)\s*;?\s*$", answer["prototype"], re.S)
+    if not m:
+        raise BadAnswer("the prototype doesn't parse")
+    ret, name, params = m.group(1), m.group(2), m.group(3).strip()
+    if not NAME_RULE.match(name):
+        raise BadAnswer(f"the name {name} breaks the naming rule")
+    if name in taken:
+        raise BadAnswer(f"the name {name} is already used")
+    ret_type = type_ok(ret)
+    if ret_type is None:
+        raise BadAnswer(f"the return type {ret}")
+    out = []
+    if params and params != "void":
+        for p in split_params(params):
+            fptr = re.match(r"^.*\(\s*\*\s*(\w+)\s*\)\s*\(.*\)\s*$", p)
+            if fptr:                                    # a function pointer: Ghidra stores code pointers as void *
+                ptype, pname = "void *", fptr.group(1)
+            else:
+                pm = re.match(r"^\s*(.+?[\s*])(\w+)\s*$", p)
+                if not pm:
+                    raise BadAnswer(f"the parameter {p.strip()!r} has no name")
+                ptype, pname = type_ok(pm.group(1)), pm.group(2)
+                if ptype is None:
+                    raise BadAnswer(f"the parameter type in {p.strip()!r}")
+            if not IDENT.match(pname) or keyword.iskeyword(pname) or BASE_TYPE.match(pname) or pname in TYPE_ALIASES:
+                raise BadAnswer(f"the parameter name {pname}")
+            if pname in (q.split()[-1] for q in out):
+                raise BadAnswer(f"the parameter name {pname} is used twice")
+            out.append(f"{ptype} {pname}")
+    return f"{ret_type} {name}({', '.join(out) if out else 'void'})"
+
+
+def split_params(params: str) -> list[str]:
+    """Splits on top-level commas, so a function pointer's own parameters stay together."""
+    out, depth, cur = [], 0, ""
+    for ch in params:
+        depth += ch == "("
+        depth -= ch == ")"
+        if ch == "," and depth == 0:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    out.append(cur)
+    return [p for p in out if p.strip()]
+
+
+def one_line(text: str) -> str:
+    return " ".join(text.replace("\\n", " ").split())
+
+
+# --- the run --------------------------------------------------------------------
+
+class Run:
+    def __init__(self, cfg: dict, root: Path, project: str, program_name: str, programs: Path):
+        self.cfg, self.root, self.project, self.program_name = cfg, root, project, program_name
+        self.program = load_program(programs, program_name)
+        self.server = Ollama(cfg)
+        stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+        self.dir = root / "llm-runs" / f"{project}-{Path(program_name).stem}-{stamp}"
+        self.today = datetime.date.today().isoformat()
+        self.named, self.unresolved = [], {}
+
+    def context(self, tag: str) -> Context:
+        return export_context(self.root, self.project, self.program_name, self.dir / f"context-{tag}.json")
+
+    def backup(self) -> Path:
+        dst = self.root / "backup" / f"{self.project}-{datetime.datetime.now():%Y%m%d-%H%M%S}-before-llm-name"
+        dst.mkdir(parents=True)
+        shutil.copy2(self.root / f"{self.project}.gpr", dst)
+        shutil.copytree(self.root / f"{self.project}.rep", dst / f"{self.project}.rep")
+        return dst
+
+    def ask_all(self, ctx: Context, pending: list[int], tag: str) -> dict[int, tuple[dict | None, str]]:
+        system = system_prompt(ctx, self.program)
+        results = {}
+        with open(self.dir / f"{tag}.jsonl", "w") as log:
+            for i, a in enumerate(pending, 1):
+                prompt = prompt_for(ctx, self.program, a, self.cfg["num_ctx"])
+                start = time.time()
+                raw, answer, error = {}, None, ""
+                if prompt is None:
+                    error = "the function is too large for the context, even alone"
+                else:
+                    try:
+                        answer, raw = self.server.ask(system, prompt)
+                    except BadAnswer as e:
+                        error = str(e)
+                seconds = time.time() - start
+                log.write(json.dumps({"address": f"0x{a:x}", "system": system, "prompt": prompt, "response": raw,
+                                      "answer": answer, "error": error, "seconds": round(seconds, 1)}) + "\n")
+                log.flush()
+                results[a] = (answer, error)
+                shown = f"{answer['name']} ({answer['confidence']})" if answer else error
+                say(f"{tag} [{i}/{len(pending)}] 0x{a:x} {shown} {seconds:.0f}s")
+        return results
+
+    def apply(self, rows: list[tuple[int, str, str, str]], tag: str) -> set[int]:
+        """Applies (address, prototype, comment, confidence) rows; returns the addresses applied."""
+        if not rows:
+            return set()
+        tsv = self.dir / f"{tag}-apply.tsv"
+        with open(tsv, "w") as f:
+            for a, proto, comment, conf in rows:
+                note = (f"{one_line(comment)}\\nNamed by language model {self.cfg['model']} (tools/llm-name, "
+                        f"{self.today}), confidence {conf}" + ("; needs review" if conf == "medium" else "")
+                        + ". Inferred from static analysis.")
+                f.write(f"0x{a:x}\t{proto}\t{note}\t{1 if conf == 'medium' else 0}\n")
+        out = headless(self.root, self.project, self.program_name, "ApplyModelNames.java", str(tsv), read_only=False)
+        applied = set()
+        for line in script_lines(out, "ApplyModelNames.java"):
+            word, _, rest = line.partition(" ")
+            if word == "APPLIED":
+                applied.add(int(rest.split()[0], 16))
+            elif word in ("FAILED", "SKIPPED"):
+                say(f"{tag}: {line}")
+        return applied
+
+    def ring(self, number: int, addresses: list[int], ctx: Context) -> Context:
+        pending = [a for a in addresses if ctx.unnamed(a)]
+        for p in range(1, self.cfg["passes"] + 1):
+            if not pending:
+                break
+            tag = f"ring{number}-pass{p}"
+            say(f"{tag}: asking about {len(pending)} functions")
+            results = self.ask_all(ctx, pending, tag)
+            taken = set(ctx.by_name)
+            rows, rest = [], []
+            for a in pending:
+                answer, error = results[a]
+                if answer is not None:
+                    try:
+                        proto = check(answer, taken)
+                        if answer["confidence"] in ACCEPTED:
+                            rows.append((a, proto, answer["comment"], answer["confidence"]))
+                            taken.add(re.search(r"(\w+)\(", proto).group(1))
+                            continue
+                        error = "low confidence"
+                    except BadAnswer as e:
+                        error = str(e)
+                        say(f"{tag}: 0x{a:x} {answer['name']} not used: {error}")
+                rest.append(a)
+                self.unresolved[a] = (answer, error)
+            applied = self.apply(rows, tag)
+            for a, proto, _, conf in rows:
+                if a in applied:
+                    self.named.append((a, proto, conf, number, p))
+                    self.unresolved.pop(a, None)
+                else:
+                    rest.append(a)
+                    self.unresolved[a] = (results[a][0], "Ghidra couldn't apply the prototype")
+            say(f"{tag}: {len(applied)} named ({sum(1 for r in rows if r[3] == 'medium' and r[0] in applied)} "
+                f"for review), {len(rest)} left")
+            ctx = self.context(f"ring{number}-after-pass{p}")
+            pending = sorted(a for a in rest if ctx.unnamed(a))
+        return ctx
+
+    def go(self, functions: Path | None, ring_count: int) -> None:
+        self.server.check()
+        if not (self.root / f"{self.project}.gpr").exists():
+            raise Failure(f"no project {self.root / self.project}.gpr")
+        self.dir.mkdir(parents=True)
+        ctx = self.context("start")         # also fails early if Ghidra has the project open
+        if functions:
+            wanted = [int(l.split()[0], 16) for l in functions.read_text().splitlines()
+                      if l.strip() and not l.startswith("#")]
+            missing = [f"0x{a:x}" for a in wanted if a not in ctx.funcs]
+            if missing:
+                raise Failure(f"no function at {', '.join(missing)}")
+            groups = [[a for a in wanted if ctx.unnamed(a)]]
+        else:
+            groups = rings(ctx, ring_count)
+        say(f"{self.program_name}: {sum(map(len, groups))} functions to name in {len(groups)} "
+            f"ring(s): {', '.join(str(len(g)) for g in groups)}; run files in {self.dir}")
+        if not any(groups):
+            return
+        say(f"copied the project to {self.backup()}")
+        for number, group in enumerate(groups, 1):
+            ctx = self.ring(number, group, ctx)
+        self.report(ctx)
+
+    def report(self, ctx: Context) -> None:
+        with open(self.dir / "named.tsv", "w") as f:
+            f.write("# address\tprototype\tconfidence\tring\tpass\n")
+            for a, proto, conf, ring, p in sorted(self.named):
+                f.write(f"0x{a:x}\t{proto}\t{conf}\t{ring}\t{p}\n")
+        with open(self.dir / "unresolved.tsv", "w") as f:
+            f.write("# address\tname now\tthe model's last answer\tconfidence\twhy it wasn't applied\n")
+            for a, (answer, error) in sorted(self.unresolved.items()):
+                if ctx.unnamed(a):
+                    f.write(f"0x{a:x}\t{ctx.funcs[a]['name']}\t{one_line(answer['prototype']) if answer else ''}\t"
+                            f"{answer['confidence'] if answer else ''}\t{error}\n")
+        review = sum(1 for n in self.named if n[2] == "medium")
+        left = sum(1 for a in self.unresolved if ctx.unnamed(a))
+        say(f"{self.program_name}: named {len(self.named)} functions ({review} marked for review), "
+            f"{left} left unnamed; see {self.dir}/named.tsv and unresolved.tsv")
+        proc = subprocess.run([sys.executable, "-I", str(GHIDRA_PROJECT), "export", "--root", str(self.root)],
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=False)
+        print(proc.stdout, end="")
+        if proc.returncode not in (0,):
+            raise Failure("the export after naming failed")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--config", type=Path, default=CONFIG, help=f"default {CONFIG.relative_to(REPO)}")
+    parser.add_argument("--programs", type=Path, default=PROGRAMS, help=f"default {PROGRAMS.relative_to(REPO)}")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("check", help="check the config and the server")
+    run = sub.add_parser("run", help="name functions in one program")
+    run.add_argument("project")
+    run.add_argument("program")
+    run.add_argument("--root", type=Path, default=DEFAULT_ROOT, help="folder of the Ghidra projects")
+    run.add_argument("--functions", type=Path, help="name only these functions (one address per line)")
+    run.add_argument("--rings", type=int, help="how many calls away from named code to go (config: rings)")
+    run.add_argument("--passes", type=int, help="passes per ring (config: passes)")
+    args = parser.parse_args()
+    try:
+        cfg = load_config(args.config)
+        if args.cmd == "check":
+            Ollama(cfg).check()
+            say(f"{cfg['url']} answers and has {cfg['model']}")
+            return 0
+        if args.passes is not None:
+            if args.passes < 1:
+                raise SetupError("--passes must be at least 1")
+            cfg["passes"] = args.passes
+        rings_wanted = args.rings if args.rings is not None else cfg["rings"]
+        if rings_wanted < 1:
+            raise SetupError("--rings must be at least 1")
+        Run(cfg, args.root.resolve(), args.project, args.program, args.programs).go(args.functions, rings_wanted)
+        return 0
+    except Failure as e:
+        say(str(e))
+        return e.code
+    except KeyboardInterrupt:
+        say("stopped; names from finished passes stay applied, the current pass's answers are in its .jsonl")
+        return 130
+
+
+if __name__ == "__main__":
+    sys.exit(main())
