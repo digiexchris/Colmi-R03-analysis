@@ -1,1149 +1,1242 @@
 address	name	file	placed by	bytes
-0x80518c	FUN_0080518c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	52
-0x8051c0	FUN_008051c0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	46
-0x8051ee	FUN_008051ee	src/unsorted/unsorted.c	callers and callees don't agree on a topic	64
-0x80522e	FUN_0080522e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	298
-0x805358	FUN_00805358	src/unsorted/unsorted.c	callers and callees don't agree on a topic	150
-0x8053ee	FUN_008053ee	src/unsorted/unsorted.c	callers and callees don't agree on a topic	24
-0x805414	FUN_00805414	src/unsorted/unsorted.c	callers and callees don't agree on a topic	14
-0x805422	FUN_00805422	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
-0x805466	FUN_00805466	src/unsorted/unsorted.c	callers and callees don't agree on a topic	40
-0x8054b2	FUN_008054b2	src/unsorted/unsorted.c	callers and callees don't agree on a topic	114
-0x805524	FUN_00805524	src/unsorted/unsorted.c	callers and callees don't agree on a topic	150
-0x8055ba	FUN_008055ba	src/unsorted/unsorted.c	callers and callees don't agree on a topic	28
-0x8055d6	FUN_008055d6	src/unsorted/unsorted.c	callers and callees don't agree on a topic	72
-0x80561e	FUN_0080561e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	186
-0x8056d8	FUN_008056d8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	194
-0x80579a	FUN_0080579a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	94
-0x8057f8	FUN_008057f8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	90
-0x805868	FUN_00805868	src/unsorted/unsorted.c	callers and callees don't agree on a topic	94
-0x8058c6	FUN_008058c6	src/unsorted/unsorted.c	callers and callees don't agree on a topic	190
-0x805984	FUN_00805984	src/unsorted/unsorted.c	callers and callees don't agree on a topic	280
-0x805a9c	FUN_00805a9c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	270
-0x805baa	FUN_00805baa	src/unsorted/unsorted.c	callers and callees don't agree on a topic	84
-0x805bfe	FUN_00805bfe	src/unsorted/unsorted.c	callers and callees don't agree on a topic	6
-0x805c04	FUN_00805c04	src/unsorted/unsorted.c	callers and callees don't agree on a topic	4
-0x805c08	FUN_00805c08	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
-0x805c2c	FUN_00805c2c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	22
-0x805c88	FUN_00805c88	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
-0x805c98	FUN_00805c98	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
-0x805ca8	FUN_00805ca8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
-0x805cbc	FUN_00805cbc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
-0x805ccc	FUN_00805ccc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
-0x805ce0	FUN_00805ce0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
-0x805cf4	FUN_00805cf4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
-0x805d08	FUN_00805d08	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
-0x805d1a	FUN_00805d1a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
-0x805d2c	FUN_00805d2c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	14
-0x805d3a	FUN_00805d3a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
-0x805d44	FUN_00805d44	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
-0x805e46	FUN_00805e46	src/unsorted/unsorted.c	callers and callees don't agree on a topic	50
-0x805e8c	FUN_00805e8c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	52
-0x805ec0	FUN_00805ec0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	40
-0x805ee8	FUN_00805ee8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	40
-0x805f10	FUN_00805f10	src/unsorted/unsorted.c	callers and callees don't agree on a topic	62
-0x805f4e	FUN_00805f4e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	64
-0x805ffa	FUN_00805ffa	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
-0x806460	FUN_00806460	src/unsorted/unsorted.c	callers and callees don't agree on a topic	28
-0x80647c	FUN_0080647c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	30
-0x80649a	FUN_0080649a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	4
-0x806540	FUN_00806540	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
-0x806922	FUN_00806922	src/unsorted/unsorted.c	callers and callees don't agree on a topic	104
-0x807250	SYS_ScatterLoadAndEnterMain	src/system/system.c	name	8
-0x807258	thunk_FUN_00813ee8	src/system/system.c	guess: 1 of 1 callers	4
-0x807268	FUN_00807268	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
-0x807278	FUN_00807278	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
-0x807284	FUN_00807284	src/unsorted/unsorted.c	callers and callees don't agree on a topic	6
-0x80728c	FUN_0080728c	src/health/spo2.c	guess: 1 of 1 callers	94
-0x8072ea	SPO2_ResetAlgorithmState	src/health/spo2.c	name	26
-0x807304	VCARE_ComputeSpo2Sample	src/vendor/hr_library.c	name	782
-0x807650	FUN_00807650	src/health/spo2.c	guess: 1 of 1 callers	20
-0x807664	VCARE_HighPassFilterChannelA	src/vendor/hr_library.c	name	112
-0x8076e0	FUN_008076e0	src/health/spo2.c	guess: 1 of 1 callers	20
-0x8076f4	VCARE_HighPassFilterChannelB	src/vendor/hr_library.c	name	112
-0x807770	FUN_00807770	src/health/spo2.c	guess: 1 of 1 callers	42
-0x80779a	VCARE_EvaluateSpo2Sample	src/vendor/hr_library.c	name	574
-0x8079f8	FUN_008079f8	src/health/spo2.c	guess: 1 of 1 callers	32
-0x807a18	SPO2_ComputeSpectralPeakRms	src/health/spo2.c	name	196
-0x807ae4	MATH_AverageInt10	src/lib/runtime.c	name	28
-0x807b00	MATH_MultiplyIntArrays	src/lib/runtime.c	name	22
-0x807b1a	MATH_ComputeBinMagnitudes	src/lib/runtime.c	name	136
-0x807ba8	SPO2_HasAmplitudeOutliers	src/health/spo2.c	name	188
-0x807c64	SPO2_IsEnvelopeUnstable	src/health/spo2.c	name	140
-0x807cf4	SPO2_ComputePeakEnergyRatio	src/health/spo2.c	name	152
-0x807d8c	MATH_ComputeRmsOfSamples	src/lib/runtime.c	name	124
-0x807e08	SPO2_CollectPeakBins	src/health/spo2.c	name	750
-0x8080f6	MATH_SqrtU32	src/lib/runtime.c	name	40
-0x80811e	MATH_QuickSortArray	src/lib/runtime.c	name	162
-0x8081c0	LIBC_Mktime	src/lib/runtime.c	name	124
-0x80824c	SYS_StrLen	src/system/system.c	name	14
-0x80825a	MATH_ReadUint32LE	src/lib/runtime.c	name	20
-0x80826e	MATH_MultiplyFloat	src/lib/runtime.c	name	122
-0x8082e8	MATH_DivideFloat	src/lib/runtime.c	name	124
-0x808364	MATH_ScaleFloatByPowerOfTwo	src/lib/runtime.c	name	24
-0x80837c	MATH_AddDouble	src/lib/runtime.c	name	328
-0x8084c6	MATH_SubtractDouble	src/lib/runtime.c	name	12
-0x8084e4	MATH_MultiplyDouble	src/lib/runtime.c	name	202
-0x8085b4	FUN_008085b4	src/lib/runtime.c	guess: 1 of 1 callees	234
-0x8086a4	MATH_ScaleDoubleByPowerOfTwo	src/lib/runtime.c	name	44
-0x8086d0	RUNTIME_ConvertIntToFloat	src/lib/runtime.c	name	22
-0x8086e6	MATH_ConvertUintToFloat	src/lib/runtime.c	name	14
-0x8086f4	MATH_IntToDouble	src/lib/runtime.c	name	34
-0x80871c	MATH_UintToDouble	src/lib/runtime.c	name	24
-0x808738	MATH_FloatToInt	src/lib/runtime.c	name	50
-0x80876a	MATH_ConvertFloatToUint	src/lib/runtime.c	name	40
-0x808794	MATH_DoubleToInt	src/lib/runtime.c	name	62
-0x8087dc	MATH_DoubleToUint	src/lib/runtime.c	name	50
-0x808818	MATH_CompareDouble	src/lib/runtime.c	name	38
-0x808840	MATH_CompareFloatReversed	src/lib/runtime.c	name	20
-0x808854	MATH_CompareFloat	src/lib/runtime.c	name	20
-0x808868	MATH_ShiftRightSigned64	src/lib/runtime.c	name	38
-0x808890	LIBC_Localtime	src/lib/runtime.c	name	10
-0x8088a0	FUN_008088a0	src/lib/runtime.c	guess: 2 of 2 callers	104
-0x808914	MATH_RoundFloat	src/lib/runtime.c	name	16
-0x808924	MATH_NormalizeAndPackFloat	src/lib/runtime.c	name	114
-0x808996	MATH_RoundSignificand	src/lib/runtime.c	name	26
-0x8089b0	MATH_NormalizeAndPackDouble	src/lib/runtime.c	name	164
-0x808a54	MATH_SqrtDouble	src/lib/runtime.c	name	162
-0x808af8	SYS_ScatterLoad	src/system/system.c	name	36
-0x808b1c	Default_Handler	src/system/system.c	name	2
-0x808b20	QRING_HandleButtonCommand	src/protocol/qring.c	name	56
-0x808b5c	MEAS_TickManualMeasurement	src/health/measurement.c	name	426
-0x808d0c	MEAS_ReportRealtimeHeartRate	src/health/measurement.c	name	524
-0x808f1c	SYS_PrepareForShutdown	src/system/system.c	name	24
-0x808f38	MEAS_OnManualMeasurementTimer	src/health/measurement.c	name	28
-0x808f58	HR_ResetAlgorithmState	src/health/heart_rate.c	name	222
-0x80904c	VCARE_FeedHeartRateSample	src/vendor/hr_library.c	name	180
-0x809100	VCARE_ProcessHeartRateWindow	src/vendor/hr_library.c	name	2500
-0x809b18	VCARE_GetHeartRateResult	src/vendor/hr_library.c	name	40
-0x809b44	FUN_00809b44	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x809b46	MATH_AverageUshortSamples	src/lib/runtime.c	name	32
-0x809b66	TIME_BcdToBinary	src/system/time.c	name	30
-0x809b84	TIME_BinaryToBcd	src/system/time.c	name	30
-0x809ba2	QRING_SendButtonEvent	src/protocol/qring.c	name	40
-0x809bca	QRING_SendNotification	src/protocol/qring.c	name	128
-0x809c4a	QRING_HandleDailySummary	src/protocol/qring.c	name	308
-0x809d80	QRING_HandleSetDateTime	src/protocol/qring.c	name	302
-0x809eb4	QRING_HandlePhoneName	src/protocol/qring.c	name	62
-0x809efc	QRING_HandleBatteryCommand	src/protocol/qring.c	name	60
-0x809f38	QRING_HandleFindDevice	src/protocol/qring.c	name	76
-0x809f90	DMAC_IRQHandler	src/platform/interrupts_dma.c	name	12
-0x809fa0	TIME_ComputeDateDaysAgo	src/system/time.c	name	26
-0x809fc0	TIME_IsLeapYear	src/system/time.c	name	40
-0x809fe8	TIME_DaysInMonth	src/system/time.c	name	50
-0x80a01c	TIME_SecondsToPackedDateTime	src/system/time.c	name	128
-0x80a0a0	TIME_GetNowAsDateTime	src/system/time.c	name	18
-0x80a0b4	TIME_DateTimeToSeconds	src/system/time.c	name	54
-0x80a0f0	ECC_IRQHandler	src/platform/interrupts_dma.c	name	12
-0x80a100	EXT_INTR_IRQHandler	src/platform/interrupts_dma.c	name	72
-0x80a154	GPIO_IRQHandler	src/platform/gpio.c	name	64
-0x80a19c	STK8321_SetSlowSampling	src/drivers/accelerometer.c	name	48
-0x80a1d0	ACCEL_RequestWakeUpConfig	src/drivers/accelerometer.c	name	8
-0x80a1dc	STK8321_SetLowPowerMode	src/drivers/accelerometer.c	name	48
-0x80a210	HRV_ClearRrAccumulators	src/health/hrv.c	name	28
-0x80a230	HRV_FilterPpgSample	src/health/hrv.c	name	166
-0x80a2e8	HRV_ComputeIntervalDeviation	src/health/hrv.c	name	216
-0x80a3c4	HRV_ResetStatistics	src/health/hrv.c	name	14
-0x80a3d8	HRV_ClearBeatState	src/health/hrv.c	name	12
-0x80a3e8	HRV_GateBeatInterval	src/health/hrv.c	name	76
-0x80a438	HRV_ResetRrWindows	src/health/hrv.c	name	16
-0x80a448	HRV_ComputeBeatInterval	src/health/hrv.c	name	40
-0x80a470	HRV_ResetRrState	src/health/hrv.c	name	24
-0x80a490	HRV_DetectBeatInterval	src/health/hrv.c	name	114
-0x80a50c	HRV_ProcessPpgSample	src/health/hrv.c	name	392
-0x80a6a0	MATH_ComputeIntegerSquareRoot	src/lib/runtime.c	name	40
-0x80a6c8	HRV_ResetMeasurementBuffers	src/health/hrv.c	name	32
-0x80a6f0	FUN_0080a6f0	src/health/hrv.c	guess: 1 of 1 callers	22
-0x80a70c	MATH_FilterVectorAndComputeMagnitude	src/lib/runtime.c	name	132
-0x80a790	QRING_HandlePowerOffCommand	src/protocol/qring.c	name	28
-0x80a7ac	QRING_HandleStopMeasurement	src/protocol/qring.c	name	130
-0x80a834	QRING_HandleManualMeasurement	src/protocol/qring.c	name	232
-0x80a924	IIC0_IRQHandler	src/platform/i2c.c	name	10
-0x80a934	IIC1_IRQHandler	src/platform/i2c.c	name	10
-0x80a944	QRING_HandleDisplayPreference	src/protocol/qring.c	name	74
-0x80a990	FUN_0080a990	src/system/system.c	guess: 2 of 2 callers	14
-0x80a9a4	FUN_0080a9a4	src/system/system.c	guess: 2 of 2 callers	14
-0x80a9b8	FUN_0080a9b8	src/system/system.c	guess: 1 of 1 callers	60
-0x80a9fc	FUN_0080a9fc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x80aa00	FUN_0080aa00	src/system/system.c	guess: 1 of 1 callers	114
-0x80aa88	QRING_HandleWriteRequest	src/protocol/qring.c	name	12
-0x80aa94	QRING_SendPacket	src/protocol/qring.c	name	8
-0x80aa9c	TIME_GetCurrentSeconds	src/system/time.c	name	10
-0x80aaac	FUN_0080aaac	src/system/system.c	guess: 1 of 1 callers	142
-0x80ab58	TIME_SetCurrentSeconds	src/system/time.c	name	68
-0x80abac	STATE_GetFactoryStatusByte	src/storage/settings.c	name	16
-0x80abc0	FUN_0080abc0	src/protocol/qring.c	guess: 1 of 1 callers	16
-0x80abd4	STK8321_ConfigureFifoMode	src/drivers/accelerometer.c	name	28
-0x80abf0	HRV_ResetState	src/health/hrv.c	name	34
-0x80ac20	FLASH_ReadUniqueId	src/storage/flash.c	name	34
-0x80ac4c	SYS_DebugPrintf	src/system/system.c	name	24
-0x80ac6c	SYS_Sprintf	src/system/system.c	name	36
-0x80ac94	MATH_CountLeadingZeros	src/lib/runtime.c	name	46
-0x80acc2	TIME_ConvertSecondsToDateTime	src/system/time.c	name	56
-0x80acfa	FUN_0080acfa	src/system/system.c	guess: 1 of 1 callers	170
-0x80ada4	thunk_FUN_0080adac	src/system/system.c	guess: 1 of 1 callers	2
-0x80adac	FUN_0080adac	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
-0x80adc4	LIBC_SetErrno	src/lib/runtime.c	name	6
-0x80add0	TIME_ConvertDateTimeToSeconds	src/system/time.c	name	42
-0x80adfa	QRING_SendHourlyMeasurementRecords	src/protocol/qring.c	name	46
-0x80ae28	HRV_SendSelectedDayValues	src/health/hrv.c	name	64
-0x80ae68	STRESS_SendHistoryPayload	src/health/stress.c	name	64
-0x80aea8	FUN_0080aea8	src/health/step_detector.c	guess: 1 of 1 callees	38
-0x80aedc	TIME_DateToDaysSince2000	src/system/time.c	name	124
-0x80af58	FUN_0080af58	src/system/system.c	guess: 1 of 1 callers	354
-0x80b0c4	TIME_SecondsInMonth	src/system/time.c	name	30
-0x80b0e8	SYS_FormatString	src/system/system.c	name	1020
-0x80b510	SYS_EmitSpacePadding	src/system/system.c	name	32
-0x80b530	SYS_EmitFieldPadding	src/system/system.c	name	44
-0x80b55c	SLEEP_SaveCurrentDayRecord	src/health/sleep.c	name	34
-0x80b588	SLEEP_ValidateSessionBuild	src/health/sleep.c	name	40
-0x80b5b4	ACT_CommitTodayTotals	src/health/activity.c	name	48
-0x80b5e8	ACT_AccumulateHourlyTotals	src/health/activity.c	name	54
-0x80b624	FUN_0080b624	src/system/system.c	guess: 1 of 1 callers	10
-0x80b630	ACT_UpdateDistanceAndCalories	src/health/activity.c	name	16
-0x80b6e0	LOG_BlankRecordTail	src/storage/logs.c	name	60
-0x80b720	LOG_FindOrAllocateDayRecord	src/storage/logs.c	name	244
-0x80b818	TIME_GetSecondsInYear	src/system/time.c	name	18
-0x80b834	FUN_0080b834	src/system/system.c	guess: 1 of 1 callers	62
-0x80b87c	ADC_HookUnused0	src/drivers/battery.c	name	2
-0x80b87e	ADC_HookUnused1	src/drivers/battery.c	name	2
-0x80b880	FUN_0080b880	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
-0x80b892	FUN_0080b892	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
-0x80b8a4	ADC_HookUnused2	src/drivers/battery.c	name	2
-0x80b8a6	ADC_HookUnused3	src/drivers/battery.c	name	2
-0x80b8a8	ADC_HookUnused4	src/drivers/battery.c	name	2
-0x80b8aa	FUN_0080b8aa	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
-0x80b8bc	ADC_UpdateDriverRegistration	src/drivers/battery.c	name	52
-0x80b8f8	HR_RunVcareAlgorithm	src/health/heart_rate.c	name	260
-0x80ba00	SPO2_RunVcareAlgorithm	src/health/spo2.c	name	92
-0x80ba5c	FUN_0080ba5c	src/drivers/battery.c	guess: 3 of 5 callees	122
-0x80baf0	FUN_0080baf0	src/drivers/battery.c	guess: 1 of 1 callees	44
-0x80bb24	ADC_ReadAverage	src/drivers/battery.c	name	102
-0x80bb94	ADC_OpenDriver	src/drivers/battery.c	name	92
-0x80bbf4	ADC_ConvertChannel	src/drivers/battery.c	name	96
-0x80bc58	ADC_SetSampleRate	src/drivers/battery.c	name	62
-0x80bca8	FUN_0080bca8	src/drivers/battery.c	guess: 3 of 5 callees	150
-0x80bd60	ADC_Deinitialize	src/drivers/battery.c	name	46
-0x80bd94	ADC_SelectTrimCode	src/drivers/battery.c	name	224
-0x80be8c	FUN_0080be8c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	30
-0x80beb4	FUN_0080beb4	src/system/system.c	guess: 1 of 1 callers	32
-0x80bedc	FUN_0080bedc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	26
-0x80bef8	FUN_0080bef8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
-0x80bf14	FUN_0080bf14	src/system/system.c	guess: 1 of 1 callers	2
-0x80bf18	FUN_0080bf18	src/unsorted/unsorted.c	callers and callees don't agree on a topic	22
-0x80bf34	V2_ValidateRequestFrame	src/protocol/v2.c	name	108
-0x80bfa4	QRING_HandleAutoHeartRatePref	src/protocol/qring.c	name	128
-0x80c028	QRING_HandleCommand10	src/protocol/qring.c	name	26
-0x80c042	QRING_HandleCommand0D	src/protocol/qring.c	name	12
-0x80c04e	QRING_HandleCommand0C	src/protocol/qring.c	name	52
-0x80c082	QRING_HandleCommand0E	src/protocol/qring.c	name	18
-0x80c094	QRING_HandleResetCommand31	src/protocol/qring.c	name	70
-0x80c0da	QRING_HandleDebugMemoryRead	src/protocol/qring.c	name	68
-0x80c11e	QRING_HandleDebugMemoryWrite	src/protocol/qring.c	name	54
-0x80c154	QRING_HandleFactoryReset	src/protocol/qring.c	name	36
-0x80c17c	QRING_HandleAutoHrvPref	src/protocol/qring.c	name	82
-0x80c1d0	QRING_HandleTimestampedLog	src/protocol/qring.c	name	232
-0x80c2bc	QRING_SendErrorReply	src/protocol/qring.c	name	36
-0x80c2e0	QRING_HandleCommand3C	src/protocol/qring.c	name	50
-0x80c312	QRING_HandleAutoStressPref	src/protocol/qring.c	name	82
-0x80c364	QRING_HandleRealtimeHeartRate	src/protocol/qring.c	name	78
-0x80c3c0	QRING_HandleSyncHeartRate	src/protocol/qring.c	name	210
-0x80c492	HRV_SendDayHistory	src/health/hrv.c	name	14
-0x80c4a0	QRING_HandleSyncStress	src/protocol/qring.c	name	14
-0x80c4ae	QRING_SendShortAck	src/protocol/qring.c	name	34
-0x80c4d0	QRING_SendMultiPacketReply	src/protocol/qring.c	name	80
-0x80c520	QRING_SendShortReply	src/protocol/qring.c	name	30
-0x80c53e	QRING_HandleAutoSpo2Pref	src/protocol/qring.c	name	74
-0x80c588	QRING_HandleStoredStrings	src/protocol/qring.c	name	252
-0x80c688	QRING_HandleCommand12	src/protocol/qring.c	name	40
-0x80c6b0	QRING_HandleUnreachableResetMarkerSet	src/protocol/qring.c	name	62
-0x80c6ee	QRING_HandleGoals	src/protocol/qring.c	name	210
-0x80c7c0	FUN_0080c7c0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x80c7c2	FUN_0080c7c2	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x80c7c4	QRING_HandleWriteCalibration	src/protocol/qring.c	name	114
-0x80c838	FUN_0080c838	src/unsorted/unsorted.c	callers and callees don't agree on a topic	42
-0x80c86c	FUN_0080c86c	src/system/system.c	guess: 1 of 1 callers	2
-0x80c870	FUN_0080c870	src/system/system.c	guess: 1 of 1 callers	84
-0x80c8d0	FUN_0080c8d0	src/system/system.c	guess: 1 of 1 callers	10
-0x80c8e0	DMA_DispatchChannelInterrupts	src/platform/interrupts_dma.c	name	68
-0x80c924	FUN_0080c924	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
-0x80c93c	FUN_0080c93c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	4
-0x80c940	GPIO_InitPinInterrupts	src/platform/gpio.c	name	54
-0x80c980	FUN_0080c980	src/unsorted/unsorted.c	callers and callees don't agree on a topic	42
-0x80c9ac	FUN_0080c9ac	src/unsorted/unsorted.c	callers and callees don't agree on a topic	32
-0x80c9d0	FUN_0080c9d0	src/system/system.c	guess: 1 of 1 callers	62
-0x80ca1c	FUN_0080ca1c	src/system/system.c	guess: 1 of 1 callers	10
-0x80ca2c	ECC_HandleCompletion	src/platform/interrupts_dma.c	name	80
-0x80ca7c	IIC_WriteDataCommand	src/platform/i2c.c	name	20
-0x80ca90	FUN_0080ca90	src/system/system.c	guess: 1 of 1 callers	88
-0x80caf0	FUN_0080caf0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x80caf4	FUN_0080caf4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	94
-0x80cb60	FUN_0080cb60	src/system/system.c	guess: 1 of 1 callers	16
-0x80cb70	FUN_0080cb70	src/unsorted/unsorted.c	callers and callees don't agree on a topic	80
-0x80cbc4	FUN_0080cbc4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	8
-0x80cbcc	FUN_0080cbcc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	30
-0x80cbf0	FUN_0080cbf0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	28
-0x80cc14	FUN_0080cc14	src/system/system.c	guess: 1 of 1 callers	28
-0x80cc30	FUN_0080cc30	src/drivers/battery.c	guess: 1 of 1 callees	20
-0x80cc48	FUN_0080cc48	src/unsorted/unsorted.c	callers and callees don't agree on a topic	26
-0x80cc68	QRING_HandlePreferences	src/protocol/qring.c	name	118
-0x80ccde	QRING_SendCommand91Response	src/protocol/qring.c	name	40
-0x80cd08	QRING_SendCommand94Reply	src/protocol/qring.c	name	36
-0x80cd30	FUN_0080cd30	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x80cd34	FUN_0080cd34	src/protocol/qring.c	guess: 1 of 1 callees	38
-0x80cd60	FUN_0080cd60	src/protocol/qring.c	guess: 1 of 1 callees	38
-0x80cd8c	QRING_SendCommand9BReply	src/protocol/qring.c	name	48
-0x80cdbc	FUN_0080cdbc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
-0x80cdc6	FUN_0080cdc6	src/protocol/qring.c	guess: 2 of 3 callees	48
-0x80cdf6	FUN_0080cdf6	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
-0x80ce00	QRING_SendFirmwareVersion	src/protocol/qring.c	name	62
-0x80ce50	QRING_SendHardwareVersionReply	src/protocol/qring.c	name	52
-0x80ce90	QRING_HandleUnimplementedCommand	src/protocol/qring.c	name	2
-0x80ce92	QRING_SendCommand92Reply	src/protocol/qring.c	name	30
-0x80ceb0	QRING_HandleFactoryPowerOff	src/protocol/qring.c	name	50
-0x80cee4	QRING_HandleFactoryStatus	src/protocol/qring.c	name	140
-0x80cf78	QRING_HandleFactoryRawSensorTest	src/protocol/qring.c	name	326
-0x80d0d0	FACTORY_SendRawSensorReport	src/system/system.c	name	346
-0x80d234	QRING_HandleFactoryTest	src/protocol/qring.c	name	30
-0x80d254	TIME_RefreshClockCache	src/system/time.c	name	84
-0x80d2b4	FUN_0080d2b4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	42
-0x80d2e4	FUN_0080d2e4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	42
-0x80d314	FUN_0080d314	src/system/system.c	guess: 1 of 1 callers	2
-0x80d318	FUN_0080d318	src/unsorted/unsorted.c	callers and callees don't agree on a topic	56
-0x80d354	FUN_0080d354	src/unsorted/unsorted.c	callers and callees don't agree on a topic	34
-0x80d376	FUN_0080d376	src/unsorted/unsorted.c	callers and callees don't agree on a topic	24
-0x80d38e	SYS_GetBlockPoolEntry	src/system/system.c	name	22
-0x80d3a4	FUN_0080d3a4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	68
-0x80d3e8	FUN_0080d3e8	src/system/system.c	guess: 1 of 1 callers	18
-0x80d3fa	SYS_ReleaseBlockPoolEntry	src/system/system.c	name	46
-0x80d428	BLE_RegisterGattService	src/ble/ble.c	name	284
-0x80d544	FUN_0080d544	src/unsorted/unsorted.c	callers and callees don't agree on a topic	284
-0x80d660	TIME_ConvertStoredTimestamp	src/system/time.c	name	16
-0x80d674	SYS_IsCharging	src/system/system.c	name	14
-0x80d682	BATT_GetBarIndex	src/drivers/battery.c	name	26
-0x80d69c	BLE_CancelAirOperation	src/ble/ble.c	name	16
-0x80d6b0	FUN_0080d6b0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	34
-0x80d6d8	BLE_SendCancelCommand	src/ble/ble.c	name	24
-0x80d6f4	SYS_EnablePeripheralClock	src/system/system.c	name	50
-0x80d730	QRING_RunDeferredCommands	src/protocol/qring.c	name	222
-0x80d814	QRING_RejectUnsupportedCommand	src/protocol/qring.c	name	10
-0x80d820	QRING_EnqueueDeferredCommand	src/protocol/qring.c	name	36
-0x80d848	BLE_SendDisconnectCmd	src/ble/ble.c	name	28
-0x80d868	FUN_0080d868	src/unsorted/unsorted.c	callers and callees don't agree on a topic	22
-0x80d884	BLE_StartInitialConnectionProfile	src/ble/ble.c	name	12
-0x80d894	FUN_0080d894	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
-0x80d8bc	FUN_0080d8bc	src/system/system.c	guess: 1 of 1 callers	54
-0x80d904	BLE_SetConnectionProfile	src/ble/ble.c	name	172
-0x80d9c0	BLE_LeaveInitialConnectionProfile	src/ble/ble.c	name	20
-0x80d9d8	BLE_SelectParamsForPhoneName	src/ble/ble.c	name	136
-0x80da68	FUN_0080da68	src/ble/ble.c	guess: 1 of 1 callees	32
-0x80da8c	BLE_EnterSlowConnectionProfile	src/ble/ble.c	name	12
-0x80da98	FUN_0080da98	src/unsorted/unsorted.c	callers and callees don't agree on a topic	30
-0x80dabc	BLE_DisconnectLink	src/ble/ble.c	name	8
-0x80dac4	V2_SendReply	src/protocol/v2.c	name	220
-0x80dba4	FUN_0080dba4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
-0x80dbd0	OTA_GetTransferProgressPercent	src/ble/ota.c	name	32
-0x80dbf4	BLE_GetMaxPacketSize	src/ble/ble.c	name	6
-0x80dc00	FUN_0080dc00	src/unsorted/unsorted.c	callers and callees don't agree on a topic	6
-0x80dc0c	FUN_0080dc0c	src/system/system.c	guess: 1 of 1 callers	26
-0x80dc2c	FUN_0080dc2c	src/system/system.c	guess: 1 of 1 callers	18
-0x80dc44	BLE_SetRadioCalibrationWord	src/ble/ble.c	name	18
-0x80dc5c	BLE_SetRadioCalibrationWord2	src/ble/ble.c	name	18
-0x80dc74	BLE_SetRadioCalibrationWord3	src/ble/ble.c	name	18
-0x80dc8c	BLE_SetRadioCalibrationWord4	src/ble/ble.c	name	18
-0x80dca4	FUN_0080dca4	src/system/system.c	guess: 1 of 1 callers	16
-0x80dcb8	FUN_0080dcb8	src/system/system.c	guess: 1 of 1 callers	18
-0x80dcd0	FUN_0080dcd0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	8
-0x80dcdc	V2_SendErrorFrame	src/protocol/v2.c	name	16
-0x80dcec	FUN_0080dcec	src/system/system.c	guess: 2 of 2 callers	64
-0x80dd30	QRING_QueueTransmitPacket	src/protocol/qring.c	name	40
-0x80dd5c	FUN_0080dd5c	src/system/system.c	guess: 1 of 1 callers	98
-0x80ddc8	FUN_0080ddc8	src/system/system.c	guess: 1 of 1 callers	34
-0x80ddf8	FUN_0080ddf8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	14
-0x80de0c	SCHED_StoreHourlyMeasurementEntry	src/health/measurement.c	name	60
-0x80de50	SCHED_GetHourlyMeasurementSettings	src/health/measurement.c	name	56
-0x80de8c	LOG_BuildHourlyMeasurementRecords	src/storage/logs.c	name	296
-0x80dfc8	SCHED_ListHourlyMeasurementDays	src/health/measurement.c	name	66
-0x80e014	SCHED_LoadHourlyMeasurementDefaults	src/health/measurement.c	name	44
-0x80e050	SCHED_SetHourlyMeasurementSettings	src/health/measurement.c	name	62
-0x80e094	SCHED_SendHourlyMeasurementRecords	src/health/measurement.c	name	20
-0x80e0ac	SCHED_StartHourlyMeasurementIfDue	src/health/measurement.c	name	108
-0x80e128	SCHED_TickHourlyMeasurementTimer	src/health/measurement.c	name	82
-0x80e180	LOG_EraseRecordList	src/storage/logs.c	name	10
-0x80e190	BLE_LoadOrCreateMacAddress	src/ble/ble.c	name	66
-0x80e1d8	QRING_HandleCommand81	src/protocol/qring.c	name	36
-0x80e200	TIMER_Start	src/system/timers.c	name	114
-0x80e284	FUN_0080e284	src/system/timers.c	guess: 3 of 3 callees	68
-0x80e2d4	GPIO_DispatchPinInterrupt	src/platform/gpio.c	name	54
-0x80e310	SYS_GetCircularBufferFreeBytes	src/system/system.c	name	44
-0x80e33c	SYS_GetRingBufferAvailableBytes	src/system/system.c	name	42
-0x80e366	FUN_0080e366	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
-0x80e372	SYS_ReadRingBuffer	src/system/system.c	name	106
-0x80e3dc	SYS_DrainRingBuffer	src/system/system.c	name	26
-0x80e3f6	SYS_AppendToCircularBuffer	src/system/system.c	name	106
-0x80e460	TIME_GetCurrentTimeStruct	src/system/time.c	name	44
-0x80e490	GPIO_RegisterPinInterruptCallback	src/platform/gpio.c	name	12
-0x80e4a4	FUN_0080e4a4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	6
-0x80e4b0	FUN_0080e4b0	src/system/system.c	guess: 1 of 1 callers	28
-0x80e4e0	FUN_0080e4e0	src/system/system.c	guess: 1 of 1 callers	134
-0x80e57c	TIMER_AllocTimerId	src/system/timers.c	name	130
-0x80e614	TIMER_IdToIndex	src/system/timers.c	name	12
-0x80e624	FUN_0080e624	src/system/system.c	guess: 1 of 1 callers	22
-0x80e64c	TIMER_CancelKernelTimer	src/system/timers.c	name	28
-0x80e66c	FUN_0080e66c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	84
-0x80e6c8	FUN_0080e6c8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
-0x80e6dc	SYS_SetKeepAwakeFlags	src/system/system.c	name	10
-0x80e6ec	SYS_ClearKeepAwakeFlags	src/system/system.c	name	10
-0x80e6fc	TIME_ReadBleSlotClock	src/system/time.c	name	44
-0x80e72c	FUN_0080e72c	src/system/system.c	guess: 1 of 1 callers	18
-0x80e744	TIME_SetLocalTime	src/system/time.c	name	26
-0x80e764	TIME_SetCurrentTime	src/system/time.c	name	14
-0x80e778	TIME_AdvanceSeconds	src/system/time.c	name	28
-0x80e798	TIME_AdvanceTicks	src/system/time.c	name	42
-0x80e7cc	ADC_ReadSample	src/drivers/battery.c	name	180
-0x80e89c	ADC_CheckBaseAddress	src/drivers/battery.c	name	14
-0x80e8b0	GPIO_DisableExtInterrupt	src/platform/gpio.c	name	42
-0x80e8e4	GPIO_EnableExtInterrupt	src/platform/gpio.c	name	48
-0x80e91c	GPIO_OpenPort	src/platform/gpio.c	name	44
-0x80e954	GPIO_ReadInputPort	src/platform/gpio.c	name	30
-0x80e978	GPIO_SetInterruptCallback	src/platform/gpio.c	name	18
-0x80e994	GPIO_SetPinMode	src/platform/gpio.c	name	126
-0x80e9f8	GPIO_SetPinPull	src/platform/gpio.c	name	72
-0x80ea48	GPIO_WritePin	src/platform/gpio.c	name	36
-0x80ea70	FUN_0080ea70	src/platform/i2c.c	guess: 1 of 1 callers	106
-0x80eadc	FUN_0080eadc	src/platform/i2c.c	guess: 3 of 4 callers	14
-0x80eaf0	FUN_0080eaf0	src/platform/i2c.c	guess: 2 of 2 callers	110
-0x80eb64	FUN_0080eb64	src/unsorted/unsorted.c	callers and callees don't agree on a topic	128
-0x80ebf0	I2C_ReadMemory	src/platform/i2c.c	name	172
-0x80eca4	IIC_HandleRxFull	src/platform/i2c.c	name	74
-0x80ecf4	IIC_SetMasterMode	src/platform/i2c.c	name	60
-0x80ed38	IIC_SetAddressBits	src/platform/i2c.c	name	62
-0x80ed80	IIC_SetSclPin	src/platform/i2c.c	name	92
-0x80edec	IIC_SetSdaPin	src/platform/i2c.c	name	82
-0x80ee4c	IIC_SetBusSpeed	src/platform/i2c.c	name	96
-0x80eeb8	IIC_FinishTransfer	src/platform/i2c.c	name	156
-0x80ef58	IIC_HandleTxEmpty	src/platform/i2c.c	name	104
-0x80efc4	IIC_WriteRegisters	src/platform/i2c.c	name	130
-0x80f050	I2C_WriteMemory	src/platform/i2c.c	name	162
-0x80f0fc	FUN_0080f0fc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
-0x80f1c0	FUN_0080f1c0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
-0x80f280	GPIO_SetPinFunction	src/platform/gpio.c	name	8
-0x80f2aa	FUN_0080f2aa	src/unsorted/unsorted.c	callers and callees don't agree on a topic	28
-0x80f2c8	FUN_0080f2c8	src/system/system.c	guess: 1 of 1 callers	148
-0x80f368	LOG_RemoveRecordFromList	src/storage/logs.c	name	110
-0x80f3dc	FUN_0080f3dc	src/system/system.c	guess: 2 of 3 callees	54
-0x80f418	FUN_0080f418	src/system/system.c	guess: 1 of 1 callers	154
-0x80f4bc	FLASH_AppendPageBuffer	src/storage/flash.c	name	104
-0x80f528	FLASH_ReadBytesAtAddress	src/storage/flash.c	name	76
-0x80f578	FUN_0080f578	src/storage/flash.c	guess: 2 of 2 callers	46
-0x80f5ac	FUN_0080f5ac	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
-0x80f5d0	FLASH_EraseSectorByPageIndex	src/storage/flash.c	name	42
-0x80f604	FUN_0080f604	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
-0x80f628	FUN_0080f628	src/unsorted/unsorted.c	callers and callees don't agree on a topic	34
-0x80f64a	FUN_0080f64a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x80f64c	FUN_0080f64c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
-0x80f65c	FUN_0080f65c	src/storage/flash.c	guess: 1 of 1 callees	44
-0x80f688	FUN_0080f688	src/ble/ble.c	guess: 1 of 1 callees	32
-0x80f6a8	FUN_0080f6a8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	40
-0x80f6dc	OTA_WriteStagingHeader	src/ble/ota.c	name	72
-0x80f734	OTA_CreateBxotaService	src/ble/ota.c	name	88
-0x80f794	BLE_GetOtaProfileInterface	src/ble/ble.c	name	4
-0x80f79c	OTA_WriteDataBlock	src/ble/ota.c	name	58
-0x80f7e8	FUN_0080f7e8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	66
-0x80f82c	FUN_0080f82c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	94
-0x80f894	FUN_0080f894	src/system/system.c	guess: 6 of 7 callers	102
-0x80f900	QRING_ComputePacketChecksum	src/protocol/qring.c	name	26
-0x80f91c	FUN_0080f91c	src/lib/runtime.c	guess: 3 of 3 callees	58
-0x80f96c	CHARGER_IsInputPowerPresent	src/drivers/charger.c	name	46
-0x80f99c	CHARGER_InitializeInterruptPin	src/drivers/charger.c	name	70
-0x80f9ec	FUN_0080f9ec	src/system/system.c	guess: 1 of 1 callers	132
-0x80fa7c	CHARGER_HandlePinInterrupt	src/drivers/charger.c	name	8
-0x80fa88	BATT_SampleAdcChannels	src/drivers/battery.c	name	244
-0x80fb9c	CHARGER_CheckChipId	src/drivers/charger.c	name	90
-0x80fc04	CHARGER_CompleteStartupAfterId	src/drivers/charger.c	name	104
-0x80fc78	SYS_WriteUint32LE	src/system/system.c	name	16
-0x80fc88	BLE_RequestConnectionParameters	src/ble/ble.c	name	12
-0x80fc98	FUN_0080fc98	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
-0x80fcac	OTA_HandleControlWrite	src/ble/ota.c	name	228
-0x80fd94	BLE_SendConnectionParameterRequest	src/ble/ble.c	name	66
-0x80fdec	FLASH_PadAndFlushPage	src/storage/flash.c	name	46
-0x80fe20	TIME_ConvertDayCountToDate	src/system/time.c	name	92
-0x80fe80	FUN_0080fe80	src/protocol/qring.c	guess: 1 of 1 callees	12
-0x80fe90	FUN_0080fe90	src/unsorted/unsorted.c	callers and callees don't agree on a topic	4
-0x80fe94	SETTINGS_StoreTaggedString	src/storage/settings.c	name	50
-0x80fecc	BLE_UpdateDeviceName	src/ble/ble.c	name	220
-0x810004	FUN_00810004	src/unsorted/unsorted.c	callers and callees don't agree on a topic	42
-0x810038	FUN_00810038	src/unsorted/unsorted.c	callers and callees don't agree on a topic	130
-0x8100c8	FUN_008100c8	src/storage/flash.c	guess: 1 of 1 callees	60
-0x810104	FUN_00810104	src/unsorted/unsorted.c	callers and callees don't agree on a topic	30
-0x810124	FUN_00810124	src/storage/logs.c	guess: 2 of 3 callees	46
-0x81015c	FUN_0081015c	src/system/system.c	guess: 1 of 1 callers	106
-0x8101d0	FUN_008101d0	src/system/system.c	guess: 1 of 1 callers	110
-0x81023e	FUN_0081023e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	42
-0x810268	FUN_00810268	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x81026a	FUN_0081026a	src/unsorted/unsorted.c	callers and callees don't agree on a topic	38
-0x810290	FUN_00810290	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x810292	FUN_00810292	src/unsorted/unsorted.c	callers and callees don't agree on a topic	46
-0x8102c0	FUN_008102c0	src/ble/ble.c	guess: 1 of 1 callers	48
-0x8102f0	FUN_008102f0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	130
-0x810380	BLE_GetDeviceInfoProfileInterface	src/ble/ble.c	name	4
-0x810388	FUN_00810388	src/unsorted/unsorted.c	callers and callees don't agree on a topic	148
-0x810424	FUN_00810424	src/unsorted/unsorted.c	callers and callees don't agree on a topic	120
-0x8104a0	FUN_008104a0	src/ble/ble.c	guess: 1 of 1 callees	256
-0x8105a8	FUN_008105a8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	54
-0x8105e0	FUN_008105e0	src/protocol/qring.c	guess: 1 of 1 callers	38
-0x810610	FUN_00810610	src/unsorted/unsorted.c	callers and callees don't agree on a topic	4
-0x810618	FUN_00810618	src/platform/interrupts_dma.c	guess: 1 of 1 callers	86
-0x81066e	FUN_0081066e	src/storage/logs.c	guess: 2 of 2 callees	30
-0x81068c	FUN_0081068c	src/storage/flash.c	guess: 2 of 3 callees	126
-0x81070c	FUN_0081070c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	94
-0x810770	FUN_00810770	src/unsorted/unsorted.c	callers and callees don't agree on a topic	4
-0x810774	FUN_00810774	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x810776	FUN_00810776	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x810778	FUN_00810778	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x81077c	FUN_0081077c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
-0x810794	RNG_FillRandomWords32Bytes	src/platform/interrupts_dma.c	name	174
-0x810848	FUN_00810848	src/unsorted/unsorted.c	callers and callees don't agree on a topic	64
-0x81088c	FUN_0081088c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	8
-0x810894	FUN_00810894	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x810898	FUN_00810898	src/system/system.c	guess: 1 of 1 callers	48
-0x8108cc	CHARGER_SetUndervoltageLockout	src/drivers/charger.c	name	46
-0x810900	CHARGER_SetBatteryFetEnabled	src/drivers/charger.c	name	66
-0x810948	CHARGER_SetChargeEnabled	src/drivers/charger.c	name	24
-0x810960	CHARGER_SetSafetyTimer	src/drivers/charger.c	name	34
-0x810982	CHARGER_SetRegister10Bit2	src/drivers/charger.c	name	24
-0x81099a	CHARGER_SetNtcEnabled	src/drivers/charger.c	name	24
-0x8109b2	CHARGER_SetPcbOtpEnabled	src/drivers/charger.c	name	24
-0x8109ca	CHARGER_SetTerminationEnabled	src/drivers/charger.c	name	16
-0x8109da	CHARGER_SetDischargeWatchdogEnabled	src/drivers/charger.c	name	24
-0x8109f4	CHARGER_GetChargeState	src/drivers/charger.c	name	70
-0x810a40	CHARGER_SetChargeCurrent	src/drivers/charger.c	name	46
-0x810a6e	CHARGER_SetDischargeCurrentLimit	src/drivers/charger.c	name	44
-0x810a9a	CHARGER_SetInputCurrentLimit	src/drivers/charger.c	name	24
-0x810ab4	CHARGER_ApplyRegisterSetup	src/drivers/charger.c	name	112
-0x810b30	CHARGER_SetTerminationCurrent	src/drivers/charger.c	name	40
-0x810b58	CHARGER_ReadRegister	src/drivers/charger.c	name	24
-0x810b74	CHARGER_ResetRegisters	src/drivers/charger.c	name	16
-0x810b84	CHARGER_UpdateRegisterField	src/drivers/charger.c	name	46
-0x810bb2	CHARGER_SetPrechargeThreshold	src/drivers/charger.c	name	24
-0x810bcc	CHARGER_SetChargeVoltage	src/drivers/charger.c	name	46
-0x810c00	CHARGER_SetInputVoltageLimit	src/drivers/charger.c	name	26
-0x810c20	CHARGER_SetRechargeThreshold	src/drivers/charger.c	name	24
-0x810c38	CHARGER_SetSystemVoltage	src/drivers/charger.c	name	48
-0x810c70	CHARGER_SetWatchdogSeconds	src/drivers/charger.c	name	42
-0x810c9c	CHARGER_WriteRegister	src/drivers/charger.c	name	22
-0x810cb8	FUN_00810cb8	src/storage/flash.c	guess: 1 of 1 callees	14
-0x810cc6	GPIO_PinToBitIndex	src/platform/gpio.c	name	62
-0x810cf4	FUN_00810cf4	src/platform/interrupts_dma.c	guess: 1 of 1 callers	64
-0x810d3c	FUN_00810d3c	src/drivers/ppg.c	guess: 1 of 1 callers	54
-0x810d7c	FUN_00810d7c	src/drivers/ppg.c	guess: 1 of 1 callers	146
-0x810e14	FUN_00810e14	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
-0x810e28	FUN_00810e28	src/vendor/hr_library.c	guess: 1 of 1 callers	22
-0x810e3e	FUN_00810e3e	src/vendor/hr_library.c	guess: 2 of 2 callers	26
-0x810e58	FUN_00810e58	src/vendor/hr_library.c	guess: 2 of 2 callers	44
-0x810e84	FUN_00810e84	src/vendor/hr_library.c	guess: 2 of 2 callers	40
-0x810eac	FUN_00810eac	src/drivers/ppg.c	guess: 1 of 1 callers	254
-0x810fb4	MEAS_GetSampleValue	src/health/measurement.c	name	12
-0x810fc4	MEAS_AverageSamples	src/health/measurement.c	name	68
-0x811014	VCARE_GetOldestInterval	src/vendor/hr_library.c	name	10
-0x811024	MEAS_SampleVariance	src/health/measurement.c	name	56
-0x81105c	VCARE_ResetIntervalHistory	src/vendor/hr_library.c	name	22
-0x81107c	VCARE_PushInterval	src/vendor/hr_library.c	name	34
-0x8110a8	STATE_EraseDeviceStateSector	src/storage/settings.c	name	12
-0x8110b4	STATE_LoadDeviceStateBlock	src/storage/settings.c	name	38
-0x8110e0	STATE_SaveDeviceState	src/storage/settings.c	name	30
-0x811104	STATE_RecordFirstTimeSync	src/storage/settings.c	name	18
-0x81111c	STATE_ClearTimeSyncRecord	src/storage/settings.c	name	16
-0x811130	VC30F_UpdateCalibrationLearner	src/drivers/ppg.c	name	102
-0x8111a0	FUN_008111a0	src/system/system.c	guess: 1 of 1 callers	126
-0x81121e	FUN_0081121e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
-0x811234	FLASH_EraseSectorChecked	src/storage/flash.c	name	28
-0x811254	FLASH_EraseByKind	src/storage/flash.c	name	10
-0x811284	FUN_00811284	src/storage/flash.c	guess: 1 of 1 callers	50
-0x8112b8	FUN_008112b8	src/protocol/v2.c	guess: 1 of 1 callees	62
-0x811300	FUN_00811300	src/system/system.c	guess: 1 of 1 callers	56
-0x81133c	FUN_0081133c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	158
-0x8113fc	FUN_008113fc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	160
-0x8114a4	FUN_008114a4	src/system/system.c	guess: 1 of 1 callers	62
-0x8114e8	FUN_008114e8	src/system/system.c	guess: 1 of 1 callers	150
-0x81158c	FUN_0081158c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	14
-0x81159a	FUN_0081159a	src/storage/flash.c	guess: 1 of 1 callers	16
-0x8115ac	FLASH_ProgramBytes	src/storage/flash.c	name	22
-0x8115c8	FLASH_ProgramPages	src/storage/flash.c	name	116
-0x81163c	FLASH_ProgramPages4ByteAddress	src/storage/flash.c	name	116
-0x8116b0	FLASH_ReadJedecId	src/storage/flash.c	name	50
-0x8116e4	FLASH_ReadManufacturerDeviceId	src/storage/flash.c	name	44
-0x811714	FLASH_ReadSecurityRegister	src/storage/flash.c	name	40
-0x811744	FUN_00811744	src/unsorted/unsorted.c	callers and callees don't agree on a topic	102
-0x8117b4	FUN_008117b4	src/system/system.c	guess: 1 of 1 callers	18
-0x8117c8	FUN_008117c8	src/storage/logs.c	guess: 1 of 1 callers	80
-0x81181c	ACCEL_FlagInterruptPending	src/drivers/accelerometer.c	name	8
-0x811828	ACCEL_ApplyWakeUpInterruptConfig	src/drivers/accelerometer.c	name	90
-0x811888	FUN_00811888	src/system/timers.c	guess: 1 of 1 callees	30
-0x8118ac	FUN_008118ac	src/unsorted/unsorted.c	callers and callees don't agree on a topic	76
-0x811908	FUN_00811908	src/unsorted/unsorted.c	callers and callees don't agree on a topic	28
-0x81192c	FUN_0081192c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	102
-0x811998	FUN_00811998	src/unsorted/unsorted.c	callers and callees don't agree on a topic	32
-0x8119bc	FUN_008119bc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	218
-0x811aa4	FUN_00811aa4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	26
-0x811ac4	FUN_00811ac4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	34
-0x811aec	FUN_00811aec	src/unsorted/unsorted.c	callers and callees don't agree on a topic	56
-0x811b28	LOG_FreeSpaceForRecord	src/storage/logs.c	name	154
-0x811bd0	FUN_00811bd0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	4
-0x811bd4	FUN_00811bd4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
-0x811be4	FUN_00811be4	src/ble/ble.c	guess: 2 of 3 callees	184
-0x811ca8	FUN_00811ca8	src/ble/ble.c	guess: 1 of 1 callees	100
-0x811d14	FUN_00811d14	src/ble/ota.c	guess: 3 of 5 callees	232
-0x811e04	FUN_00811e04	src/system/system.c	guess: 1 of 1 callers	12
-0x811e14	FUN_00811e14	src/system/system.c	guess: 1 of 1 callers	20
-0x811e28	ADC_IsTrimCalibrationEnabled	src/drivers/battery.c	name	6
-0x811e34	STRESS_EstimateFromHeartRate	src/health/stress.c	name	38
-0x811e5c	SPO2_EstimateFromHeartRate	src/health/spo2.c	name	68
-0x811ea4	CHARGER_GetStateByte4	src/drivers/charger.c	name	6
-0x811eb0	CHARGER_GetChargingFlag	src/drivers/charger.c	name	6
-0x811ebc	CHARGER_UpdateChargeState	src/drivers/charger.c	name	108
-0x811f30	FUN_00811f30	src/system/system.c	guess: 1 of 1 callers	36
-0x811f58	FLASH_ReadRecordKey	src/storage/flash.c	name	18
-0x811f6c	MEAS_GetAlgorithmInputByte	src/health/measurement.c	name	6
-0x811f78	STATE_GetPhoneVersionByte	src/storage/settings.c	name	6
-0x811f84	TIMER_FindIdByCallback	src/system/timers.c	name	34
-0x811fb0	BATT_IsChargingActive	src/drivers/battery.c	name	6
-0x811fbc	FLASH_NextPageIndex	src/storage/flash.c	name	14
-0x811fca	FUN_00811fca	src/system/system.c	guess: 2 of 2 callers	34
-0x811fec	TIME_GetMinutesOfDay	src/system/time.c	name	24
-0x812004	TIME_GetMinuteOfDay	src/system/time.c	name	24
-0x81201c	TIME_GetDayNumber	src/system/time.c	name	16
-0x812030	GPIO_MapPinTriggerType	src/platform/gpio.c	name	70
-0x81207c	LOG_FindRecordByType	src/storage/logs.c	name	50
-0x8120b4	FACTORY_GetTestState	src/system/system.c	name	6
-0x8120c0	V2_SendSleepHistory	src/protocol/v2.c	name	184
-0x812178	FUN_00812178	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
-0x812188	STATE_CheckResetMagic	src/storage/settings.c	name	16
-0x81219c	BATT_ClampLevel	src/drivers/battery.c	name	12
-0x8121ac	BATT_ReadVoltage	src/drivers/battery.c	name	34
-0x8121d8	BOARD_InitializeGpioAndI2cBus	src/system/system.c	name	260
-0x8122e4	GPIO_ConfigureExternalInterrupt	src/platform/gpio.c	name	54
-0x8123ac	GPIO_ConfigureBasicMode	src/platform/gpio.c	name	38
-0x812450	ACCEL_ClearStk8321Interrupts	src/drivers/accelerometer.c	name	16
-0x812464	FUN_00812464	src/drivers/accelerometer.c	guess: 1 of 1 callees	8
-0x81246c	ACCEL_DrainFifoToBuffer	src/drivers/accelerometer.c	name	410
-0x81260c	SC7A20_ReadRegister	src/drivers/accelerometer.c	name	32
-0x812630	ACCEL_ConfigureAccelerometerChip	src/drivers/accelerometer.c	name	114
-0x8126a8	SC7A20_WriteRegister	src/drivers/accelerometer.c	name	24
-0x8126c4	FUN_008126c4	src/system/system.c	guess: 1 of 1 callers	100
-0x81272c	FUN_0081272c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	30
-0x812750	LOG_StoreHeartRateSample	src/storage/logs.c	name	62
-0x81279c	SPO2_ArmPeriodicMeasurement	src/health/spo2.c	name	8
-0x8127a8	SPO2_DisarmPeriodicMeasurement	src/health/spo2.c	name	8
-0x8127b4	SPO2_FlushHourEntry	src/health/spo2.c	name	8
-0x8127bc	SPO2_LoadCurrentHourMinMax	src/health/spo2.c	name	72
-0x81280c	BP_BuildRandomSampleRecords	src/health/blood_pressure.c	name	74
-0x812856	BP_BuildFixedSampleRecords	src/health/blood_pressure.c	name	34
-0x812878	LOG_ReadHeartRateDay	src/storage/logs.c	name	86
-0x8128dc	FUN_008128dc	src/system/system.c	guess: 1 of 1 callers	44
-0x812914	LOG_ClearAllLogs	src/storage/logs.c	name	30
-0x812938	FUN_00812938	src/system/system.c	guess: 1 of 1 callers	2
-0x81293c	HR_StartPeriodicMeasurement	src/health/heart_rate.c	name	84
-0x81299c	MEAS_StopMeasurementCycle	src/health/measurement.c	name	20
-0x8129b8	SLEEP_RequestHeartRateCheck	src/health/sleep.c	name	80
-0x812a18	MEAS_GetLatestResultValue	src/health/measurement.c	name	16
-0x812a2c	MEAS_GetAlgorithmState	src/health/measurement.c	name	6
-0x812a38	MEAS_GetHeartRateResult	src/health/measurement.c	name	18
-0x812a50	MEAS_GetManualType10Result	src/health/measurement.c	name	6
-0x812a5c	MEAS_GetLatestResultByte	src/health/measurement.c	name	16
-0x812a70	MEAS_GetSpo2Result	src/health/measurement.c	name	22
-0x812a8c	MEAS_ClearResultByte	src/health/measurement.c	name	8
-0x812a98	MEAS_HasSkinContact	src/health/measurement.c	name	16
-0x812aac	VC30F_HandleGpioInterrupt	src/drivers/ppg.c	name	74
-0x812b04	VC30F_FlagInterruptPending	src/drivers/ppg.c	name	8
-0x812b10	HR_SetPeriodicMeasurementActive	src/health/heart_rate.c	name	6
-0x812b1c	MEAS_ClearMeasurementResult	src/health/measurement.c	name	20
-0x812b34	FUN_00812b34	src/health/measurement.c	guess: 3 of 5 callees	62
-0x812b7c	MEAS_StartPpgMeasurement	src/health/measurement.c	name	40
-0x812ba8	MEAS_ApplyPpgMeasurementMask	src/health/measurement.c	name	122
-0x812c2c	MEAS_StopPpgMeasurement	src/health/measurement.c	name	36
-0x812c54	MEAS_ClearMeasurementMask	src/health/measurement.c	name	96
-0x812cbc	FUN_00812cbc	src/system/system.c	guess: 1 of 1 callers	28
-0x812cdc	MEAS_SetFailedFlag	src/health/measurement.c	name	6
-0x812ce8	HRV_EraseRegion	src/health/hrv.c	name	10
-0x812cf8	HRV_ReadDayValues	src/health/hrv.c	name	170
-0x812dac	HRV_SelectDayRecord	src/health/hrv.c	name	50
-0x812de8	FUN_00812de8	src/system/system.c	guess: 1 of 1 callers	32
-0x812e14	HRV_StartHourlyMeasurement	src/health/hrv.c	name	78
-0x812e70	HRV_OnMeasurementTimer	src/health/hrv.c	name	160
-0x812f18	FUN_00812f18	src/system/system.c	guess: 1 of 1 callers	38
-0x812f3e	FUN_00812f3e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	164
-0x812fe4	ECC_UpdateDriverRegistration	src/platform/interrupts_dma.c	name	52
-0x813020	FUN_00813020	src/unsorted/unsorted.c	callers and callees don't agree on a topic	30
-0x813044	SLEEP_IsNightMinute	src/health/sleep.c	name	18
-0x813058	FUN_00813058	src/health/activity.c	guess: 2 of 2 callees	22
-0x813074	SPORT_StartWorkoutMode	src/health/activity.c	name	192
-0x813148	ACT_StopActivitySession	src/health/activity.c	name	48
-0x81317c	FUN_0081317c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	376
-0x81330c	GPIO_InitInterruptDriver	src/platform/gpio.c	name	20
-0x81332c	FUN_0081332c	src/system/system.c	guess: 1 of 1 callers	164
-0x8133d0	thunk_FUN_008133dc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x8133dc	FUN_008133dc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	18
-0x8133e4	FUN_008133e4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	102
-0x813450	FUN_00813450	src/unsorted/unsorted.c	callers and callees don't agree on a topic	30
-0x813474	FUN_00813474	src/system/system.c	guess: 1 of 1 callers	50
-0x8134b4	FUN_008134b4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	32
-0x8134d4	FUN_008134d4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	8
-0x8134dc	FUN_008134dc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	84
-0x813548	SYS_Lzo1xDecompress	src/system/system.c	name	506
-0x813748	FUN_00813748	src/system/system.c	guess: 1 of 1 callers	24
-0x813760	FUN_00813760	src/system/system.c	guess: 1 of 1 callers	32
-0x813780	FUN_00813780	src/system/system.c	guess: 1 of 1 callers	24
-0x813798	FUN_00813798	src/system/system.c	guess: 1 of 1 callers	32
-0x8137b8	V2_ComputeCrc16Modbus	src/protocol/v2.c	name	34
-0x8137e4	FUN_008137e4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	44
-0x81381c	V2_ReassembleRequestFrame	src/protocol/v2.c	name	148
-0x8138bc	V2_RouteRequestFrame	src/protocol/v2.c	name	50
-0x8138f4	FUN_008138f4	src/system/system.c	guess: 1 of 1 callers	50
-0x813934	V2_ServeQueuedRequests	src/protocol/v2.c	name	104
-0x8139b8	V2_QueueRequest	src/protocol/v2.c	name	72
-0x813a08	V2_IsOtaTransferActive	src/protocol/v2.c	name	12
-0x813a18	FUN_00813a18	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
-0x813a2c	FUN_00813a2c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	62
-0x813a70	FUN_00813a70	src/unsorted/unsorted.c	callers and callees don't agree on a topic	66
-0x813ac0	FUN_00813ac0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	128
-0x813b4c	FUN_00813b4c	src/storage/flash.c	guess: 2 of 3 callees	228
-0x813c38	FUN_00813c38	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
-0x813c4c	FUN_00813c4c	src/system/system.c	guess: 1 of 1 callers	144
-0x813d68	FUN_00813d68	src/system/system.c	guess: 1 of 1 callers	4
-0x813d70	FUN_00813d70	src/unsorted/unsorted.c	callers and callees don't agree on a topic	36
-0x813d98	FUN_00813d98	src/system/system.c	guess: 1 of 1 callers	6
-0x813da4	FUN_00813da4	src/storage/flash.c	guess: 1 of 1 callers	38
-0x813dd0	OTA_ClearStateFlag	src/ble/ota.c	name	8
-0x813ddc	FUN_00813ddc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	34
-0x813e0c	SYS_ScheduleReboot	src/system/system.c	name	24
-0x813e34	FUN_00813e34	src/unsorted/unsorted.c	callers and callees don't agree on a topic	34
-0x813e64	FUN_00813e64	src/unsorted/unsorted.c	callers and callees don't agree on a topic	48
-0x813e94	TIME_ResetClockToEpoch	src/system/time.c	name	30
-0x813ebc	FUN_00813ebc	src/system/system.c	guess: 1 of 1 callers	30
-0x813ee8	FUN_00813ee8	src/system/system.c	guess: 1 of 1 callers	80
-0x813f3c	FUN_00813f3c	src/system/system.c	guess: 1 of 1 callers	72
-0x813fb4	FUN_00813fb4	src/system/system.c	guess: 1 of 1 callers	104
-0x81403c	FUN_0081403c	src/storage/logs.c	guess: 1 of 1 callers	92
-0x8140a8	FUN_008140a8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	40
-0x8140d0	FUN_008140d0	src/system/system.c	guess: 1 of 1 callers	82
-0x814128	DA213_ReadRegister	src/drivers/accelerometer.c	name	32
-0x81414c	DA213_WriteRegister	src/drivers/accelerometer.c	name	24
-0x814168	FUN_00814168	src/system/system.c	guess: 1 of 1 callers	20
-0x814188	BLE_InitRadioRegisters	src/ble/ble.c	name	170
-0x814244	FUN_00814244	src/system/system.c	guess: 1 of 1 callers	342
-0x8143a4	VCARE_NormalizeByPeak	src/vendor/hr_library.c	name	72
-0x8143f4	VCARE_UpdateSignalEnvelope	src/vendor/hr_library.c	name	40
-0x814420	HR_TrackSignalEnvelope	src/health/heart_rate.c	name	92
-0x81448c	VCARE_UpdateResonatorBank	src/vendor/hr_library.c	name	660
-0x814738	VCARE_ResetResonatorBanks	src/vendor/hr_library.c	name	88
-0x8147a0	VCARE_SelectBestHeartRate	src/vendor/hr_library.c	name	530
-0x8149c0	VCARE_ResetHeartRateTracker	src/vendor/hr_library.c	name	20
-0x8149d8	VCARE_WeightCandidates	src/vendor/hr_library.c	name	120
-0x814a60	VCARE_UpdateMotionEnergy	src/vendor/hr_library.c	name	624
-0x814cec	VCARE_ResetMotionHistory	src/vendor/hr_library.c	name	62
-0x814d38	VCARE_ComputeMotionMagnitude	src/vendor/hr_library.c	name	10
-0x814d48	VCARE_ResetAccelFilter	src/vendor/hr_library.c	name	22
-0x814d64	VCARE_ConditionPpgSample	src/vendor/hr_library.c	name	662
-0x815010	VCARE_ResetPpgConditioner	src/vendor/hr_library.c	name	52
-0x815048	VCARE_FilterPpgChannelBank	src/vendor/hr_library.c	name	482
-0x815264	VCARE_ResetChannelFilterBank	src/vendor/hr_library.c	name	56
-0x8152a0	VCARE_SlewTrackHeartRateBaseline	src/vendor/hr_library.c	name	78
-0x8152fc	VCARE_SelectActiveBands	src/vendor/hr_library.c	name	2704
-0x815d98	VCARE_UpdateHeartRateEstimate	src/vendor/hr_library.c	name	2092
-0x816604	VCARE_ResetEstimatorState	src/vendor/hr_library.c	name	66
-0x816650	VCARE_SlewLimitBaseline	src/vendor/hr_library.c	name	78
-0x8166a4	VCARE_ScoreHeartRateConfidence	src/vendor/hr_library.c	name	360
-0x81680c	VCARE_IsMotionHoldoffActive	src/vendor/hr_library.c	name	68
-0x816858	FUN_00816858	src/unsorted/unsorted.c	callers and callees don't agree on a topic	46
-0x816898	FUN_00816898	src/unsorted/unsorted.c	callers and callees don't agree on a topic	10
-0x8168a8	LOG_RelocateRecord	src/storage/logs.c	name	120
-0x816924	LOG_DeleteRecord	src/storage/logs.c	name	150
-0x8169c0	LOG_ReleaseRecord	src/storage/logs.c	name	12
-0x8169d0	FUN_008169d0	src/system/system.c	guess: 4 of 6 callers	20
-0x8169ec	FUN_008169ec	src/system/system.c	guess: 1 of 1 callers	48
-0x816a1c	SYS_GetBlockByIndex	src/system/system.c	name	22
-0x816a3c	FUN_00816a3c	src/system/system.c	guess: 1 of 1 callees	68
-0x816a88	LOG_GetRecordSize	src/storage/logs.c	name	18
-0x816a9c	FLASH_AppendFileData	src/storage/flash.c	name	202
-0x816b6c	FUN_00816b6c	src/system/system.c	guess: 1 of 1 callers	242
-0x816c6c	FUN_00816c6c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	34
-0x816ca0	BLE_GetParamValue	src/ble/ble.c	name	20
-0x816d5c	FUN_00816d5c	src/system/system.c	guess: 1 of 1 callers	18
-0x816d7c	BLE_SetParamValue	src/ble/ble.c	name	10
-0x816db0	FLASH_ReadAtOffset	src/storage/flash.c	name	78
-0x816e04	VCARE_FilterAccelMagnitude	src/vendor/hr_library.c	name	138
-0x816e90	FUN_00816e90	src/unsorted/unsorted.c	callers and callees don't agree on a topic	30
-0x816eb4	FUN_00816eb4	src/system/system.c	guess: 1 of 1 callers	40
-0x816ee4	FUN_00816ee4	src/system/system.c	guess: 9 of 10 callers	36
-0x816f0c	FUN_00816f0c	src/system/system.c	guess: 9 of 10 callers	32
-0x816f34	FUN_00816f34	src/system/system.c	guess: 1 of 1 callers	50
-0x816f6c	STEP_ConfirmStepRun	src/health/step_detector.c	name	130
-0x816ff8	STEP_CheckPeakTiming	src/health/step_detector.c	name	334
-0x81715c	STEP_CheckValleyTiming	src/health/step_detector.c	name	386
-0x8172ec	STEP_VoteStepConfidence	src/health/step_detector.c	name	44
-0x81731c	STEP_CountRejectedPeak	src/health/step_detector.c	name	34
-0x817348	STEP_PushSampleWindow	src/health/step_detector.c	name	86
-0x8173a8	STEP_ProcessAccelSample	src/health/step_detector.c	name	254
-0x8174b4	ACT_TakeMotionCount	src/health/activity.c	name	10
-0x8174c4	ACT_TakePendingDistance	src/health/activity.c	name	10
-0x8174d4	ACT_TakePendingCalories	src/health/activity.c	name	10
-0x8174e4	STEP_GetLastSwingAmplitude	src/health/step_detector.c	name	12
-0x8174f4	ACT_TakePendingSteps	src/health/activity.c	name	10
-0x817504	STEP_IsSampleWindowComplete	src/health/step_detector.c	name	16
-0x817518	FUN_00817518	src/system/system.c	guess: 1 of 1 callers	36
-0x817544	STEP_RunDetector	src/health/step_detector.c	name	508
-0x817758	FUN_00817758	src/system/system.c	guess: 1 of 1 callers	20
-0x817770	ACT_SetActivityMode	src/health/activity.c	name	24
-0x81778c	PROFILE_DeriveStrideAndWeightFactor	src/ble/ble.c	name	122
-0x81780c	FUN_0081780c	src/health/measurement.c	guess: 1 of 1 callers	24
-0x81782c	STEP_ResetSampleWindow	src/health/step_detector.c	name	8
-0x817838	GESTURE_DetectWristMotion	src/health/step_detector.c	name	1338
-0x817dc8	ACT_AddDistanceAndCalories	src/health/activity.c	name	24
-0x817de4	STEP_FindPeaksAndValleys	src/health/step_detector.c	name	132
-0x817e6c	FUN_00817e6c	src/system/time.c	guess: 1 of 1 callees	20
-0x817e84	ACCEL_ApplyPendingConfig	src/drivers/accelerometer.c	name	166
-0x817f38	SYS_HookUnusedB	src/system/system.c	name	2
-0x817f3c	FUN_00817f3c	src/system/system.c	guess: 2 of 2 callers	22
-0x817f58	ACT_AddMotionCount	src/health/activity.c	name	20
-0x817f70	ACCEL_ProcessFifoSamples	src/drivers/accelerometer.c	name	496
-0x818184	ACCEL_ReadSamplesForPpg	src/drivers/accelerometer.c	name	184
-0x818240	FUN_00818240	src/system/system.c	guess: 1 of 1 callers	46
-0x818278	FUN_00818278	src/unsorted/unsorted.c	callers and callees don't agree on a topic	56
-0x8182b4	FUN_008182b4	src/system/system.c	guess: 1 of 1 callers	46
-0x8182ec	ACCEL_RequestStop	src/drivers/accelerometer.c	name	26
-0x818314	ACCEL_GetChipId	src/drivers/accelerometer.c	name	6
-0x818320	ACCEL_DetectChip	src/drivers/accelerometer.c	name	86
-0x818380	FUN_00818380	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
-0x818394	FUN_00818394	src/unsorted/unsorted.c	callers and callees don't agree on a topic	32
-0x8183b4	SYS_ResetWithReason	src/system/system.c	name	30
-0x8183e0	FUN_008183e0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	90
-0x818448	BP_AddRandomNoiseToEstimate	src/health/blood_pressure.c	name	292
-0x818580	BP_GetLatestEstimate	src/health/blood_pressure.c	name	12
-0x818590	HRV_ComputeUnusedScore	src/health/hrv.c	name	52
-0x8185c4	STRESS_EraseRegion	src/health/stress.c	name	10
-0x8185d4	STRESS_BuildHistoryPayload	src/health/stress.c	name	194
-0x8186a0	LOG_FindStressDayRecord	src/storage/logs.c	name	50
-0x8186dc	FUN_008186dc	src/system/system.c	guess: 1 of 1 callers	32
-0x818708	STRESS_StartPeriodicMeasurement	src/health/stress.c	name	70
-0x81875c	STRESS_TickPeriodicMeasurement	src/health/stress.c	name	112
-0x8187d4	FUN_008187d4	src/ble/ble.c	guess: 1 of 1 callees	130
-0x81885c	BLE_NotifyProfilesConnectionClosed	src/ble/ble.c	name	46
-0x818890	BLE_NotifyProfilesConnectionCreated	src/ble/ble.c	name	42
-0x8188c0	BLE_GetProfileTaskForConnection	src/ble/ble.c	name	16
-0x8188d0	BLE_GetProfileEnvById	src/ble/ble.c	name	42
-0x818900	BLE_GetProfileIdFromTask	src/ble/ble.c	name	48
-0x818934	BLE_GetProfileTaskFromId	src/ble/ble.c	name	48
-0x818968	BLE_InitProfiles	src/ble/ble.c	name	108
-0x8189d8	BLE_GetProfileInterface	src/ble/ble.c	name	48
-0x818a08	FUN_00818a08	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
-0x818a18	FUN_00818a18	src/storage/settings.c	guess: 1 of 1 callees	18
-0x818a30	QRING_DispatchCommandPacket	src/protocol/qring.c	name	488
-0x818cd0	FUN_00818cd0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	50
-0x818d08	GPIO_ConfigurePinInterrupt	src/platform/gpio.c	name	130
-0x818d8c	GPIO_UpdateDriverRegistration	src/platform/gpio.c	name	32
-0x818db0	FUN_00818db0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	74
-0x818e00	MEAS_ResetPpgMeasurementState	src/health/measurement.c	name	20
-0x818e18	BP_EstimateFromHeartRate	src/health/blood_pressure.c	name	132
-0x818ea0	FUN_00818ea0	src/system/system.c	guess: 2 of 2 callers	28
-0x818ec0	SYS_AllocSoftwareTimer	src/system/system.c	name	122
-0x818f48	FUN_00818f48	src/system/system.c	guess: 1 of 1 callers	56
-0x818f88	FLASH_ReadData	src/storage/flash.c	name	46
-0x818fb6	FLASH_EraseSector	src/storage/flash.c	name	24
-0x818fce	FLASH_WriteDataArea	src/storage/flash.c	name	30
-0x818fec	SYS_StartSoftwareTimer	src/system/system.c	name	32
-0x81900c	TIMER_Stop	src/system/timers.c	name	70
-0x819060	FUN_00819060	src/ble/ble.c	guess: 1 of 1 callees	8
-0x819068	LED_BlinkIndicator	src/drivers/led_button_touch.c	name	24
-0x819088	FUN_00819088	src/unsorted/unsorted.c	callers and callees don't agree on a topic	60
-0x8190cc	BLE_GenerateRandomMacAddress	src/ble/ble.c	name	34
-0x8190f8	FUN_008190f8	src/system/system.c	guess: 2 of 2 callers	30
-0x819120	FUN_00819120	src/system/system.c	guess: 2 of 2 callers	16
-0x819134	FUN_00819134	src/unsorted/unsorted.c	callers and callees don't agree on a topic	138
-0x8191c8	FUN_008191c8	src/storage/flash.c	guess: 1 of 1 callees	64
-0x819208	FUN_00819208	src/unsorted/unsorted.c	callers and callees don't agree on a topic	46
-0x819236	FUN_00819236	src/storage/logs.c	guess: 1 of 1 callers	100
-0x81929c	FUN_0081929c	src/storage/logs.c	guess: 2 of 3 callees	56
-0x8192dc	FUN_008192dc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	102
-0x819348	SYS_SetKernelTableEntry	src/system/system.c	name	6
-0x81934e	SYS_ClearTableSlot	src/system/system.c	name	8
-0x819356	ADC_ApplyTrimCode	src/drivers/battery.c	name	8
-0x819360	ADC_SetTrimCode	src/drivers/battery.c	name	112
-0x8193e0	FUN_008193e0	src/unsorted/unsorted.c	callers and callees don't agree on a topic	26
-0x819408	FUN_00819408	src/unsorted/unsorted.c	callers and callees don't agree on a topic	14
-0x819416	FUN_00819416	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
-0x819428	BATT_ConvertVoltageToPercent	src/drivers/battery.c	name	104
-0x819494	OTA_CheckRequestValidity	src/ble/ota.c	name	18
-0x8194a8	HR_ResetPeriodicMeasurementState	src/health/heart_rate.c	name	10
-0x8194b8	FUN_008194b8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	286
-0x819634	FUN_00819634	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x819638	FUN_00819638	src/system/system.c	guess: 1 of 1 callers	88
-0x819778	FUN_00819778	src/unsorted/unsorted.c	callers and callees don't agree on a topic	20
-0x819790	FUN_00819790	src/unsorted/unsorted.c	callers and callees don't agree on a topic	148
-0x819834	FUN_00819834	src/unsorted/unsorted.c	callers and callees don't agree on a topic	4
-0x819838	FUN_00819838	src/system/system.c	guess: 1 of 1 callers	8
-0x819840	FUN_00819840	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x819842	FUN_00819842	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x819844	FUN_00819844	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
-0x819854	ADC_SelectSamplingAnalogConfig	src/drivers/battery.c	name	8
-0x819864	ADC_SelectIdleAnalogConfig	src/drivers/battery.c	name	10
-0x819874	FUN_00819874	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
-0x819884	FUN_00819884	src/unsorted/unsorted.c	callers and callees don't agree on a topic	4
-0x819888	TIME_GetCurrentUnixSeconds	src/system/time.c	name	12
-0x819898	FUN_00819898	src/unsorted/unsorted.c	callers and callees don't agree on a topic	224
-0x819990	FUN_00819990	src/system/system.c	guess: 1 of 1 callers	12
-0x8199a0	FUN_008199a0	src/system/system.c	guess: 1 of 1 callers	126
-0x819a30	FUN_00819a30	src/unsorted/unsorted.c	callers and callees don't agree on a topic	142
-0x819ac4	FUN_00819ac4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
-0x819ad8	FUN_00819ad8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	254
-0x819be8	FUN_00819be8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
-0x819bf8	FUN_00819bf8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
-0x819c08	FUN_00819c08	src/storage/flash.c	guess: 1 of 1 callees	10
-0x819c14	FUN_00819c14	src/system/system.c	guess: 1 of 1 callers	88
-0x819c70	FLASH_WritePageHeader	src/storage/flash.c	name	44
-0x819ca0	FLASH_AdvanceWriteOffset	src/storage/flash.c	name	44
-0x819cd0	BLE_SetTransmitPendingFlag	src/ble/ble.c	name	14
-0x819ce4	FUN_00819ce4	src/protocol/qring.c	guess: 1 of 1 callees	46
-0x819d14	FUN_00819d14	src/system/system.c	guess: 1 of 1 callers	6
-0x819d20	STATE_SetKcalGoalReached	src/storage/settings.c	name	18
-0x819d38	CHARGER_SetChargingFlag	src/drivers/charger.c	name	42
-0x819d74	BLE_LoadRadioCalibrationWords	src/ble/ble.c	name	48
-0x819da8	FUN_00819da8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	72
-0x819df4	FUN_00819df4	src/unsorted/unsorted.c	callers and callees don't agree on a topic	8
-0x819ef8	BUTTON_SetCommandValue	src/drivers/led_button_touch.c	name	6
-0x819f04	FUN_00819f04	src/unsorted/unsorted.c	callers and callees don't agree on a topic	6
-0x819f10	FUN_00819f10	src/system/system.c	guess: 1 of 1 callers	52
-0x819f4c	FUN_00819f4c	src/system/system.c	guess: 1 of 1 callers	52
-0x819f8c	FUN_00819f8c	src/system/system.c	guess: 1 of 1 callers	88
-0x819ff4	FUN_00819ff4	src/system/system.c	guess: 1 of 1 callers	12
-0x81a008	BATT_SetMonitorFlag3	src/drivers/battery.c	name	6
-0x81a014	FUN_0081a014	src/system/system.c	guess: 1 of 1 callers	38
-0x81a048	FUN_0081a048	src/system/system.c	guess: 1 of 1 callers	52
-0x81a088	FUN_0081a088	src/system/system.c	guess: 1 of 1 callers	40
-0x81a0bc	FUN_0081a0bc	src/system/system.c	guess: 1 of 1 callers	52
-0x81a0fc	ACT_SetWorkoutState	src/health/activity.c	name	8
-0x81a108	SYS_SetStepGoalReachedFlag	src/system/system.c	name	18
-0x81a120	STATE_SetResetMagic	src/storage/settings.c	name	16
-0x81a134	BATT_SetLevelPercent	src/drivers/battery.c	name	6
-0x81a140	FUN_0081a140	src/system/timers.c	guess: 1 of 1 callees	22
-0x81a15c	SLEEP_OnStateChange	src/health/sleep.c	name	16
-0x81a16c	SLEEP_CopyCurrentDayRecord	src/health/sleep.c	name	142
-0x81a200	TIME_ReadCurrentSeconds	src/system/time.c	name	8
-0x81a208	SLEEP_GetSessionState	src/health/sleep.c	name	6
-0x81a214	MEAS_CheckSkinContact	src/health/measurement.c	name	8
-0x81a21c	SLEEP_PostMinuteEvent	src/health/sleep.c	name	12
-0x81a260	SLEEP_KickHeartRateCheck	src/health/sleep.c	name	10
-0x81a26c	SLEEP_ProcessMinute	src/health/sleep.c	name	114
-0x81a344	SLEEP_HandleWakeCheckState	src/health/sleep.c	name	202
-0x81a414	SLEEP_HandleAsleepState	src/health/sleep.c	name	248
-0x81a510	SLEEP_HandleAwakeState	src/health/sleep.c	name	304
-0x81a64c	SLEEP_ResetState	src/health/sleep.c	name	22
-0x81a668	ACT_ClassifyAxisMotion	src/health/activity.c	name	106
-0x81a6d8	SLEEP_IsDaytime	src/health/sleep.c	name	22
-0x81a6f4	QRING_HandleCommand77	src/protocol/qring.c	name	22
-0x81a838	QRING_HandleTodayTotals	src/protocol/qring.c	name	122
-0x81a8b2	QRING_HandleCommand44	src/protocol/qring.c	name	42
-0x81a8dc	QRING_HandleSyncActivity	src/protocol/qring.c	name	398
-0x81aa74	QRING_HandleCommand46	src/protocol/qring.c	name	66
-0x81aab8	FUN_0081aab8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	164
-0x81ab60	FUN_0081ab60	src/unsorted/unsorted.c	callers and callees don't agree on a topic	12
-0x81ab6c	FUN_0081ab6c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	60
-0x81abac	FUN_0081abac	src/system/system.c	guess: 1 of 1 callers	78
-0x81ac0c	FUN_0081ac0c	src/system/system.c	guess: 1 of 1 callers	70
-0x81ac58	SPO2_StartPeriodicMeasurement	src/health/spo2.c	name	70
-0x81acac	V2_SendSpo2History	src/protocol/v2.c	name	80
-0x81acfc	SPO2_UpdateHourMaxMin	src/health/spo2.c	name	64
-0x81ad40	SPO2_FlushHourToLog	src/health/spo2.c	name	42
-0x81ad74	LOG_ReadSpo2Day	src/storage/logs.c	name	122
-0x81adf8	SPO2_StoreHourlyValueStub	src/health/spo2.c	name	2
-0x81adfc	FUN_0081adfc	src/unsorted/unsorted.c	callers and callees don't agree on a topic	24
-0x81ae18	STEP_GetRecentStepCount	src/health/step_detector.c	name	14
-0x81ae2c	ACT_WriteHourlyEntry	src/health/activity.c	name	154
-0x81aed4	SLEEP_IsAsleep	src/health/sleep.c	name	6
-0x81aee0	ACT_GetTodayKcal	src/health/activity.c	name	6
-0x81aeec	ACT_GetTodayDistance	src/health/activity.c	name	14
-0x81af00	ACT_GetTodayTotalsField38	src/health/activity.c	name	6
-0x81af0c	ACT_GetTodaySteps	src/health/activity.c	name	6
-0x81af18	ACT_GetTodayActiveMinutes	src/health/activity.c	name	8
-0x81af24	FUN_0081af24	src/unsorted/unsorted.c	callers and callees don't agree on a topic	38
-0x81af50	ACT_BuildHourlyEntry	src/health/activity.c	name	60
-0x81af90	ACT_ProcessMinuteTick	src/health/activity.c	name	142
-0x81b028	LOG_EraseAllRegions	src/storage/logs.c	name	18
-0x81b040	QRING_GetCommand46Status	src/protocol/qring.c	name	4
-0x81b044	LOG_FindActivityDayRecord	src/storage/logs.c	name	16
-0x81b05c	SYS_HookUnusedA	src/system/system.c	name	2
-0x81b060	ACT_RebuildTodayTotals	src/health/activity.c	name	182
-0x81b124	SLEEP_AppendStageSegment	src/health/sleep.c	name	680
-0x81b3dc	SLEEP_TrimSessionEnd	src/health/sleep.c	name	136
-0x81b468	LOG_ReadSleepDay	src/storage/logs.c	name	66
-0x81b4b4	ACT_AddTodayCalories	src/health/activity.c	name	10
-0x81b4c4	ACT_AddTodayDistance	src/health/activity.c	name	10
-0x81b4d4	ACT_AddTodaySteps	src/health/activity.c	name	18
-0x81b4f0	ACT_UpdateDistanceGoal	src/health/activity.c	name	44
-0x81b528	LOG_ClearHistoryOnReset	src/storage/logs.c	name	8
-0x81b530	FUN_0081b530	src/health/measurement.c	guess: 2 of 3 callees	184
-0x81b5ec	FUN_0081b5ec	src/system/system.c	guess: 1 of 1 callers	8
-0x81b5f4	ACT_FinalizeActivitySession	src/health/activity.c	name	184
-0x81b6b8	FUN_0081b6b8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	82
-0x81b714	FUN_0081b714	src/unsorted/unsorted.c	callers and callees don't agree on a topic	70
-0x81b760	FUN_0081b760	src/unsorted/unsorted.c	callers and callees don't agree on a topic	8
-0x81b76c	FUN_0081b76c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	240
-0x81b85c	FUN_0081b85c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	98
-0x81b8be	FUN_0081b8be	src/unsorted/unsorted.c	callers and callees don't agree on a topic	24
-0x81b978	FUN_0081b978	src/unsorted/unsorted.c	callers and callees don't agree on a topic	110
-0x81b9fc	FUN_0081b9fc	src/health/activity.c	guess: 1 of 1 callees	8
-0x81ba04	FUN_0081ba04	src/system/system.c	guess: 1 of 1 callers	124
-0x81ba8c	FUN_0081ba8c	src/health/activity.c	guess: 2 of 2 callees	38
-0x81babc	ACT_StopWorkout	src/health/activity.c	name	10
-0x81bac8	FUN_0081bac8	src/system/system.c	guess: 1 of 1 callers	20
-0x81bae0	LOG_ClearHistory	src/storage/logs.c	name	28
-0x81bb00	FLASH_EraseLogSector	src/storage/flash.c	name	18
-0x81bb14	FUN_0081bb14	src/health/activity.c	guess: 1 of 1 callers	82
-0x81bb70	FUN_0081bb70	src/unsorted/unsorted.c	callers and callees don't agree on a topic	8
-0x81bb78	MATH_ComputeSquareRoot	src/lib/runtime.c	name	66
-0x81bbc0	SYS_WriteResetControl	src/system/system.c	name	10
-0x81bbd0	ACT_TakeAxisMotionCount	src/health/activity.c	name	10
-0x81bbe0	ACT_WriteHourlyRecord	src/health/activity.c	name	88
-0x81bc40	FUN_0081bc40	src/unsorted/unsorted.c	callers and callees don't agree on a topic	38
-0x81bc6c	STK8321_ClearInterrupts	src/drivers/accelerometer.c	name	98
-0x81bcd4	STK8321_EnableSlopeWakeup	src/drivers/accelerometer.c	name	104
-0x81bd3c	STK8321_ReadRegister	src/drivers/accelerometer.c	name	52
-0x81bd74	STK8321_WriteRegister	src/drivers/accelerometer.c	name	24
-0x81bd90	STK8321_Initialize	src/drivers/accelerometer.c	name	78
-0x81bde4	HR_StopPeriodicMeasurement	src/health/heart_rate.c	name	26
-0x81be04	TIME_WriteHardwareClock	src/system/time.c	name	50
-0x81be3c	FUN_0081be3c	src/platform/i2c.c	guess: 5 of 6 callees	52
-0x81be74	FUN_0081be74	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x81be78	SETTINGS_IsAutoSpo2Enabled	src/storage/settings.c	name	10
-0x81be88	SETTINGS_SetAutoSpo2Enabled	src/storage/settings.c	name	32
-0x81beac	FUN_0081beac	src/system/system.c	guess: 1 of 1 callers	134
-0x81bf3c	FUN_0081bf3c	src/system/system.c	guess: 1 of 1 callers	20
-0x81bf54	FUN_0081bf54	src/system/system.c	guess: 1 of 1 callers	18
-0x81bf6c	FUN_0081bf6c	src/system/system.c	guess: 1 of 1 callers	18
-0x81bf84	FUN_0081bf84	src/unsorted/unsorted.c	callers and callees don't agree on a topic	14
-0x81bf98	FUN_0081bf98	src/unsorted/unsorted.c	callers and callees don't agree on a topic	26
-0x81bfb8	SETTINGS_IsAutoHeartRateEnabled	src/storage/settings.c	name	10
-0x81bfc8	HRV_IsEnabled	src/health/hrv.c	name	12
-0x81bfd8	SETTINGS_IsAutoStressEnabled	src/storage/settings.c	name	12
-0x81bfe8	SETTINGS_SetAutoHeartRateEnabled	src/storage/settings.c	name	32
-0x81c00c	SETTINGS_SetAutoHrvEnabled	src/storage/settings.c	name	18
-0x81c024	SETTINGS_SetAutoStressEnabled	src/storage/settings.c	name	18
-0x81c03c	FUN_0081c03c	src/system/system.c	guess: 1 of 1 callers	54
-0x81c07c	FUN_0081c07c	src/system/system.c	guess: 1 of 1 callers	52
-0x81c0b8	FUN_0081c0b8	src/system/system.c	guess: 1 of 1 callers	16
-0x81c0cc	FUN_0081c0cc	src/system/system.c	guess: 1 of 1 callers	50
-0x81c104	FUN_0081c104	src/system/system.c	guess: 1 of 1 callers	22
-0x81c120	FUN_0081c120	src/system/system.c	guess: 1 of 1 callers	20
-0x81c138	FUN_0081c138	src/system/system.c	guess: 1 of 1 callers	62
-0x81c180	SETTINGS_EraseSettingsBlock	src/storage/settings.c	name	12
-0x81c18c	SETTINGS_FillDefaults	src/storage/settings.c	name	202
-0x81c26c	SETTINGS_IsImperialUnits	src/storage/settings.c	name	10
-0x81c27c	SETTINGS_GetCalorieGoal	src/storage/settings.c	name	6
-0x81c288	SETTINGS_GetDistanceGoal	src/storage/settings.c	name	6
-0x81c294	SETTINGS_GetStepGoal	src/storage/settings.c	name	6
-0x81c2a0	SETTINGS_CheckBlockValid	src/storage/settings.c	name	30
-0x81c2c4	SETTINGS_SetImperialUnits	src/storage/settings.c	name	32
-0x81c2e8	SETTINGS_StoreTimeSyncStamp	src/storage/settings.c	name	6
-0x81c2f4	SETTINGS_SetUserGoals	src/storage/settings.c	name	36
-0x81c31c	SETTINGS_SetMinuteGoals	src/storage/settings.c	name	28
-0x81c33c	SETTINGS_StoreUserProfile	src/storage/settings.c	name	28
-0x81c35c	SETTINGS_SaveBlockToFlash	src/storage/settings.c	name	24
-0x81c378	SETTINGS_SaveIfChanged	src/storage/settings.c	name	38
-0x81c3a4	LOG_FlushIfTimeSet	src/storage/logs.c	name	24
-0x81c3c0	ACT_RebuildAfterTimeChange	src/health/activity.c	name	12
-0x81c3cc	SETTINGS_ResetToDefaults	src/storage/settings.c	name	50
-0x81c404	SYS_PowerOffDevice	src/system/system.c	name	122
-0x81c490	V2_HandleRebootCommand	src/protocol/v2.c	name	40
-0x81c4bc	SYS_QueuePowerOffRequest	src/system/system.c	name	14
-0x81c4cc	SPO2_TickPeriodicMeasurement	src/health/spo2.c	name	50
-0x81c504	HR_TickPeriodicMeasurement	src/health/heart_rate.c	name	258
-0x81c614	FUN_0081c614	src/system/system.c	guess: 1 of 1 callers	16
-0x81c628	FUN_0081c628	src/unsorted/unsorted.c	callers and callees don't agree on a topic	42
-0x81c65c	FUN_0081c65c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	42
-0x81c690	FUN_0081c690	src/system/system.c	guess: 1 of 1 callers	6
-0x81c696	LOG_EraseRegion	src/storage/logs.c	name	78
-0x81c6e4	LOG_FindLastRecordAddress	src/storage/logs.c	name	62
-0x81c722	LOG_FindDayRecord	src/storage/logs.c	name	94
-0x81c780	LOG_WriteDayRecord	src/storage/logs.c	name	112
-0x81c7f0	TIME_ConvertUnixToDeviceTime	src/system/time.c	name	26
-0x81c810	STATE_StoreFirstTimeSync	src/storage/settings.c	name	18
-0x81c828	STATE_ClearFirstSetTime	src/storage/settings.c	name	14
-0x81c83c	FUN_0081c83c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x81c83e	FUN_0081c83e	src/unsorted/unsorted.c	callers and callees don't agree on a topic	4
-0x81c842	FUN_0081c842	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x81c844	FUN_0081c844	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
-0x81c854	FUN_0081c854	src/unsorted/unsorted.c	callers and callees don't agree on a topic	116
-0x81c8e4	BLE_GetV2ProfileInterface	src/ble/ble.c	name	4
-0x81c8ec	FUN_0081c8ec	src/unsorted/unsorted.c	callers and callees don't agree on a topic	64
-0x81c934	V2_OnGattWriteRequest	src/protocol/v2.c	name	54
-0x81c970	FUN_0081c970	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x81c972	QRING_OnGattCompleteEvent	src/protocol/qring.c	name	4
-0x81c976	FUN_0081c976	src/unsorted/unsorted.c	callers and callees don't agree on a topic	2
-0x81c978	FUN_0081c978	src/unsorted/unsorted.c	callers and callees don't agree on a topic	16
-0x81c988	QRING_InitGattProfile	src/protocol/qring.c	name	116
-0x81ca18	BLE_GetV1ProfileInterface	src/ble/ble.c	name	4
-0x81ca20	QRING_OnGattReadRequest	src/protocol/qring.c	name	64
-0x81ca68	QRING_OnGattWriteRequest	src/protocol/qring.c	name	54
-0x81caa4	RTC_GetTicks32k	src/system/time.c	name	6
-0x81cab0	VC30F_ReadRegisters	src/drivers/ppg.c	name	54
-0x81caec	VC30F_WriteRegisters	src/drivers/ppg.c	name	54
-0x81cb28	BATT_UpdateVoltageAverage	src/drivers/battery.c	name	128
-0x81cbac	BATT_RunMonitorReading	src/drivers/battery.c	name	544
-0x81cde4	BATT_StartMonitorTimer	src/drivers/battery.c	name	60
-0x81ce38	BATT_ScheduleMonitorBurst	src/drivers/battery.c	name	54
-0x81ce8c	BATT_UpdatePercentEstimate	src/drivers/battery.c	name	110
-0x81cf00	FUN_0081cf00	src/system/system.c	guess: 1 of 1 callers	36
-0x81cf28	FUN_0081cf28	src/protocol/qring.c	guess: 1 of 1 callees	144
-0x81cfbc	FUN_0081cfbc	src/protocol/qring.c	guess: 1 of 1 callees	118
-0x81d038	FUN_0081d038	src/drivers/ppg.c	guess: 2 of 2 callees	66
-0x81d07c	VC30F_AdjustSlotForSignalLevel	src/drivers/ppg.c	name	194
-0x81d148	VC30F_AdjustGainAndCurrent	src/drivers/ppg.c	name	198
-0x81d210	VC30F_DetectGainOscillation	src/drivers/ppg.c	name	74
-0x81d260	VC30F_MarkAdjustedFifoSamples	src/drivers/ppg.c	name	66
-0x81d2a8	VC30F_UpdateWearDetection	src/drivers/ppg.c	name	200
-0x81d380	VC30F_CalibrateOscillator	src/drivers/ppg.c	name	458
-0x81d55c	VC30F_DropSlot	src/drivers/ppg.c	name	100
-0x81d5c4	VC30F_CheckNewSamples	src/drivers/ppg.c	name	124
-0x81d648	VC30F_ResetMeasurementState	src/drivers/ppg.c	name	20
-0x81d660	FUN_0081d660	src/lib/runtime.c	guess: 5 of 6 callees	150
-0x81d700	VC30F_GetControlStatusBit	src/drivers/ppg.c	name	36
-0x81d728	VC30F_ReadPpgSamples	src/drivers/ppg.c	name	76
-0x81d778	VC30F_GetWearState	src/drivers/ppg.c	name	166
-0x81d824	VC30F_ParseFifoForWorkMode	src/drivers/ppg.c	name	24
-0x81d8c0	VC30F_SetLedIndicator	src/drivers/ppg.c	name	256
-0x81d9c8	QRING_OnFindDeviceTimer	src/protocol/qring.c	name	40
-0x81d9f0	VC30F_ConfigureLedIndicatorMode	src/drivers/ppg.c	name	36
-0x81da14	FUN_0081da14	src/unsorted/unsorted.c	callers and callees don't agree on a topic	32
-0x81da34	FUN_0081da34	src/drivers/ppg.c	guess: 1 of 1 callees	344
-0x81db90	FUN_0081db90	src/drivers/ppg.c	guess: 2 of 3 callees	84
-0x81dbe8	VC30F_ReadStatusRegisters	src/drivers/ppg.c	name	434
-0x81dda8	VC30F_ConfigureWorkMode	src/drivers/ppg.c	name	436
-0x81df48	FUN_0081df48	src/unsorted/unsorted.c	callers and callees don't agree on a topic	90
-0x81dfa8	FUN_0081dfa8	src/drivers/ppg.c	guess: 1 of 1 callers	76
-0x81dff8	FUN_0081dff8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	6
-0x81e004	FUN_0081e004	src/unsorted/unsorted.c	callers and callees don't agree on a topic	6
-0x81e010	FUN_0081e010	src/drivers/ppg.c	guess: 2 of 2 callees	54
-0x81e048	VC30F_SetPdGain	src/drivers/ppg.c	name	288
-0x81e170	VC30F_TriggerSoftReset	src/drivers/ppg.c	name	18
-0x81e182	VC30F_StartSampling	src/drivers/ppg.c	name	38
-0x81e1a8	FUN_0081e1a8	src/unsorted/unsorted.c	callers and callees don't agree on a topic	156
-0x81e248	VC30F_StopMeasurement	src/drivers/ppg.c	name	40
-0x81e274	VC30F_SetFifoThresholdAndSlots	src/drivers/ppg.c	name	112
-0x81e2e8	VC30F_RunWearDetector	src/drivers/ppg.c	name	1118
-0x81e774	MEAS_IsPpgIdle	src/health/measurement.c	name	16
-0x81e788	VC30F_LearnCalibrationLevel	src/drivers/ppg.c	name	296
-0x81e8bc	VC30F_ResetCalibrationLearner	src/drivers/ppg.c	name	22
-0x81e8d8	VC30F_IsSensorPresent	src/drivers/ppg.c	name	26
-0x81e8f4	VC30F_ReadMode8Samples	src/drivers/ppg.c	name	166
-0x81e9a4	VC30F_ApplyFactoryMode8	src/drivers/ppg.c	name	24
-0x81e9c0	VC30F_MeasureOscillatorRate	src/drivers/ppg.c	name	162
-0x81ea70	VC30F_ReadChipId	src/drivers/ppg.c	name	26
-0x81ea8a	VC30F_IsWorn	src/drivers/ppg.c	name	18
-0x81ea9c	FUN_0081ea9c	src/unsorted/unsorted.c	callers and callees don't agree on a topic	102
-0x81eb08	VC30F_ApplyPpgConfig	src/drivers/ppg.c	name	40
-0x81eb34	VC30F_ProcessSampleBatch	src/drivers/ppg.c	name	68
-0x81eddc	VC30F_ResetSensor	src/drivers/ppg.c	name	8
-0x81ede4	FUN_0081ede4	src/health/measurement.c	guess: 2 of 3 callees	52
-0x81ee1c	Reset_Handler	src/system/system.c	name	8
-0x81ee2c	SYS_ApplicationEntryInit	src/system/system.c	name	70
-0x81f8b6	FUN_0081f8b6	src/unsorted/unsorted.c	callers and callees don't agree on a topic	14
+0x101ea4	HardFault_Handler	src/vendor/bluex_sdk/system.c	address	2
+0x101ea8	ble_extwkupdsb_setf	src/vendor/bluex_sdk/ble_stack.c	address	16
+0x101ebc	bx_lld_wakeup_time_set	src/vendor/bluex_sdk/ble_stack.c	address	64
+0x101f04	lld_sleep_enter	src/vendor/bluex_sdk/ble_stack.c	address	54
+0x101f44	lld_sleep_init	src/vendor/bluex_sdk/ble_stack.c	address	92
+0x101fac	rwip_assert_c	src/vendor/bluex_sdk/system.c	address	10
+0x101fb8	ble_schedule	src/vendor/bluex_sdk/ble_stack.c	address	46
+0x102024	rwip_prevent_sleep_set	src/vendor/bluex_sdk/ble_stack.c	address	22
+0x10203a	rwip_wakeup	src/vendor/bluex_sdk/ble_stack.c	address	20
+0x10204e	rwip_prevent_sleep_clear	src/vendor/bluex_sdk/ble_stack.c	address	22
+0x102064	rwip_wakeup_end	src/vendor/bluex_sdk/ble_stack.c	address	42
+0x10208e	rwip_sleep_lpcycles_2_us	src/vendor/bluex_sdk/ble_stack.c	address	32
+0x1020c0	lld_sleep_wakeup	src/vendor/bluex_sdk/ble_stack.c	address	22
+0x1020d6	lld_sleep_wakeup_end	src/vendor/bluex_sdk/ble_stack.c	address	10
+0x1020e0	lld_sleep_compensate	src/vendor/bluex_sdk/ble_stack.c	address	82
+0x102148	BLE_MAC_IRQHandler	src/application/ble/ble.c	name	38
+0x10216e	ble_rxpwrup0_setf_0010216e	src/vendor/bluex_sdk/radio.c	address	20
+0x10218c	dmac_sys_stat	src/vendor/bluex_sdk/drivers.c	address	52
+0x1021c0	dmac_block_ts_config	src/vendor/bluex_sdk/drivers.c	address	46
+0x1021ee	dmac_stat_clean_if_all_transfer_done	src/vendor/bluex_sdk/drivers.c	address	64
+0x10222e	app_dmac_start	src/vendor/bluex_sdk/drivers.c	address	298
+0x102358	app_dmac_transfer_wait	src/vendor/bluex_sdk/drivers.c	address	150
+0x1023ee	dmac_ch_free	src/vendor/bluex_sdk/drivers.c	address	24
+0x102414	app_dmac_start_wrapper	src/vendor/bluex_sdk/drivers.c	address	14
+0x102422	app_dmac_transfer_wait_wrapper	src/vendor/bluex_sdk/drivers.c	address	12
+0x102434	app_gpio_port_dir_write	src/vendor/bluex_sdk/drivers.c	address	18
+0x102446	app_gpio_port_dir_read	src/vendor/bluex_sdk/drivers.c	address	6
+0x10244c	app_gpio_port_out_read	src/vendor/bluex_sdk/drivers.c	address	6
+0x102452	app_gpio_port_out_write	src/vendor/bluex_sdk/drivers.c	address	18
+0x102466	qspi_pin_cfg	src/vendor/bluex_sdk/flash.c	address	10
+0x1024b2	qspi_std_byte_write_dma_start	src/vendor/bluex_sdk/flash.c	address	114
+0x102524	app_qspi_init	src/vendor/bluex_sdk/flash.c	address	150
+0x1025ba	app_qspi_uninit	src/vendor/bluex_sdk/flash.c	address	28
+0x1025d6	app_qspi_std_write	src/vendor/bluex_sdk/flash.c	address	72
+0x10261e	app_qspi_4wire_write	src/vendor/bluex_sdk/flash.c	address	186
+0x1026d8	app_qspi_4wire_write_ex	src/vendor/bluex_sdk/flash.c	address	194
+0x10279a	app_qspi_std_write_no_dma	src/vendor/bluex_sdk/flash.c	address	94
+0x1027f8	app_qspi_flash_program	src/vendor/bluex_sdk/flash.c	address	90
+0x102868	app_qspi_flash_program_with_4byte_addr	src/vendor/bluex_sdk/flash.c	address	94
+0x1028c6	app_qspi_std_read	src/vendor/bluex_sdk/flash.c	address	190
+0x102984	app_qspi_multi_read_32bits	src/vendor/bluex_sdk/flash.c	address	280
+0x102a9c	app_qspi_multi_read_32bits_with_4byte_addr	src/vendor/bluex_sdk/flash.c	address	270
+0x102baa	app_qspi_config_for_cache	src/vendor/bluex_sdk/flash.c	address	84
+0x102bfe	app_qspi_dr_reg_addr_for_cache	src/vendor/bluex_sdk/flash.c	address	6
+0x102c04	app_qspi_multi_read_cmd_get	src/vendor/bluex_sdk/flash.c	address	4
+0x102c08	app_qspi_disable_for_cache	src/vendor/bluex_sdk/flash.c	address	36
+0x102c2c	qspi_std_byte_write_dma_config	src/vendor/bluex_sdk/flash.c	address	22
+0x102c50	app_qspi_param_init_wrapper	src/vendor/bluex_sdk/flash.c	address	46
+0x102c7e	app_qspi_init_wrapper	src/vendor/bluex_sdk/flash.c	address	10
+0x102c88	app_qspi_std_write_wrapper	src/vendor/bluex_sdk/flash.c	address	16
+0x102c98	app_qspi_4wire_write_wrapper	src/vendor/bluex_sdk/flash.c	address	16
+0x102ca8	app_qspi_4wire_write_ex_wrapper	src/vendor/bluex_sdk/flash.c	address	20
+0x102cbc	app_qspi_std_write_no_dma_wrapper	src/vendor/bluex_sdk/flash.c	address	16
+0x102ccc	app_qspi_flash_program_wrapper	src/vendor/bluex_sdk/flash.c	address	20
+0x102ce0	app_qspi_flash_program_wrapper_with_4byte_addr	src/vendor/bluex_sdk/flash.c	address	20
+0x102cf4	app_qspi_std_read_wrapper	src/vendor/bluex_sdk/flash.c	address	20
+0x102d08	app_qspi_multi_read_32bits_wrapper	src/vendor/bluex_sdk/flash.c	address	18
+0x102d1a	app_qspi_multi_read_32bits_wrapper_with_4byte_addr	src/vendor/bluex_sdk/flash.c	address	18
+0x102d2c	app_qspi_config_for_cache_wrapper	src/vendor/bluex_sdk/flash.c	address	14
+0x102d3a	app_qspi_multi_read_cmd_get_wrapper	src/vendor/bluex_sdk/flash.c	address	10
+0x102d44	app_qspi_dr_reg_addr_for_cache_wrapper	src/vendor/bluex_sdk/flash.c	address	10
+0x102d4e	app_qspi_disable_for_cache_wrapper	src/vendor/bluex_sdk/flash.c	address	10
+0x102d64	cache_enable	src/vendor/bluex_sdk/system.c	address	14
+0x102d72	cache_config	src/vendor/bluex_sdk/system.c	address	10
+0x102d7c	mpu_enable_for_xip_region	src/vendor/bluex_sdk/system.c	address	26
+0x102d96	cache_disable	src/vendor/bluex_sdk/system.c	address	12
+0x102da2	cache_restart	src/vendor/bluex_sdk/system.c	address	28
+0x102dcc	ble_clk_gate_clr_all_clk	src/vendor/bluex_sdk/system.c	address	72
+0x102e14	ble_clk_gate_awo	src/vendor/bluex_sdk/system.c	address	50
+0x102e46	ble_clk_gate_cpu_g1	src/vendor/bluex_sdk/system.c	address	50
+0x102e8c	flash_operation_wait	src/vendor/bluex_sdk/flash.c	address	52
+0x102ec0	flash_program_operation_start	src/vendor/bluex_sdk/flash.c	address	40
+0x102ee8	flash_program_operation_start_with_4byte_addr	src/vendor/bluex_sdk/flash.c	address	40
+0x102f10	flash_erase_operation_start	src/vendor/bluex_sdk/flash.c	address	62
+0x102f4e	flash_erase_operation_start_with_4byte_addr	src/vendor/bluex_sdk/flash.c	address	64
+0x102f8e	flash_multi_read_32bits_operation_start	src/vendor/bluex_sdk/flash.c	address	10
+0x102f98	flash_multi_read_32bits_operation_start_with_4byte_addr	src/vendor/bluex_sdk/flash.c	address	8
+0x102fa0	flash_read_operation_start	src/vendor/bluex_sdk/flash.c	address	8
+0x102fb0	flash_write_no_dma_operation_start	src/vendor/bluex_sdk/flash.c	address	8
+0x102fb8	flash_write_status_reg_start	src/vendor/bluex_sdk/flash.c	address	66
+0x102ffa	flash_write_enable	src/vendor/bluex_sdk/flash.c	address	18
+0x103022	flash_cache_flush_all	src/vendor/bluex_sdk/flash.c	address	16
+0x103032	flash_cache_config	src/vendor/bluex_sdk/flash.c	address	46
+0x103060	flash_cache_enable	src/vendor/bluex_sdk/flash.c	address	50
+0x103092	flash_cache_disable	src/vendor/bluex_sdk/flash.c	address	26
+0x1030b4	flash_program_operation	src/vendor/bluex_sdk/flash.c	address	118
+0x10312a	flash_program_operation_with_4byte_addr	src/vendor/bluex_sdk/flash.c	address	116
+0x10319e	flash_erase_operation	src/vendor/bluex_sdk/flash.c	address	36
+0x1031c2	flash_erase_operation_with_4byte_addr	src/vendor/bluex_sdk/flash.c	address	36
+0x1031e6	flash_read_operation	src/vendor/bluex_sdk/flash.c	address	40
+0x10320e	flash_multi_read_32bits_operation	src/vendor/bluex_sdk/flash.c	address	36
+0x103232	flash_multi_read_32bits_operation_with_4byte_addr	src/vendor/bluex_sdk/flash.c	address	36
+0x103256	flash_write_status_reg_operation	src/vendor/bluex_sdk/flash.c	address	36
+0x103280	flash_multi_read_0_16M	src/vendor/bluex_sdk/flash.c	address	158
+0x10331e	flash_multi_read_32_256M	src/vendor/bluex_sdk/flash.c	address	156
+0x1033ba	flash_multi_read	src/vendor/bluex_sdk/flash.c	address	18
+0x1033cc	flash_wakeup	src/vendor/bluex_sdk/flash.c	address	18
+0x1033de	flash_deep_power_down	src/vendor/bluex_sdk/flash.c	address	18
+0x1033f0	XMC_flash_enter_OTP_mode	src/vendor/bluex_sdk/flash.c	address	30
+0x10340e	XMC_flash_exit_OTP_mode	src/vendor/bluex_sdk/flash.c	address	30
+0x103430	io_write_all	src/vendor/bluex_sdk/drivers.c	address	12
+0x10343c	io_out_read_all	src/vendor/bluex_sdk/drivers.c	address	10
+0x103446	io_dir_read_all	src/vendor/bluex_sdk/drivers.c	address	10
+0x103450	io_dir_write_all_noie	src/vendor/bluex_sdk/drivers.c	address	12
+0x103460	periph_lock	src/vendor/bluex_sdk/drivers.c	address	28
+0x10347c	periph_unlock	src/vendor/bluex_sdk/drivers.c	address	30
+0x10349a	periph_lock_state_get	src/vendor/bluex_sdk/drivers.c	address	4
+0x1034a0	pshare_reset_to_gpio	src/vendor/bluex_sdk/drivers.c	address	14
+0x1034b4	get_rc32k_calib_val	src/vendor/bluex_sdk/drivers.c	address	6
+0x1034c0	reg_set_xtal_current	src/vendor/bluex_sdk/radio.c	address	64
+0x103500	reg_set_xtal_current_startup	src/vendor/bluex_sdk/radio.c	address	10
+0x10350a	reg_pll_enable	src/vendor/bluex_sdk/radio.c	address	50
+0x103540	srst_cpu	src/vendor/bluex_sdk/system.c	address	10
+0x103550	ble_lp_intr_clr	src/vendor/bluex_sdk/system.c	address	8
+0x103558	ble_lp_irq_enable	src/vendor/bluex_sdk/system.c	address	12
+0x103564	ble_lp_irq_disable	src/vendor/bluex_sdk/system.c	address	12
+0x103570	sleep_prepare_and_check	src/vendor/bluex_sdk/system.c	address	104
+0x1035d8	sleep_check	src/vendor/bluex_sdk/system.c	address	70
+0x10361e	ble_soft_wakeup	src/vendor/bluex_sdk/system.c	address	36
+0x103642	enable_32m_rc	src/vendor/bluex_sdk/system.c	address	30
+0x103660	system_recovery	src/vendor/bluex_sdk/system.c	address	32
+0x103680	switch_to_32m_xtal	src/vendor/bluex_sdk/system.c	address	36
+0x1036a4	BLE_LP_IRQHandler	src/vendor/bluex_sdk/system.c	address	36
+0x1036e4	time_after	src/vendor/bluex_sdk/system.c	address	14
+0x1036f2	wait_rtc_until	src/vendor/bluex_sdk/system.c	address	20
+0x103706	pre_deepsleep_processing_mp_00103706	src/vendor/bluex_sdk/system.c	address	196
+0x1037ca	get_real_rtc	src/vendor/bluex_sdk/system.c	address	12
+0x1037d6	pre_deepsleep_processing_mp_001037d6	src/vendor/bluex_sdk/system.c	address	2
+0x1037d8	flash_recovery	src/vendor/bluex_sdk/flash.c	address	20
+0x1037ec	post_deepsleep_processing_mp	src/vendor/bluex_sdk/system.c	address	132
+0x103870	sync_with_ble_sleep	src/vendor/bluex_sdk/ble_stack.c	address	46
+0x1038bc	sysctrl_pwr_pwm_2_sleep_en_get	src/vendor/bluex_sdk/system.c	address	6
+0x1038c2	sysctrl_io_config_mask	src/vendor/bluex_sdk/system.c	address	96
+0x103922	sysctrl_io_config	src/vendor/bluex_sdk/system.c	address	8
+0x103938	sysctrl_close_32m_rc	src/vendor/bluex_sdk/system.c	address	24
+0x10395c	lld_evt_schedule_scan_patch	src/vendor/bluex_sdk/ble_stack.c	address	68
+0x1039ac	lld_evt_slave_instant_evt_patch	src/vendor/bluex_sdk/ble_stack.c	address	64
+0x1039ec	slave_event_count_just_before_instant_c	src/vendor/bluex_sdk/ble_stack.c	address	24
+0x103a0c	finetimecnt_recalculate	src/vendor/bluex_sdk/ble_stack.c	address	22
+0x103a28	SLAVE_EVT_COUNT_JUST_BEFORE_INSTANT	src/vendor/bluex_sdk/ble_stack.c	address	8
+0x103a30	SLAVE_FINETIMECNT_PATCH	src/vendor/bluex_sdk/ble_stack.c	address	12
+0x103a40	rwip_assert_asm	src/vendor/bluex_sdk/system.c	address	10
+0x103a4c	bx_delay_asm	src/vendor/bluex_sdk/system.c	address	8
+0x103a54	hardfault_env_save	src/vendor/bluex_sdk/system.c	address	20
+0x807250	SYS_ScatterLoadAndEnterMain	src/vendor/arm_runtime/runtime.c	address	8
+0x807258	SYS_JumpToMain	src/application/system/tasks.c	address	4
+0x807268	LLD_PDU_TX_FLUSH_LIST_PATCH	src/vendor/bluex_sdk/ble_stack.c	address	12
+0x807278	SMPC_CONSTRUCT_ID_ADDR_TYPE_PATCH	src/vendor/bluex_sdk/ble_stack.c	address	10
+0x807284	LLC_VERSION_PATCH	src/vendor/bluex_sdk/ble_stack.c	address	6
+0x80728c	SPO2_ClearFilterState	src/vendor/vcare/ppg_library.c	address	94
+0x8072ea	SPO2_ResetAlgorithmState	src/vendor/vcare/ppg_library.c	address	26
+0x807304	VCARE_ComputeSpo2Sample	src/vendor/vcare/ppg_library.c	address	782
+0x807650	SPO2_ClearBufferState1	src/vendor/vcare/ppg_library.c	address	20
+0x807664	VCARE_HighPassFilterChannelA	src/vendor/vcare/ppg_library.c	address	112
+0x8076e0	SPO2_ClearBufferState2	src/vendor/vcare/ppg_library.c	address	20
+0x8076f4	VCARE_HighPassFilterChannelB	src/vendor/vcare/ppg_library.c	address	112
+0x807770	SPO2_ClearBufferState3	src/vendor/vcare/ppg_library.c	address	42
+0x80779a	VCARE_EvaluateSpo2Sample	src/vendor/vcare/ppg_library.c	address	574
+0x8079f8	SPO2_ClearResultState	src/vendor/vcare/ppg_library.c	address	32
+0x807a18	SPO2_ComputeSpectralPeakRms	src/vendor/vcare/ppg_library.c	address	196
+0x807ae4	MATH_AverageInt10	src/vendor/vcare/ppg_library.c	address	28
+0x807b00	MATH_MultiplyIntArrays	src/vendor/vcare/ppg_library.c	address	22
+0x807b1a	MATH_ComputeBinMagnitudes	src/vendor/vcare/ppg_library.c	address	136
+0x807ba8	SPO2_HasAmplitudeOutliers	src/vendor/vcare/ppg_library.c	address	188
+0x807c64	SPO2_IsEnvelopeUnstable	src/vendor/vcare/ppg_library.c	address	140
+0x807cf4	SPO2_ComputePeakEnergyRatio	src/vendor/vcare/ppg_library.c	address	152
+0x807d8c	MATH_ComputeRmsOfSamples	src/vendor/vcare/ppg_library.c	address	124
+0x807e08	SPO2_CollectPeakBins	src/vendor/vcare/ppg_library.c	address	750
+0x8080f6	MATH_SqrtU32	src/vendor/vcare/ppg_library.c	address	40
+0x80811e	MATH_QuickSortArray	src/vendor/arm_runtime/runtime.c	address	162
+0x8081c0	LIBC_Mktime	src/vendor/arm_runtime/runtime.c	name	124
+0x80824c	SYS_StrLen	src/vendor/arm_runtime/runtime.c	address	14
+0x80825a	MATH_ReadUint32LE	src/vendor/arm_runtime/runtime.c	name	20
+0x80826e	MATH_MultiplyFloat	src/vendor/arm_runtime/runtime.c	name	122
+0x8082e8	MATH_DivideFloat	src/vendor/arm_runtime/runtime.c	name	124
+0x808364	MATH_ScaleFloatByPowerOfTwo	src/vendor/arm_runtime/runtime.c	name	24
+0x80837c	MATH_AddDouble	src/vendor/arm_runtime/runtime.c	name	328
+0x8084c6	MATH_SubtractDouble	src/vendor/arm_runtime/runtime.c	name	12
+0x8084e4	MATH_MultiplyDouble	src/vendor/arm_runtime/runtime.c	name	202
+0x8085b4	MATH_DivideDouble	src/vendor/arm_runtime/runtime.c	address	234
+0x8086a4	MATH_ScaleDoubleByPowerOfTwo	src/vendor/arm_runtime/runtime.c	name	44
+0x8086d0	RUNTIME_ConvertIntToFloat	src/vendor/arm_runtime/runtime.c	name	22
+0x8086e6	MATH_ConvertUintToFloat	src/vendor/arm_runtime/runtime.c	name	14
+0x8086f4	MATH_IntToDouble	src/vendor/arm_runtime/runtime.c	name	34
+0x80871c	MATH_UintToDouble	src/vendor/arm_runtime/runtime.c	name	24
+0x808738	MATH_FloatToInt	src/vendor/arm_runtime/runtime.c	name	50
+0x80876a	MATH_ConvertFloatToUint	src/vendor/arm_runtime/runtime.c	name	40
+0x808794	MATH_DoubleToInt	src/vendor/arm_runtime/runtime.c	name	62
+0x8087dc	MATH_DoubleToUint	src/vendor/arm_runtime/runtime.c	name	50
+0x808818	MATH_CompareDouble	src/vendor/arm_runtime/runtime.c	name	38
+0x808840	MATH_CompareFloatReversed	src/vendor/arm_runtime/runtime.c	name	20
+0x808854	MATH_CompareFloat	src/vendor/arm_runtime/runtime.c	name	20
+0x808868	MATH_ShiftRightSigned64	src/vendor/arm_runtime/runtime.c	name	38
+0x808890	LIBC_Localtime	src/vendor/arm_runtime/runtime.c	name	10
+0x8088a0	LIBC_SecondsToTm	src/vendor/arm_runtime/runtime.c	address	104
+0x808914	MATH_RoundFloat	src/vendor/arm_runtime/runtime.c	name	16
+0x808924	MATH_NormalizeAndPackFloat	src/vendor/arm_runtime/runtime.c	name	114
+0x808996	MATH_RoundSignificand	src/vendor/arm_runtime/runtime.c	name	26
+0x8089b0	MATH_NormalizeAndPackDouble	src/vendor/arm_runtime/runtime.c	name	164
+0x808a54	MATH_SqrtDouble	src/vendor/arm_runtime/runtime.c	name	162
+0x808af8	SYS_ScatterLoad	src/vendor/arm_runtime/runtime.c	address	36
+0x808b1c	Default_Handler	src/application/system/system.c	name	2
+0x808b20	QRING_HandleButtonCommand	src/application/protocol/qring.c	name	56
+0x808b5c	MEAS_TickManualMeasurement	src/application/health/measurement.c	name	426
+0x808d0c	MEAS_ReportRealtimeHeartRate	src/application/health/measurement.c	name	524
+0x808f1c	SYS_PrepareForShutdown	src/application/system/system.c	name	24
+0x808f38	MEAS_OnManualMeasurementTimer	src/application/health/measurement.c	name	28
+0x808f58	HR_ResetAlgorithmState	src/vendor/vcare/ppg_library.c	address	222
+0x80904c	VCARE_FeedHeartRateSample	src/vendor/vcare/ppg_library.c	name	180
+0x809100	VCARE_ProcessHeartRateWindow	src/vendor/vcare/ppg_library.c	name	2500
+0x809b18	VCARE_GetHeartRateResult	src/vendor/vcare/ppg_library.c	name	40
+0x809b44	QRING_IgnoreCommand09	src/application/protocol/qring.c	name	2
+0x809b46	MATH_AverageUshortSamples	src/vendor/bluex_sdk/drivers.c	address	32
+0x809b66	TIME_BcdToBinary	src/application/system/time.c	name	30
+0x809b84	TIME_BinaryToBcd	src/application/system/time.c	name	30
+0x809ba2	QRING_SendButtonEvent	src/application/protocol/qring.c	name	40
+0x809bca	QRING_SendNotification	src/application/protocol/qring.c	name	128
+0x809c4a	QRING_HandleDailySummary	src/application/protocol/qring.c	name	308
+0x809d80	QRING_HandleSetDateTime	src/application/protocol/qring.c	name	302
+0x809eb4	QRING_HandlePhoneName	src/application/protocol/qring.c	name	62
+0x809efc	QRING_HandleBatteryCommand	src/application/protocol/qring.c	name	60
+0x809f38	QRING_HandleFindDevice	src/application/protocol/qring.c	name	76
+0x809f90	DMAC_IRQHandler	src/vendor/bluex_sdk/drivers.c	name	12
+0x809fa0	TIME_ComputeDateDaysAgo	src/application/system/time.c	name	26
+0x809fc0	TIME_IsLeapYear	src/application/system/time.c	name	40
+0x809fe8	TIME_DaysInMonth	src/application/system/time.c	name	50
+0x80a01c	TIME_SecondsToPackedDateTime	src/application/system/time.c	name	128
+0x80a0a0	TIME_GetNowAsDateTime	src/application/system/time.c	name	18
+0x80a0b4	TIME_DateTimeToSeconds	src/application/system/time.c	name	54
+0x80a0f0	ECC_IRQHandler	src/vendor/bluex_sdk/drivers.c	name	12
+0x80a100	EXT_INTR_IRQHandler	src/vendor/bluex_sdk/drivers.c	name	72
+0x80a154	GPIO_IRQHandler	src/vendor/bluex_sdk/drivers.c	name	64
+0x80a19c	STK8321_SetSlowSampling	src/application/drivers/accelerometer.c	name	48
+0x80a1d0	ACCEL_RequestWakeUpConfig	src/application/drivers/accelerometer.c	name	8
+0x80a1dc	STK8321_SetLowPowerMode	src/application/drivers/accelerometer.c	name	48
+0x80a210	HRV_ClearRrAccumulators	src/application/health/hrv.c	name	28
+0x80a230	HRV_FilterPpgSample	src/application/health/hrv.c	name	166
+0x80a2e8	HRV_ComputeIntervalDeviation	src/application/health/hrv.c	name	216
+0x80a3c4	HRV_ResetStatistics	src/application/health/hrv.c	name	14
+0x80a3d8	HRV_ClearBeatState	src/application/health/hrv.c	name	12
+0x80a3e8	HRV_GateBeatInterval	src/application/health/hrv.c	name	76
+0x80a438	HRV_ResetRrWindows	src/application/health/hrv.c	name	16
+0x80a448	HRV_ComputeBeatInterval	src/application/health/hrv.c	name	40
+0x80a470	HRV_ResetRrState	src/application/health/hrv.c	name	24
+0x80a490	HRV_DetectBeatInterval	src/application/health/hrv.c	name	114
+0x80a50c	HRV_ProcessPpgSample	src/application/health/hrv.c	name	392
+0x80a6a0	MATH_ComputeIntegerSquareRoot	src/application/health/hrv.c	address	40
+0x80a6c8	HRV_ResetMeasurementBuffers	src/application/health/hrv.c	name	32
+0x80a6f0	HRV_ClearResults	src/application/health/hrv.c	name	22
+0x80a70c	MATH_FilterVectorAndComputeMagnitude	src/application/health/hrv.c	address	132
+0x80a790	QRING_HandlePowerOffCommand	src/application/protocol/qring.c	name	28
+0x80a7ac	QRING_HandleStopMeasurement	src/application/protocol/qring.c	name	130
+0x80a834	QRING_HandleManualMeasurement	src/application/protocol/qring.c	name	232
+0x80a924	IIC0_IRQHandler	src/vendor/bluex_sdk/drivers.c	name	10
+0x80a934	IIC1_IRQHandler	src/vendor/bluex_sdk/drivers.c	name	10
+0x80a944	QRING_HandleDisplayPreference	src/application/protocol/qring.c	name	74
+0x80a990	NVIC_ClearPendingIRQ	src/vendor/bluex_sdk/system.c	address	14
+0x80a9a4	NVIC_EnableIRQ	src/vendor/bluex_sdk/system.c	address	14
+0x80a9b8	NVIC_SetPriority	src/vendor/bluex_sdk/system.c	address	60
+0x80a9fc	QRING_IgnoreCommand06	src/application/protocol/qring.c	name	2
+0x80aa00	STATE_LoadAtBoot	src/application/storage/settings.c	name	114
+0x80aa88	QRING_HandleWriteRequest	src/application/protocol/qring.c	name	12
+0x80aa94	QRING_SendPacket	src/application/protocol/qring.c	name	8
+0x80aa9c	TIME_GetCurrentSeconds	src/application/system/time.c	name	10
+0x80aaac	TIME_InitializeClock	src/application/system/time.c	name	142
+0x80ab58	TIME_SetCurrentSeconds	src/application/system/time.c	name	68
+0x80abac	STATE_GetFactoryStatusByte	src/application/storage/settings.c	name	16
+0x80abc0	STATE_GetFactoryMode	src/application/storage/settings.c	name	16
+0x80abd4	STK8321_ConfigureFifoMode	src/application/drivers/accelerometer.c	name	28
+0x80abf0	HRV_ResetState	src/application/health/hrv.c	name	34
+0x80ac20	FLASH_ReadUniqueId	src/application/storage/flash.c	name	34
+0x80ac4c	SYS_DebugPrintf	src/vendor/arm_runtime/runtime.c	address	24
+0x80ac6c	SYS_Sprintf	src/vendor/arm_runtime/runtime.c	address	36
+0x80ac94	MATH_CountLeadingZeros	src/vendor/arm_runtime/runtime.c	name	46
+0x80acc2	TIME_ConvertSecondsToDateTime	src/application/system/time.c	name	56
+0x80acfa	__lzo_init_v2	src/vendor/minilzo/minilzo.c	address	170
+0x80ada4	__scatterload_copy_0080ada4	src/vendor/arm_runtime/runtime.c	address	2
+0x80adac	__scatterload_copy_0080adac	src/vendor/arm_runtime/runtime.c	address	12
+0x80adc4	LIBC_SetErrno	src/vendor/arm_runtime/runtime.c	name	6
+0x80add0	TIME_ConvertDateTimeToSeconds	src/application/system/time.c	name	42
+0x80adfa	QRING_SendHourlyMeasurementRecords	src/application/protocol/qring.c	name	46
+0x80ae28	HRV_SendSelectedDayValues	src/application/health/hrv.c	name	64
+0x80ae68	STRESS_SendHistoryPayload	src/application/health/stress.c	name	64
+0x80aea8	ACT_GetStrideScalePercent	src/application/health/activity.c	name	38
+0x80aedc	TIME_DateToDaysSince2000	src/application/system/time.c	name	124
+0x80af58	_lzo_config_check	src/vendor/minilzo/minilzo.c	address	354
+0x80b0c4	TIME_SecondsInMonth	src/application/system/time.c	name	30
+0x80b0e8	SYS_FormatString	src/vendor/arm_runtime/runtime.c	address	1020
+0x80b510	SYS_EmitSpacePadding	src/vendor/arm_runtime/runtime.c	address	32
+0x80b530	SYS_EmitFieldPadding	src/vendor/arm_runtime/runtime.c	address	44
+0x80b55c	SLEEP_SaveCurrentDayRecord	src/application/health/sleep.c	name	34
+0x80b588	SLEEP_ValidateSessionBuild	src/application/health/sleep.c	name	40
+0x80b5b4	ACT_CommitTodayTotals	src/application/health/activity.c	name	48
+0x80b5e8	ACT_AccumulateHourlyTotals	src/application/health/activity.c	name	54
+0x80b624	LIBC_StoreFormattedChar	src/vendor/arm_runtime/runtime.c	address	10
+0x80b630	ACT_UpdateDistanceAndCalories	src/application/health/activity.c	name	16
+0x80b6e0	LOG_BlankRecordTail	src/application/storage/logs.c	name	60
+0x80b720	LOG_FindOrAllocateDayRecord	src/application/storage/logs.c	name	244
+0x80b818	TIME_GetSecondsInYear	src/application/system/time.c	name	18
+0x80b834	ACCEL_DetectAndConfigure	src/application/drivers/accelerometer.c	name	62
+0x80b87c	ADC_HookUnused0	src/vendor/bluex_sdk/drivers.c	name	2
+0x80b87e	ADC_HookUnused1	src/vendor/bluex_sdk/drivers.c	name	2
+0x80b880	adc_comparator	src/vendor/bluex_sdk/drivers.c	address	18
+0x80b892	bxd_adc_comparator	src/vendor/bluex_sdk/drivers.c	address	18
+0x80b8a4	ADC_HookUnused2	src/vendor/bluex_sdk/drivers.c	name	2
+0x80b8a6	ADC_HookUnused3	src/vendor/bluex_sdk/drivers.c	name	2
+0x80b8a8	ADC_HookUnused4	src/vendor/bluex_sdk/drivers.c	name	2
+0x80b8aa	adc_sys_adjust_bat	src/vendor/bluex_sdk/radio.c	address	16
+0x80b8bc	ADC_UpdateDriverRegistration	src/vendor/bluex_sdk/drivers.c	name	52
+0x80b8f8	HR_RunVcareAlgorithm	src/application/health/heart_rate.c	name	260
+0x80ba00	SPO2_RunVcareAlgorithm	src/application/health/spo2.c	name	92
+0x80ba5c	app_adc_battery	src/vendor/bluex_sdk/drivers.c	address	122
+0x80baf0	app_adc_battery_raw	src/vendor/bluex_sdk/drivers.c	address	44
+0x80bb24	ADC_ReadAverage	src/vendor/bluex_sdk/drivers.c	name	102
+0x80bb94	ADC_OpenDriver	src/vendor/bluex_sdk/drivers.c	name	92
+0x80bbf4	ADC_ConvertChannel	src/vendor/bluex_sdk/drivers.c	name	96
+0x80bc58	ADC_SetSampleRate	src/vendor/bluex_sdk/drivers.c	name	62
+0x80bca8	app_adc_tempSensor	src/vendor/bluex_sdk/drivers.c	address	150
+0x80bd60	ADC_Deinitialize	src/vendor/bluex_sdk/drivers.c	name	46
+0x80bd94	ADC_SelectTrimCode	src/vendor/bluex_sdk/drivers.c	name	224
+0x80be8c	appm_add_svc	src/application/ble/ble.c	address	30
+0x80beb4	appm_init	src/application/ble/ble.c	address	32
+0x80bedc	app_bxotas_config	src/vendor/bluex_sdk/ota.c	address	26
+0x80bef8	app_bxotas_finish_ind_handler	src/vendor/bluex_sdk/ota.c	address	18
+0x80bf14	app_bxotas_init	src/vendor/bluex_sdk/ota.c	address	2
+0x80bf18	app_bxotas_start_req_ind_handler	src/vendor/bluex_sdk/ota.c	address	22
+0x80bf34	V2_ValidateRequestFrame	src/application/protocol/v2.c	name	108
+0x80bfa4	QRING_HandleAutoHeartRatePref	src/application/protocol/qring.c	name	128
+0x80c028	QRING_HandleCommand10	src/application/protocol/qring.c	name	26
+0x80c042	QRING_HandleCommand0D	src/application/protocol/qring.c	name	12
+0x80c04e	QRING_HandleCommand0C	src/application/protocol/qring.c	name	52
+0x80c082	QRING_HandleCommand0E	src/application/protocol/qring.c	name	18
+0x80c094	QRING_HandleResetCommand31	src/application/protocol/qring.c	name	70
+0x80c0da	QRING_HandleDebugMemoryRead	src/application/protocol/qring.c	name	68
+0x80c11e	QRING_HandleDebugMemoryWrite	src/application/protocol/qring.c	name	54
+0x80c154	QRING_HandleFactoryReset	src/application/protocol/qring.c	name	36
+0x80c17c	QRING_HandleAutoHrvPref	src/application/protocol/qring.c	name	82
+0x80c1d0	QRING_HandleTimestampedLog	src/application/protocol/qring.c	name	232
+0x80c2bc	QRING_SendErrorReply	src/application/protocol/qring.c	name	36
+0x80c2e0	QRING_HandleCommand3C	src/application/protocol/qring.c	name	50
+0x80c312	QRING_HandleAutoStressPref	src/application/protocol/qring.c	name	82
+0x80c364	QRING_HandleRealtimeHeartRate	src/application/protocol/qring.c	name	78
+0x80c3c0	QRING_HandleSyncHeartRate	src/application/protocol/qring.c	name	210
+0x80c492	HRV_SendDayHistory	src/application/health/hrv.c	name	14
+0x80c4a0	QRING_HandleSyncStress	src/application/protocol/qring.c	name	14
+0x80c4ae	QRING_SendShortAck	src/application/protocol/qring.c	name	34
+0x80c4d0	QRING_SendMultiPacketReply	src/application/protocol/qring.c	name	80
+0x80c520	QRING_SendShortReply	src/application/protocol/qring.c	name	30
+0x80c53e	QRING_HandleAutoSpo2Pref	src/application/protocol/qring.c	name	74
+0x80c588	QRING_HandleStoredStrings	src/application/protocol/qring.c	name	252
+0x80c688	QRING_HandleCommand12	src/application/protocol/qring.c	name	40
+0x80c6b0	QRING_HandleUnreachableResetMarkerSet	src/application/protocol/qring.c	name	62
+0x80c6ee	QRING_HandleGoals	src/application/protocol/qring.c	name	210
+0x80c7c0	QRING_IgnoreCommand19	src/application/protocol/qring.c	name	2
+0x80c7c2	QRING_IgnoreCommand1A	src/application/protocol/qring.c	name	2
+0x80c7c4	QRING_HandleWriteCalibration	src/application/protocol/qring.c	name	114
+0x80c838	app_dis_add_dis	src/application/ble/ble.c	address	42
+0x80c86c	app_dis_init	src/vendor/bluex_sdk/ble_stack.c	address	2
+0x80c870	app_dmac_init	src/vendor/bluex_sdk/drivers.c	address	84
+0x80c8d0	app_dmac_init_wrapper	src/vendor/bluex_sdk/drivers.c	address	10
+0x80c8e0	app_dmac_isr	src/vendor/bluex_sdk/drivers.c	address	68
+0x80c924	app_get_cur_bat	src/vendor/bluex_sdk/radio.c	address	20
+0x80c93c	BLE_GetEmptyDeviceName	src/application/ble/ble.c	name	4
+0x80c940	GPIO_InitPinInterrupts	src/vendor/bluex_sdk/drivers.c	name	54
+0x80c980	app_hwecc_calculate	src/vendor/bluex_sdk/drivers.c	address	42
+0x80c9ac	app_hwecc_calculate_wrapper	src/vendor/bluex_sdk/drivers.c	address	32
+0x80c9d0	app_hwecc_init	src/vendor/bluex_sdk/drivers.c	address	62
+0x80ca1c	app_hwecc_init_wrapper	src/vendor/bluex_sdk/drivers.c	address	10
+0x80ca2c	ECC_HandleCompletion	src/vendor/bluex_sdk/drivers.c	name	80
+0x80ca7c	IIC_WriteDataCommand	src/vendor/bluex_sdk/drivers.c	name	20
+0x80ca90	SYS_InitializeApplication	src/application/system/system.c	name	88
+0x80caf0	BLE_UnusedAdvertisingHook	src/application/ble/ble.c	name	2
+0x80caf4	BLE_StartFastAdvertising	src/application/ble/ble.c	address	94
+0x80cb60	BLE_InitializeServices	src/application/ble/ble.c	address	16
+0x80cb70	BLE_StartSlowAdvertising	src/application/ble/ble.c	address	80
+0x80cbc4	BLE_OnStartSlowAdvertising	src/application/ble/ble.c	name	8
+0x80cbcc	BLE_OnFastAdvertisingTimeout	src/application/ble/ble.c	name	30
+0x80cbf0	SPORT_OnLiveUpdateTimer	src/application/health/activity.c	name	28
+0x80cc14	app_rtc_init_wrapper	src/vendor/bluex_sdk/system.c	address	28
+0x80cc30	app_set_cur_bat	src/vendor/bluex_sdk/radio.c	address	20
+0x80cc48	app_set_dev_cfg	src/application/ble/ble.c	address	26
+0x80cc68	QRING_HandlePreferences	src/application/protocol/qring.c	name	118
+0x80ccde	QRING_SendCommand91Response	src/application/protocol/qring.c	name	40
+0x80cd08	QRING_SendCommand94Reply	src/application/protocol/qring.c	name	36
+0x80cd30	QRING_HandleCommand97	src/application/protocol/qring.c	name	2
+0x80cd34	QRING_HandleCommand96	src/application/protocol/qring.c	name	38
+0x80cd60	QRING_HandleCommand95	src/application/protocol/qring.c	name	38
+0x80cd8c	QRING_SendCommand9BReply	src/application/protocol/qring.c	name	48
+0x80cdbc	QRING_HandleCommand9A	src/application/protocol/qring.c	name	10
+0x80cdc6	QRING_HandleCommand99	src/application/protocol/qring.c	name	48
+0x80cdf6	QRING_HandleCommand98	src/application/protocol/qring.c	name	10
+0x80ce00	QRING_SendFirmwareVersion	src/application/protocol/qring.c	name	62
+0x80ce50	QRING_SendHardwareVersionReply	src/application/protocol/qring.c	name	52
+0x80ce90	QRING_HandleUnimplementedCommand	src/application/protocol/qring.c	name	2
+0x80ce92	QRING_SendCommand92Reply	src/application/protocol/qring.c	name	30
+0x80ceb0	QRING_HandleFactoryPowerOff	src/application/protocol/qring.c	name	50
+0x80cee4	QRING_HandleFactoryStatus	src/application/protocol/qring.c	name	140
+0x80cf78	QRING_HandleFactoryRawSensorTest	src/application/protocol/qring.c	name	326
+0x80d0d0	FACTORY_SendRawSensorReport	src/application/system/system.c	name	346
+0x80d234	QRING_HandleFactoryTest	src/application/protocol/qring.c	name	30
+0x80d254	TIME_RefreshClockCache	src/application/system/time.c	name	84
+0x80d2b4	BLE_AddV2Service	src/application/ble/ble.c	address	42
+0x80d2e4	BLE_AddV1Service	src/application/ble/ble.c	address	42
+0x80d314	BLE_InitializeColmiServices	src/application/ble/ble.c	name	2
+0x80d318	appm_get_handler	src/vendor/bluex_sdk/bxfs.c	address	56
+0x80d354	array_buf_alloc	src/vendor/bluex_sdk/bxfs.c	address	34
+0x80d376	array_buf_alloc_idx	src/vendor/bluex_sdk/bxfs.c	address	24
+0x80d38e	SYS_GetBlockPoolEntry	src/vendor/bluex_sdk/bxfs.c	address	22
+0x80d3a4	array_buf_has_element	src/vendor/bluex_sdk/bxfs.c	address	68
+0x80d3e8	array_buf_idx_get	src/vendor/bluex_sdk/bxfs.c	address	18
+0x80d3fa	SYS_ReleaseBlockPoolEntry	src/vendor/bluex_sdk/bxfs.c	address	46
+0x80d428	BLE_RegisterGattService	src/application/ble/ble.c	name	284
+0x80d544	attm_svc_create_db_128	src/vendor/bluex_sdk/ble_stack.c	address	284
+0x80d660	TIME_ConvertStoredTimestamp	src/application/system/time.c	name	16
+0x80d674	SYS_IsCharging	src/application/system/system.c	name	14
+0x80d682	BATT_GetBarIndex	src/application/drivers/battery.c	name	26
+0x80d69c	BLE_CancelAirOperation	src/application/ble/ble.c	name	16
+0x80d6b0	BLE_SendStartAdvertising	src/application/ble/ble.c	address	34
+0x80d6d8	BLE_SendCancelCommand	src/application/ble/ble.c	name	24
+0x80d6f4	SYS_EnablePeripheralClock	src/vendor/bluex_sdk/system.c	address	50
+0x80d730	QRING_RunDeferredCommands	src/application/protocol/qring.c	name	222
+0x80d814	QRING_RejectUnsupportedCommand	src/application/protocol/qring.c	name	10
+0x80d820	QRING_EnqueueDeferredCommand	src/application/protocol/qring.c	name	36
+0x80d848	BLE_SendDisconnectCmd	src/application/ble/ble.c	name	28
+0x80d868	BLE_OnParameterRequestTimeout	src/application/ble/ble.c	name	22
+0x80d884	BLE_StartInitialConnectionProfile	src/application/ble/ble.c	name	12
+0x80d894	BLE_ResetConnectionProfile	src/application/ble/ble.c	name	36
+0x80d8bc	BLE_InitConnectionProfiles	src/application/ble/ble.c	name	54
+0x80d904	BLE_SetConnectionProfile	src/application/ble/ble.c	name	172
+0x80d9c0	BLE_LeaveInitialConnectionProfile	src/application/ble/ble.c	name	20
+0x80d9d8	BLE_SelectParamsForPhoneName	src/application/ble/ble.c	name	136
+0x80da68	BLE_ApplyPendingConnectionProfile	src/application/ble/ble.c	name	32
+0x80da8c	BLE_EnterSlowConnectionProfile	src/application/ble/ble.c	name	12
+0x80da98	BLE_CancelParameterTimer	src/application/ble/ble.c	name	30
+0x80dabc	BLE_DisconnectLink	src/application/ble/ble.c	name	8
+0x80dac4	V2_SendReply	src/application/protocol/v2.c	name	220
+0x80dba4	BLE_RequestMtuExchange	src/application/ble/ble.c	address	36
+0x80dbd0	OTA_GetTransferProgressPercent	src/application/ble/ota.c	name	32
+0x80dbf4	BLE_GetMaxPacketSize	src/application/ble/ble.c	name	6
+0x80dc00	BLE_IsConnected	src/application/ble/ble.c	name	6
+0x80dc0c	ble_init	src/vendor/bluex_sdk/ble_stack.c	address	26
+0x80dc2c	ble_mdm_vco_deviation_cal_start_setf	src/vendor/bluex_sdk/radio.c	address	18
+0x80dc44	BLE_SetRadioCalibrationWord	src/vendor/bluex_sdk/radio.c	address	18
+0x80dc5c	BLE_SetRadioCalibrationWord2	src/vendor/bluex_sdk/radio.c	address	18
+0x80dc74	BLE_SetRadioCalibrationWord3	src/vendor/bluex_sdk/radio.c	address	18
+0x80dc8c	BLE_SetRadioCalibrationWord4	src/vendor/bluex_sdk/radio.c	address	18
+0x80dca4	BLE_SendV1Notification	src/application/ble/ble.c	name	16
+0x80dcb8	ble_rxpwrup0_setf_0080dcb8	src/vendor/bluex_sdk/radio.c	address	18
+0x80dcd0	ble_samp_getf	src/vendor/bluex_sdk/ble_stack.c	address	8
+0x80dcdc	V2_SendErrorFrame	src/application/protocol/v2.c	name	16
+0x80dcec	BLE_SendNotification	src/application/ble/ble.c	name	64
+0x80dd30	QRING_QueueTransmitPacket	src/application/protocol/qring.c	name	40
+0x80dd5c	BLE_FlushTransmitQueues	src/application/ble/ble.c	name	98
+0x80ddc8	BLE_ResetTransmitQueues	src/application/ble/ble.c	name	34
+0x80ddf8	ble_txpwrup0_setf	src/vendor/bluex_sdk/radio.c	address	14
+0x80de0c	SCHED_StoreHourlyMeasurementEntry	src/application/health/measurement.c	name	60
+0x80de50	SCHED_GetHourlyMeasurementSettings	src/application/health/measurement.c	name	56
+0x80de8c	LOG_BuildHourlyMeasurementRecords	src/application/storage/logs.c	name	296
+0x80dfc8	SCHED_ListHourlyMeasurementDays	src/application/health/measurement.c	name	66
+0x80e014	SCHED_LoadHourlyMeasurementDefaults	src/application/health/measurement.c	name	44
+0x80e050	SCHED_SetHourlyMeasurementSettings	src/application/health/measurement.c	name	62
+0x80e094	SCHED_SendHourlyMeasurementRecords	src/application/health/measurement.c	name	20
+0x80e0ac	SCHED_StartHourlyMeasurementIfDue	src/application/health/measurement.c	name	108
+0x80e128	SCHED_TickHourlyMeasurementTimer	src/application/health/measurement.c	name	82
+0x80e180	LOG_EraseRecordList	src/application/storage/logs.c	name	10
+0x80e190	BLE_LoadOrCreateMacAddress	src/application/ble/ble.c	name	66
+0x80e1d8	QRING_HandleCommand81	src/application/protocol/qring.c	name	36
+0x80e200	TIMER_Start	src/vendor/bluex_sdk/kernel.c	address	114
+0x80e284	bx_dwork_cancel	src/vendor/bluex_sdk/kernel.c	address	68
+0x80e2d4	GPIO_DispatchPinInterrupt	src/application/drivers/gpio.c	address	54
+0x80e310	SYS_GetCircularBufferFreeBytes	src/vendor/bluex_sdk/kernel.c	address	44
+0x80e33c	SYS_GetRingBufferAvailableBytes	src/vendor/bluex_sdk/kernel.c	address	42
+0x80e366	bx_fifo_init	src/vendor/bluex_sdk/kernel.c	address	12
+0x80e372	SYS_ReadRingBuffer	src/vendor/bluex_sdk/kernel.c	address	106
+0x80e3dc	SYS_DrainRingBuffer	src/vendor/bluex_sdk/kernel.c	address	26
+0x80e3f6	SYS_AppendToCircularBuffer	src/vendor/bluex_sdk/kernel.c	address	106
+0x80e460	TIME_GetCurrentTimeStruct	src/application/system/time.c	name	44
+0x80e490	GPIO_RegisterPinInterruptCallback	src/application/drivers/gpio.c	address	12
+0x80e4a4	bx_ke_busy	src/vendor/bluex_sdk/kernel.c	address	6
+0x80e4b0	bx_kernel_init	src/vendor/bluex_sdk/kernel.c	address	28
+0x80e4e0	bx_kernel_schedule	src/vendor/bluex_sdk/kernel.c	address	134
+0x80e57c	TIMER_AllocTimerId	src/vendor/bluex_sdk/kernel.c	address	130
+0x80e614	TIMER_IdToIndex	src/vendor/bluex_sdk/kernel.c	address	12
+0x80e624	bx_kernel_timer_init	src/vendor/bluex_sdk/kernel.c	address	22
+0x80e64c	TIMER_CancelKernelTimer	src/vendor/bluex_sdk/kernel.c	address	28
+0x80e66c	bx_kernel_timer_timeout_callback	src/vendor/bluex_sdk/kernel.c	address	84
+0x80e6c8	bx_pm_check	src/vendor/bluex_sdk/kernel.c	address	16
+0x80e6dc	SYS_SetKeepAwakeFlags	src/vendor/bluex_sdk/kernel.c	address	10
+0x80e6ec	SYS_ClearKeepAwakeFlags	src/vendor/bluex_sdk/kernel.c	address	10
+0x80e6fc	TIME_ReadBleSlotClock	src/application/system/time.c	name	44
+0x80e72c	RTC_InitializeHandle	src/application/system/time.c	name	18
+0x80e744	TIME_SetLocalTime	src/application/system/time.c	name	26
+0x80e764	TIME_SetCurrentTime	src/application/system/time.c	name	14
+0x80e778	TIME_AdvanceSeconds	src/application/system/time.c	name	28
+0x80e798	TIME_AdvanceTicks	src/application/system/time.c	name	42
+0x80e7cc	ADC_ReadSample	src/vendor/bluex_sdk/drivers.c	name	180
+0x80e89c	ADC_CheckBaseAddress	src/vendor/bluex_sdk/drivers.c	name	14
+0x80e8b0	GPIO_DisableExtInterrupt	src/vendor/bluex_sdk/drivers.c	name	42
+0x80e8e4	GPIO_EnableExtInterrupt	src/vendor/bluex_sdk/drivers.c	name	48
+0x80e91c	GPIO_OpenPort	src/vendor/bluex_sdk/drivers.c	name	44
+0x80e954	GPIO_ReadInputPort	src/vendor/bluex_sdk/drivers.c	name	30
+0x80e978	GPIO_SetInterruptCallback	src/vendor/bluex_sdk/drivers.c	name	18
+0x80e994	GPIO_SetPinMode	src/vendor/bluex_sdk/drivers.c	name	126
+0x80e9f8	GPIO_SetPinPull	src/vendor/bluex_sdk/drivers.c	name	72
+0x80ea48	GPIO_WritePin	src/vendor/bluex_sdk/drivers.c	name	36
+0x80ea70	bxd_iic_clear_all_pending_irq	src/vendor/bluex_sdk/drivers.c	address	106
+0x80eadc	bxd_iic_get_index	src/vendor/bluex_sdk/drivers.c	address	14
+0x80eaf0	bxd_iic_isr	src/vendor/bluex_sdk/drivers.c	address	110
+0x80eb64	bxd_iic_open	src/vendor/bluex_sdk/drivers.c	address	128
+0x80ebf0	I2C_ReadMemory	src/vendor/bluex_sdk/drivers.c	name	172
+0x80eca4	IIC_HandleRxFull	src/vendor/bluex_sdk/drivers.c	name	74
+0x80ecf4	IIC_SetAddressBits	src/vendor/bluex_sdk/drivers.c	name	60
+0x80ed38	IIC_SetMasterMode	src/vendor/bluex_sdk/drivers.c	name	62
+0x80ed80	IIC_SetSclPin	src/vendor/bluex_sdk/drivers.c	name	92
+0x80edec	IIC_SetSdaPin	src/vendor/bluex_sdk/drivers.c	name	82
+0x80ee4c	IIC_SetBusSpeed	src/vendor/bluex_sdk/drivers.c	name	96
+0x80eeb8	IIC_FinishTransfer	src/vendor/bluex_sdk/drivers.c	name	156
+0x80ef58	IIC_HandleTxEmpty	src/vendor/bluex_sdk/drivers.c	name	104
+0x80efc4	IIC_WriteRegisters	src/vendor/bluex_sdk/drivers.c	name	130
+0x80f050	I2C_WriteMemory	src/vendor/bluex_sdk/drivers.c	name	162
+0x80f0fc	bxd_iomux_af_disable	src/vendor/bluex_sdk/drivers.c	address	12
+0x80f1c0	bxd_iomux_af_enable	src/vendor/bluex_sdk/drivers.c	address	12
+0x80f280	bxd_iomux_set_pin_type	src/vendor/bluex_sdk/drivers.c	address	8
+0x80f2aa	bxfs_del_record	src/vendor/bluex_sdk/bxfs.c	address	28
+0x80f2c8	bxfs_init	src/vendor/bluex_sdk/bxfs.c	address	148
+0x80f368	LOG_RemoveRecordFromList	src/vendor/bluex_sdk/bxfs.c	address	110
+0x80f3dc	bxfs_list_push	src/vendor/bluex_sdk/bxfs.c	address	54
+0x80f418	bxfs_mkdir	src/vendor/bluex_sdk/bxfs.c	address	154
+0x80f4bc	bxfs_nvm_program	src/vendor/bluex_sdk/bxfs.c	address	104
+0x80f528	FLASH_ReadBytesAtAddress	src/vendor/bluex_sdk/bxfs.c	address	76
+0x80f578	bxfs_nvm_write_through	src/vendor/bluex_sdk/bxfs.c	address	46
+0x80f5ac	bxfs_read	src/vendor/bluex_sdk/bxfs.c	address	36
+0x80f5d0	FLASH_EraseSectorByPageIndex	src/vendor/bluex_sdk/bxfs.c	address	42
+0x80f604	bxfs_write	src/vendor/bluex_sdk/bxfs.c	address	36
+0x80f628	bxotas_cleanup	src/vendor/bluex_sdk/ota.c	address	34
+0x80f64a	bxotas_create	src/vendor/bluex_sdk/ota.c	address	2
+0x80f64c	bxotas_destroy	src/vendor/bluex_sdk/ota.c	address	16
+0x80f65c	bxotas_erase_flash	src/vendor/bluex_sdk/ota.c	address	44
+0x80f688	bxotas_firmware_dest_cmd_handler	src/vendor/bluex_sdk/ota.c	address	32
+0x80f6a8	bxotas_flash_cleanup_for_ota	src/vendor/bluex_sdk/ota.c	address	40
+0x80f6dc	OTA_WriteStagingHeader	src/vendor/bluex_sdk/ota.c	address	72
+0x80f734	OTA_CreateBxotaService	src/vendor/bluex_sdk/ota.c	address	88
+0x80f794	BLE_GetOtaProfileInterface	src/vendor/bluex_sdk/ota.c	address	4
+0x80f79c	OTA_WriteDataBlock	src/vendor/bluex_sdk/ota.c	address	58
+0x80f7e8	bxotas_start_cfm_handler	src/vendor/bluex_sdk/ota.c	address	66
+0x80f82c	bxotas_start_rsp_indicate	src/vendor/bluex_sdk/ota.c	address	94
+0x80f894	cal_patch_bl	src/vendor/bluex_sdk/ble_stack.c	address	102
+0x80f900	QRING_ComputePacketChecksum	src/application/protocol/qring.c	name	26
+0x80f91c	ACT_CaloriesFromHeartRate	src/application/health/activity.c	name	58
+0x80f96c	CHARGER_IsInputPowerAbsent	src/application/drivers/charger.c	name	46
+0x80f99c	CHARGER_InitializeInterruptPin	src/application/drivers/charger.c	name	70
+0x80f9ec	CHARGER_ProcessInterrupt	src/application/drivers/charger.c	name	132
+0x80fa7c	CHARGER_HandlePinInterrupt	src/application/drivers/charger.c	name	8
+0x80fa88	BATT_SampleAdcChannels	src/application/drivers/battery.c	name	244
+0x80fb9c	CHARGER_CheckChipId	src/application/drivers/charger.c	name	90
+0x80fc04	CHARGER_CompleteStartupAfterId	src/application/drivers/charger.c	name	104
+0x80fc78	SYS_WriteUint32LE	src/vendor/bluex_sdk/ble_stack.c	address	16
+0x80fc88	BLE_RequestConnectionParameters	src/application/ble/ble.c	name	12
+0x80fc98	cpu_domain_busy	src/vendor/bluex_sdk/system.c	address	16
+0x80fcac	OTA_HandleControlWrite	src/vendor/bluex_sdk/ota.c	address	228
+0x80fd94	BLE_SendConnectionParameterRequest	src/application/ble/ble.c	name	66
+0x80fdec	FLASH_PadAndFlushPage	src/vendor/bluex_sdk/bxfs.c	address	46
+0x80fe20	TIME_ConvertDayCountToDate	src/application/system/time.c	name	92
+0x80fe80	VC30F_QueueRawStream	src/application/drivers/ppg.c	name	12
+0x80fe90	deep_sleep_check	src/vendor/bluex_sdk/system.c	address	4
+0x80fe94	SETTINGS_StoreTaggedString	src/application/storage/settings.c	name	50
+0x80fecc	BLE_UpdateDeviceName	src/application/ble/ble.c	name	220
+0x810004	SYS_OnKeepAwakeTimer	src/application/system/system.c	name	42
+0x810038	dir_add_parse	src/vendor/bluex_sdk/bxfs.c	address	130
+0x8100c8	dir_add_write	src/vendor/bluex_sdk/bxfs.c	address	60
+0x810104	dir_compare	src/vendor/bluex_sdk/bxfs.c	address	30
+0x810124	dir_remove_parse	src/vendor/bluex_sdk/bxfs.c	address	46
+0x81015c	dir_tree_build	src/vendor/bluex_sdk/bxfs.c	address	106
+0x8101d0	dir_tree_link	src/vendor/bluex_sdk/bxfs.c	address	110
+0x81023e	diss_check_val_len	src/vendor/bluex_sdk/ble_stack.c	address	42
+0x810268	diss_cleanup	src/vendor/bluex_sdk/ble_stack.c	address	2
+0x81026a	diss_compute_cfg_flag	src/vendor/bluex_sdk/ble_stack.c	address	38
+0x810290	diss_create	src/vendor/bluex_sdk/ble_stack.c	address	2
+0x810292	diss_destroy	src/vendor/bluex_sdk/ble_stack.c	address	46
+0x8102c0	diss_handle_to_value	src/vendor/bluex_sdk/ble_stack.c	address	48
+0x8102f0	diss_init	src/vendor/bluex_sdk/ble_stack.c	address	130
+0x810380	BLE_GetDeviceInfoProfileInterface	src/vendor/bluex_sdk/ble_stack.c	address	4
+0x810388	diss_set_value_req_handler	src/vendor/bluex_sdk/ble_stack.c	address	148
+0x810424	diss_value_cfm_handler	src/vendor/bluex_sdk/ble_stack.c	address	120
+0x8104a0	diss_value_req_ind_handler	src/application/ble/ble.c	address	256
+0x8105a8	diss_value_to_handle	src/vendor/bluex_sdk/ble_stack.c	address	54
+0x8105e0	ACT_UpdateGoalReachedFlag	src/application/health/activity.c	name	38
+0x810610	dmac_get_max_block_transfer_size	src/vendor/bluex_sdk/drivers.c	address	4
+0x810618	dmac_tfr_isr	src/vendor/bluex_sdk/drivers.c	address	86
+0x81066e	do_bxfs_del_record	src/vendor/bluex_sdk/bxfs.c	address	30
+0x81068c	do_bxfs_read	src/vendor/bluex_sdk/bxfs.c	address	126
+0x81070c	do_bxfs_write	src/vendor/bluex_sdk/bxfs.c	address	94
+0x810770	dummy_eif_off	src/vendor/bluex_sdk/ble_stack.c	address	4
+0x810774	dummy_eif_on	src/vendor/bluex_sdk/ble_stack.c	address	2
+0x810776	dummy_eif_read	src/vendor/bluex_sdk/ble_stack.c	address	2
+0x810778	dummy_eif_write	src/vendor/bluex_sdk/ble_stack.c	address	2
+0x81077c	ecc_gen_new_public_key	src/vendor/bluex_sdk/ble_stack.c	address	18
+0x810794	ecc_gen_new_secret_key	src/vendor/bluex_sdk/ble_stack.c	address	174
+0x810848	ecc_generate_key256	src/vendor/bluex_sdk/ble_stack.c	address	64
+0x81088c	ecc_generate_key256_callback	src/vendor/bluex_sdk/ble_stack.c	address	8
+0x810894	ecc_init	src/vendor/bluex_sdk/ble_stack.c	address	2
+0x810898	enable_vco_value	src/vendor/bluex_sdk/radio.c	address	48
+0x8108cc	CHARGER_SetUndervoltageLockout	src/application/drivers/charger.c	name	46
+0x810900	CHARGER_SetBatteryFetEnabled	src/application/drivers/charger.c	name	66
+0x810948	CHARGER_SetChargeEnabled	src/application/drivers/charger.c	name	24
+0x810960	CHARGER_SetSafetyTimer	src/application/drivers/charger.c	name	34
+0x810982	CHARGER_SetRegister10Bit2	src/application/drivers/charger.c	name	24
+0x81099a	CHARGER_SetNtcEnabled	src/application/drivers/charger.c	name	24
+0x8109b2	CHARGER_SetPcbOtpEnabled	src/application/drivers/charger.c	name	24
+0x8109ca	CHARGER_SetTerminationEnabled	src/application/drivers/charger.c	name	16
+0x8109da	CHARGER_SetDischargeWatchdogEnabled	src/application/drivers/charger.c	name	24
+0x8109f4	CHARGER_GetChargeState	src/application/drivers/charger.c	name	70
+0x810a40	CHARGER_SetChargeCurrent	src/application/drivers/charger.c	name	46
+0x810a6e	CHARGER_SetDischargeCurrentLimit	src/application/drivers/charger.c	name	44
+0x810a9a	CHARGER_SetInputCurrentLimit	src/application/drivers/charger.c	name	24
+0x810ab4	CHARGER_ApplyRegisterSetup	src/application/drivers/charger.c	name	112
+0x810b30	CHARGER_SetTerminationCurrent	src/application/drivers/charger.c	name	40
+0x810b58	CHARGER_ReadRegister	src/application/drivers/charger.c	name	24
+0x810b74	CHARGER_ResetRegisters	src/application/drivers/charger.c	name	16
+0x810b84	CHARGER_UpdateRegisterField	src/application/drivers/charger.c	name	46
+0x810bb2	CHARGER_SetPrechargeThreshold	src/application/drivers/charger.c	name	24
+0x810bcc	CHARGER_SetChargeVoltage	src/application/drivers/charger.c	name	46
+0x810c00	CHARGER_SetInputVoltageLimit	src/application/drivers/charger.c	name	26
+0x810c20	CHARGER_SetRechargeThreshold	src/application/drivers/charger.c	name	24
+0x810c38	CHARGER_SetSystemVoltage	src/application/drivers/charger.c	name	48
+0x810c70	CHARGER_SetWatchdogSeconds	src/application/drivers/charger.c	name	42
+0x810c9c	CHARGER_WriteRegister	src/application/drivers/charger.c	name	22
+0x810cb8	OTA_ProgramFlash	src/application/ble/ota.c	name	14
+0x810cc6	GPIO_PinToBitIndex	src/vendor/bluex_sdk/drivers.c	name	62
+0x810cf4	ext_int_stat_2_pin_state	src/vendor/bluex_sdk/drivers.c	address	64
+0x810d3c	VC30F_ResetSlotAdjustment	src/application/drivers/ppg.c	name	54
+0x810d7c	VC30F_UpdateWearLevel	src/application/drivers/ppg.c	name	146
+0x810e14	VCARE_GetHistoryByAge	src/vendor/vcare/ppg_library.c	address	20
+0x810e28	VCARE_GetHistoryOldest	src/vendor/vcare/ppg_library.c	address	22
+0x810e3e	VCARE_InitHistory	src/vendor/vcare/ppg_library.c	address	26
+0x810e58	VCARE_PushHistory	src/vendor/vcare/ppg_library.c	address	44
+0x810e84	VCARE_IntegerSquareRoot	src/vendor/vcare/ppg_library.c	address	40
+0x810eac	VC30F_DetectWearEdge	src/application/drivers/ppg.c	name	254
+0x810fb4	MEAS_GetSampleValue	src/vendor/vcare/ppg_library.c	address	12
+0x810fc4	MEAS_AverageSamples	src/vendor/vcare/ppg_library.c	address	68
+0x811014	VCARE_GetOldestInterval	src/vendor/vcare/ppg_library.c	name	10
+0x811024	MEAS_SampleVariance	src/vendor/vcare/ppg_library.c	address	56
+0x81105c	VCARE_ResetIntervalHistory	src/vendor/vcare/ppg_library.c	name	22
+0x81107c	VCARE_PushInterval	src/vendor/vcare/ppg_library.c	name	34
+0x8110a8	STATE_EraseDeviceStateSector	src/application/storage/settings.c	name	12
+0x8110b4	STATE_LoadDeviceStateBlock	src/application/storage/settings.c	name	38
+0x8110e0	STATE_SaveDeviceState	src/application/storage/settings.c	name	30
+0x811104	STATE_RecordFirstTimeSync	src/application/storage/settings.c	name	18
+0x81111c	STATE_ClearTimeSyncRecord	src/application/storage/settings.c	name	16
+0x811130	VC30F_UpdateCalibrationLearner	src/application/drivers/ppg.c	name	102
+0x8111a0	find_head_tail_section	src/vendor/bluex_sdk/bxfs.c	address	126
+0x81121e	SPORT_ReadLogBytes	src/application/health/activity.c	name	20
+0x811234	FLASH_EraseSectorChecked	src/vendor/bluex_sdk/flash.c	address	28
+0x811254	FLASH_EraseByKind	src/vendor/bluex_sdk/flash.c	address	10
+0x811284	flash_erase_16_256m	src/vendor/bluex_sdk/flash.c	address	50
+0x8112b8	V2_HandleFileFinish	src/application/protocol/v2.c	name	62
+0x811300	V2_HandleFileRestart	src/application/protocol/v2.c	name	56
+0x81133c	V2_HandleFileStart	src/application/protocol/v2.c	name	158
+0x8113fc	V2_HandleFileData	src/application/protocol/v2.c	name	160
+0x8114a4	V2_HandleSleepDayRequest	src/application/protocol/v2.c	name	62
+0x8114e8	V2_HandleActivityDayRequest	src/application/protocol/v2.c	name	150
+0x81158c	flash_multi_read_word_with_4byte_addr	src/vendor/bluex_sdk/flash.c	address	14
+0x81159a	FLASH_ProgramPage	src/vendor/bluex_sdk/flash.c	address	16
+0x8115ac	FLASH_ProgramBytes	src/vendor/bluex_sdk/flash.c	address	22
+0x8115c8	FLASH_ProgramPages	src/vendor/bluex_sdk/flash.c	address	116
+0x81163c	FLASH_ProgramPages4ByteAddress	src/vendor/bluex_sdk/flash.c	address	116
+0x8116b0	FLASH_ReadJedecId	src/vendor/bluex_sdk/flash.c	address	50
+0x8116e4	FLASH_ReadManufacturerDeviceId	src/vendor/bluex_sdk/flash.c	address	44
+0x811714	FLASH_ReadSecurityRegister	src/vendor/bluex_sdk/flash.c	address	40
+0x811744	VC30F_TrackSampleBatches	src/application/drivers/ppg.c	name	102
+0x8117b4	LIBC_SemihostPutChar	src/vendor/arm_runtime/runtime.c	address	18
+0x8117c8	free	src/vendor/arm_runtime/runtime.c	address	80
+0x81181c	ACCEL_FlagInterruptPending	src/application/drivers/accelerometer.c	name	8
+0x811828	ACCEL_ApplyWakeUpInterruptConfig	src/application/drivers/accelerometer.c	name	90
+0x811888	gapc_cmp_evt_handler	src/application/ble/ble.c	address	30
+0x8118ac	gapc_connection_req_ind_handler	src/application/ble/ble.c	address	76
+0x811908	gapc_disconnect_ind_handler	src/application/ble/ble.c	address	28
+0x81192c	gapc_get_dev_info_req_ind_handler	src/application/ble/ble.c	address	102
+0x811998	gapc_set_dev_info_req_ind_handler	src/application/ble/ble.c	address	32
+0x8119bc	gapm_cmp_evt_handler	src/application/ble/ble.c	address	218
+0x811aa4	gapm_device_ready_ind_handler	src/application/ble/ble.c	address	26
+0x811ac4	gapm_gen_rand_nb_ind_handler	src/application/ble/ble.c	address	34
+0x811aec	gapm_profile_added_ind_handler	src/application/ble/ble.c	address	56
+0x811b28	LOG_FreeSpaceForRecord	src/vendor/bluex_sdk/bxfs.c	address	154
+0x811bd0	gattc_cmp_evt_handler	src/application/ble/ble.c	address	4
+0x811bd4	gattc_mtu_changed_ind_handler	src/application/ble/ble.c	address	12
+0x811be4	gattc_read_req_ind_handler	src/vendor/bluex_sdk/ble_stack.c	address	184
+0x811ca8	bxotas_gattc_read_req_ind_handler	src/vendor/bluex_sdk/ota.c	address	100
+0x811d14	gattc_write_req_ind_handler	src/vendor/bluex_sdk/ota.c	address	232
+0x811e04	generate_random_seed	src/vendor/bluex_sdk/system.c	address	12
+0x811e14	get_32k_val_8bit	src/vendor/bluex_sdk/system.c	address	20
+0x811e28	ADC_IsTrimCalibrationEnabled	src/application/drivers/battery.c	address	6
+0x811e34	STRESS_EstimateFromHeartRate	src/application/health/stress.c	name	38
+0x811e5c	SPO2_EstimateFromHeartRate	src/application/health/spo2.c	name	68
+0x811ea4	CHARGER_GetStateByte4	src/application/drivers/charger.c	name	6
+0x811eb0	CHARGER_GetChargingFlag	src/application/drivers/charger.c	name	6
+0x811ebc	CHARGER_UpdateChargeState	src/application/drivers/charger.c	name	108
+0x811f30	get_child_dir_by_name	src/vendor/bluex_sdk/bxfs.c	address	36
+0x811f58	FLASH_ReadRecordKey	src/application/storage/flash.c	name	18
+0x811f6c	MEAS_GetAlgorithmInputByte	src/application/health/measurement.c	name	6
+0x811f78	STATE_GetPhoneVersionByte	src/application/storage/settings.c	name	6
+0x811f84	TIMER_FindIdByCallback	src/vendor/bluex_sdk/kernel.c	address	34
+0x811fb0	BATT_IsChargingActive	src/application/drivers/battery.c	name	6
+0x811fbc	FLASH_NextPageIndex	src/vendor/bluex_sdk/bxfs.c	address	14
+0x811fca	get_next_valid_section	src/vendor/bluex_sdk/bxfs.c	address	34
+0x811fec	TIME_GetMinutesOfDay	src/application/system/time.c	name	24
+0x812004	TIME_GetMinuteOfDay	src/application/system/time.c	name	24
+0x81201c	TIME_GetDayNumber	src/application/system/time.c	name	16
+0x812030	GPIO_MapPinTriggerType	src/vendor/bluex_sdk/drivers.c	name	70
+0x81207c	LOG_FindRecordByType	src/vendor/bluex_sdk/bxfs.c	address	50
+0x8120b4	FACTORY_GetTestState	src/application/system/system.c	name	6
+0x8120c0	V2_SendSleepHistory	src/application/protocol/v2.c	name	184
+0x812178	SPORT_GetGoal	src/application/health/activity.c	name	10
+0x812188	STATE_CheckResetMagic	src/application/storage/settings.c	name	16
+0x81219c	BATT_ClampLevel	src/application/drivers/battery.c	name	12
+0x8121ac	BATT_ReadVoltage	src/application/drivers/battery.c	name	34
+0x8121d8	BOARD_InitializeGpioAndI2cBus	src/application/system/system.c	name	260
+0x8122e4	GPIO_ConfigureExternalInterrupt	src/vendor/bluex_sdk/drivers.c	name	54
+0x8123ac	GPIO_ConfigureBasicMode	src/vendor/bluex_sdk/drivers.c	name	38
+0x812450	ACCEL_ClearStk8321Interrupts	src/application/drivers/accelerometer.c	name	16
+0x812464	ACCEL_OnPendingConfiguration	src/application/drivers/accelerometer.c	name	8
+0x81246c	ACCEL_DrainFifoToBuffer	src/application/drivers/accelerometer.c	name	410
+0x81260c	SC7A20_ReadRegister	src/application/drivers/accelerometer.c	name	32
+0x812630	ACCEL_ConfigureAccelerometerChip	src/application/drivers/accelerometer.c	name	114
+0x8126a8	SC7A20_WriteRegister	src/application/drivers/accelerometer.c	name	24
+0x8126c4	half_word_aligned_bl_patch	src/vendor/bluex_sdk/ble_stack.c	address	100
+0x81272c	handle_read_temp	src/vendor/bluex_sdk/radio.c	address	30
+0x812750	LOG_StoreHeartRateSample	src/application/storage/logs.c	name	62
+0x81279c	SPO2_ArmPeriodicMeasurement	src/application/health/spo2.c	name	8
+0x8127a8	SPO2_DisarmPeriodicMeasurement	src/application/health/spo2.c	name	8
+0x8127b4	SPO2_FlushHourEntry	src/application/health/spo2.c	name	8
+0x8127bc	SPO2_LoadCurrentHourMinMax	src/application/health/spo2.c	name	72
+0x81280c	BP_BuildRandomSampleRecords	src/application/health/blood_pressure.c	name	74
+0x812856	BP_BuildFixedSampleRecords	src/application/health/blood_pressure.c	name	34
+0x812878	LOG_ReadHeartRateDay	src/application/storage/logs.c	name	86
+0x8128dc	LOG_InitializeHeartRateAndSpo2	src/application/storage/logs.c	name	44
+0x812914	LOG_ClearAllLogs	src/application/storage/logs.c	name	30
+0x812938	LOG_UnusedInitializer	src/application/storage/logs.c	name	2
+0x81293c	HR_StartPeriodicMeasurement	src/application/health/heart_rate.c	name	84
+0x81299c	MEAS_StopMeasurementCycle	src/application/health/measurement.c	name	20
+0x8129b8	SLEEP_RequestHeartRateCheck	src/application/health/sleep.c	name	80
+0x812a18	MEAS_GetLatestResultValue	src/application/health/measurement.c	name	16
+0x812a2c	MEAS_GetAlgorithmState	src/application/health/measurement.c	name	6
+0x812a38	MEAS_GetHeartRateResult	src/application/health/measurement.c	name	18
+0x812a50	MEAS_GetManualType10Result	src/application/health/measurement.c	name	6
+0x812a5c	MEAS_GetLatestResultByte	src/application/health/measurement.c	name	16
+0x812a70	MEAS_GetSpo2Result	src/application/health/measurement.c	name	22
+0x812a8c	MEAS_ClearResultByte	src/application/health/measurement.c	name	8
+0x812a98	MEAS_HasSkinContact	src/application/health/measurement.c	name	16
+0x812aac	VC30F_HandleGpioInterrupt	src/application/drivers/ppg.c	name	74
+0x812b04	VC30F_FlagInterruptPending	src/application/drivers/ppg.c	name	8
+0x812b10	HR_SetPeriodicMeasurementActive	src/application/health/heart_rate.c	name	6
+0x812b1c	MEAS_ClearMeasurementResult	src/application/health/measurement.c	name	20
+0x812b34	HR_OnRealtimeTimer	src/application/health/heart_rate.c	name	62
+0x812b7c	MEAS_StartPpgMeasurement	src/application/health/measurement.c	name	40
+0x812ba8	MEAS_ApplyPpgMeasurementMask	src/application/health/measurement.c	name	122
+0x812c2c	MEAS_StopPpgMeasurement	src/application/health/measurement.c	name	36
+0x812c54	MEAS_ClearMeasurementMask	src/application/health/measurement.c	name	96
+0x812cbc	LOG_FindFreeSlot	src/application/storage/logs.c	name	28
+0x812cdc	MEAS_SetFailedFlag	src/application/health/measurement.c	name	6
+0x812ce8	HRV_EraseRegion	src/application/health/hrv.c	name	10
+0x812cf8	HRV_ReadDayValues	src/application/health/hrv.c	name	170
+0x812dac	HRV_SelectDayRecord	src/application/health/hrv.c	name	50
+0x812de8	LOG_InitializeHrv	src/application/storage/logs.c	name	32
+0x812e14	HRV_StartHourlyMeasurement	src/application/health/hrv.c	name	78
+0x812e70	HRV_OnMeasurementTimer	src/application/health/hrv.c	name	160
+0x812f18	hw_trng_get_numbers	src/vendor/bluex_sdk/system.c	address	38
+0x812f3e	hwecc_calculate_start	src/vendor/bluex_sdk/drivers.c	address	164
+0x812fe4	ECC_UpdateDriverRegistration	src/vendor/bluex_sdk/drivers.c	name	52
+0x813020	if_dir_exist	src/vendor/bluex_sdk/bxfs.c	address	30
+0x813044	SLEEP_IsNightMinute	src/application/health/sleep.c	name	18
+0x813058	SPORT_ResumeCounters	src/application/health/activity.c	name	22
+0x813074	SPORT_StartWorkoutMode	src/application/health/activity.c	name	192
+0x813148	ACT_StopActivitySession	src/application/health/activity.c	name	48
+0x81317c	SPORT_ProcessSecondTick	src/application/health/activity.c	name	376
+0x81330c	GPIO_InitInterruptDriver	src/vendor/bluex_sdk/drivers.c	name	20
+0x81332c	irq_priority	src/vendor/bluex_sdk/system.c	address	164
+0x8133d0	is_all_zero_008133d0	src/vendor/bluex_sdk/system.c	address	2
+0x8133dc	is_all_zero_008133dc	src/vendor/bluex_sdk/system.c	address	18
+0x8133e4	llc_llcp_send	src/vendor/bluex_sdk/ble_stack.c	address	102
+0x813450	llc_llcp_version_ind_pdu_send_patch	src/vendor/bluex_sdk/ble_stack.c	address	30
+0x813474	llc_llcp_version_ind_pdu_send_patch_creat	src/vendor/bluex_sdk/ble_stack.c	address	50
+0x8134b4	lld_pdu_tx_flush_patch_c	src/vendor/bluex_sdk/ble_stack.c	address	32
+0x8134d4	llm_end_evt_defer_patch	src/vendor/bluex_sdk/ble_stack.c	address	8
+0x8134dc	llm_util_chk_tst_mode_patch	src/vendor/bluex_sdk/ble_stack.c	address	84
+0x813548	lzo1x_decompress	src/vendor/minilzo/minilzo.c	address	506
+0x813748	lzo_ReadAligned16	src/vendor/minilzo/minilzo.c	address	24
+0x813760	lzo_ReadAligned32	src/vendor/minilzo/minilzo.c	address	32
+0x813780	lzo_ReadUnaligned16	src/vendor/minilzo/minilzo.c	address	24
+0x813798	lzo_ReadUnaligned32	src/vendor/minilzo/minilzo.c	address	32
+0x8137b8	V2_ComputeCrc16Modbus	src/application/protocol/v2.c	name	34
+0x8137e4	V2_SendOtaReply	src/application/protocol/v2.c	name	44
+0x81381c	V2_ReassembleRequestFrame	src/application/protocol/v2.c	name	148
+0x8138bc	V2_RouteRequestFrame	src/application/protocol/v2.c	name	50
+0x8138f4	V2_Initialize	src/application/protocol/v2.c	name	50
+0x813934	V2_ServeQueuedRequests	src/application/protocol/v2.c	name	104
+0x8139b8	V2_QueueRequest	src/application/protocol/v2.c	name	72
+0x813a08	V2_IsOtaTransferActive	src/application/protocol/v2.c	name	12
+0x813a18	OTA_HandleStatusRequest	src/application/ble/ota.c	name	16
+0x813a2c	OTA_HandleFinish	src/application/ble/ota.c	name	62
+0x813a70	OTA_HandleApply	src/application/ble/ota.c	name	66
+0x813ac0	OTA_HandleStart	src/application/ble/ota.c	name	128
+0x813b4c	OTA_HandleData	src/application/ble/ota.c	name	228
+0x813c38	OTA_HandlePrepare	src/application/ble/ota.c	name	16
+0x813c4c	V2_ProcessPendingRequest	src/application/protocol/v2.c	name	144
+0x813d68	V2_GetTransmitBuffer	src/application/protocol/v2.c	name	4
+0x813d70	OTA_GetTransferStatus	src/application/ble/ota.c	name	36
+0x813d98	OTA_SetReplyCallback	src/application/ble/ota.c	name	6
+0x813da4	OTA_GetProgressPercent	src/application/ble/ota.c	name	38
+0x813dd0	OTA_ClearStateFlag	src/application/ble/ota.c	name	8
+0x813ddc	SYS_OnRebootTimer	src/application/system/system.c	name	34
+0x813e0c	SYS_ScheduleReboot	src/application/system/system.c	name	24
+0x813e34	OTA_OnRebootTimer	src/application/ble/ota.c	name	34
+0x813e64	QRING_StoreModeAndReply	src/application/protocol/qring.c	name	48
+0x813e94	TIME_ResetClockToEpoch	src/application/system/time.c	name	30
+0x813ebc	TIME_CheckAtBoot	src/application/system/time.c	name	30
+0x813ee8	main	src/application/system/tasks.c	name	80
+0x813f3c	BLE_BuildAdvertisingData	src/application/ble/ble.c	name	72
+0x813fb4	BLE_BuildScanResponse	src/application/ble/ble.c	name	104
+0x81403c	malloc	src/vendor/arm_runtime/runtime.c	address	92
+0x8140a8	mem_to_reg	src/vendor/bluex_sdk/drivers.c	address	40
+0x8140d0	DA213_Configure	src/application/drivers/accelerometer.c	name	82
+0x814128	DA213_ReadRegister	src/application/drivers/accelerometer.c	name	32
+0x81414c	DA213_WriteRegister	src/application/drivers/accelerometer.c	name	24
+0x814168	modem_dev_calib_in_main	src/vendor/bluex_sdk/radio.c	address	20
+0x814188	BLE_InitRadioRegisters	src/vendor/bluex_sdk/radio.c	address	170
+0x814244	modem_vcocali_start	src/vendor/bluex_sdk/radio.c	address	342
+0x8143a4	VCARE_NormalizeByPeak	src/vendor/vcare/ppg_library.c	name	72
+0x8143f4	VCARE_UpdateSignalEnvelope	src/vendor/vcare/ppg_library.c	name	40
+0x814420	HR_TrackSignalEnvelope	src/vendor/vcare/ppg_library.c	address	92
+0x81448c	VCARE_UpdateResonatorBank	src/vendor/vcare/ppg_library.c	name	660
+0x814738	VCARE_ResetResonatorBanks	src/vendor/vcare/ppg_library.c	name	88
+0x8147a0	VCARE_SelectBestHeartRate	src/vendor/vcare/ppg_library.c	name	530
+0x8149c0	VCARE_ResetHeartRateTracker	src/vendor/vcare/ppg_library.c	name	20
+0x8149d8	VCARE_WeightCandidates	src/vendor/vcare/ppg_library.c	name	120
+0x814a60	VCARE_UpdateMotionEnergy	src/vendor/vcare/ppg_library.c	name	624
+0x814cec	VCARE_ResetMotionHistory	src/vendor/vcare/ppg_library.c	name	62
+0x814d38	VCARE_ComputeMotionMagnitude	src/vendor/vcare/ppg_library.c	name	10
+0x814d48	VCARE_ResetAccelFilter	src/vendor/vcare/ppg_library.c	name	22
+0x814d64	VCARE_ConditionPpgSample	src/vendor/vcare/ppg_library.c	name	662
+0x815010	VCARE_ResetPpgConditioner	src/vendor/vcare/ppg_library.c	name	52
+0x815048	VCARE_FilterPpgChannelBank	src/vendor/vcare/ppg_library.c	name	482
+0x815264	VCARE_ResetChannelFilterBank	src/vendor/vcare/ppg_library.c	name	56
+0x8152a0	VCARE_SlewTrackHeartRateBaseline	src/vendor/vcare/ppg_library.c	name	78
+0x8152fc	VCARE_SelectActiveBands	src/vendor/vcare/ppg_library.c	name	2704
+0x815d98	VCARE_UpdateHeartRateEstimate	src/vendor/vcare/ppg_library.c	name	2092
+0x816604	VCARE_ResetEstimatorState	src/vendor/vcare/ppg_library.c	name	66
+0x816650	VCARE_SlewLimitBaseline	src/vendor/vcare/ppg_library.c	name	78
+0x8166a4	VCARE_ScoreHeartRateConfidence	src/vendor/vcare/ppg_library.c	name	360
+0x81680c	VCARE_IsMotionHoldoffActive	src/vendor/vcare/ppg_library.c	name	68
+0x816858	appm_msg_handler	src/vendor/bluex_sdk/bxfs.c	address	46
+0x816898	node_alloc	src/vendor/bluex_sdk/bxfs.c	address	10
+0x8168a8	LOG_RelocateRecord	src/vendor/bluex_sdk/bxfs.c	address	120
+0x816924	LOG_DeleteRecord	src/vendor/bluex_sdk/bxfs.c	address	150
+0x8169c0	LOG_ReleaseRecord	src/vendor/bluex_sdk/bxfs.c	address	12
+0x8169d0	node_idx	src/vendor/bluex_sdk/bxfs.c	address	20
+0x8169ec	node_parent_fix	src/vendor/bluex_sdk/bxfs.c	address	48
+0x816a1c	SYS_GetBlockByIndex	src/vendor/bluex_sdk/bxfs.c	address	22
+0x816a3c	node_search	src/vendor/bluex_sdk/bxfs.c	address	68
+0x816a88	LOG_GetRecordSize	src/vendor/bluex_sdk/bxfs.c	address	18
+0x816a9c	FLASH_AppendFileData	src/vendor/bluex_sdk/bxfs.c	address	202
+0x816b6c	nodes_info_load	src/vendor/bluex_sdk/bxfs.c	address	242
+0x816c6c	nvds_del	src/vendor/bluex_sdk/bxfs.c	address	34
+0x816ca0	BLE_GetParamValue	src/vendor/bluex_sdk/ble_stack.c	address	20
+0x816d5c	nvds_init	src/vendor/bluex_sdk/ble_stack.c	address	18
+0x816d7c	BLE_SetParamValue	src/vendor/bluex_sdk/ble_stack.c	address	10
+0x816db0	FLASH_ReadAtOffset	src/vendor/bluex_sdk/bxfs.c	address	78
+0x816e04	VCARE_FilterAccelMagnitude	src/vendor/vcare/ppg_library.c	name	138
+0x816e90	osapp_gapc_param_update_cfm	src/application/ble/ble.c	address	30
+0x816eb4	patch_adv_int	src/vendor/bluex_sdk/ble_stack.c	address	40
+0x816ee4	patch_alloc	src/vendor/bluex_sdk/ble_stack.c	address	36
+0x816f0c	patch_entrance_exit_addr	src/vendor/bluex_sdk/ble_stack.c	address	32
+0x816f34	patch_init	src/vendor/bluex_sdk/ble_stack.c	address	50
+0x816f6c	STEP_ConfirmStepRun	src/application/health/step_detector.c	name	130
+0x816ff8	STEP_CheckPeakTiming	src/application/health/step_detector.c	name	334
+0x81715c	STEP_CheckValleyTiming	src/application/health/step_detector.c	name	386
+0x8172ec	STEP_VoteStepConfidence	src/application/health/step_detector.c	name	44
+0x81731c	STEP_CountRejectedPeak	src/application/health/step_detector.c	name	34
+0x817348	STEP_PushSampleWindow	src/application/health/step_detector.c	name	86
+0x8173a8	STEP_ProcessAccelSample	src/application/health/step_detector.c	name	254
+0x8174b4	ACT_TakeMotionCount	src/application/health/activity.c	name	10
+0x8174c4	ACT_TakePendingDistance	src/application/health/activity.c	name	10
+0x8174d4	ACT_TakePendingCalories	src/application/health/activity.c	name	10
+0x8174e4	STEP_GetLastSwingAmplitude	src/application/health/step_detector.c	name	12
+0x8174f4	ACT_TakePendingSteps	src/application/health/activity.c	name	10
+0x817504	STEP_IsSampleWindowComplete	src/application/health/step_detector.c	name	16
+0x817518	STEP_InitializeDetector	src/application/health/step_detector.c	name	36
+0x817544	STEP_RunDetector	src/application/health/step_detector.c	name	508
+0x817758	STEP_SetThreshold	src/application/health/step_detector.c	name	20
+0x817770	ACT_SetActivityMode	src/application/health/activity.c	name	24
+0x81778c	PROFILE_DeriveStrideAndWeightFactor	src/application/ble/ble.c	name	122
+0x81780c	ACT_AddHeartRateCalories	src/application/health/activity.c	name	24
+0x81782c	STEP_ResetSampleWindow	src/application/health/step_detector.c	name	8
+0x817838	GESTURE_DetectWristMotion	src/application/health/step_detector.c	name	1338
+0x817dc8	ACT_AddDistanceAndCalories	src/application/health/activity.c	name	24
+0x817de4	STEP_FindPeaksAndValleys	src/application/health/step_detector.c	name	132
+0x817e6c	ACCEL_GetSecondsSinceMotion	src/application/drivers/accelerometer.c	name	20
+0x817e84	ACCEL_ApplyPendingConfig	src/application/drivers/accelerometer.c	name	166
+0x817f38	SYS_HookUnusedB	src/application/system/system.c	name	2
+0x817f3c	STEP_SetMode	src/application/health/step_detector.c	name	22
+0x817f58	ACT_AddMotionCount	src/application/health/activity.c	name	20
+0x817f70	ACCEL_ProcessFifoSamples	src/application/drivers/accelerometer.c	name	496
+0x818184	ACCEL_ReadSamplesForPpg	src/application/drivers/accelerometer.c	name	184
+0x818240	ACCEL_InitializeProcessing	src/application/drivers/accelerometer.c	name	46
+0x818278	BLE_PauseAdvertisingWhenStill	src/application/ble/ble.c	name	56
+0x8182b4	ACCEL_Start	src/application/drivers/accelerometer.c	name	46
+0x8182ec	ACCEL_RequestStop	src/application/drivers/accelerometer.c	name	26
+0x818314	ACCEL_GetChipId	src/application/drivers/accelerometer.c	name	6
+0x818320	ACCEL_DetectChip	src/application/drivers/accelerometer.c	name	86
+0x818380	periph_domain_busy	src/vendor/bluex_sdk/system.c	address	16
+0x818394	periph_recovery	src/vendor/bluex_sdk/system.c	address	32
+0x8183b4	SYS_ResetWithReason	src/vendor/bluex_sdk/system.c	address	30
+0x8183e0	post	src/vendor/bluex_sdk/kernel.c	address	90
+0x818448	BP_AddRandomNoiseToEstimate	src/application/health/blood_pressure.c	name	292
+0x818580	BP_GetLatestEstimate	src/application/health/blood_pressure.c	name	12
+0x818590	HRV_ComputeUnusedScore	src/application/health/hrv.c	name	52
+0x8185c4	STRESS_EraseRegion	src/application/health/stress.c	name	10
+0x8185d4	STRESS_BuildHistoryPayload	src/application/health/stress.c	name	194
+0x8186a0	LOG_FindStressDayRecord	src/application/storage/logs.c	name	50
+0x8186dc	LOG_InitializeStress	src/application/storage/logs.c	name	32
+0x818708	STRESS_StartPeriodicMeasurement	src/application/health/stress.c	name	70
+0x81875c	STRESS_TickPeriodicMeasurement	src/application/health/stress.c	name	112
+0x8187d4	prf_add_profile	src/vendor/bluex_sdk/ble_stack.c	address	130
+0x81885c	BLE_NotifyProfilesConnectionClosed	src/vendor/bluex_sdk/ble_stack.c	address	46
+0x818890	BLE_NotifyProfilesConnectionCreated	src/vendor/bluex_sdk/ble_stack.c	address	42
+0x8188c0	BLE_GetProfileTaskForConnection	src/vendor/bluex_sdk/ble_stack.c	address	16
+0x8188d0	BLE_GetProfileEnvById	src/vendor/bluex_sdk/ble_stack.c	address	42
+0x818900	BLE_GetProfileIdFromTask	src/vendor/bluex_sdk/ble_stack.c	address	48
+0x818934	BLE_GetProfileTaskFromId	src/vendor/bluex_sdk/ble_stack.c	address	48
+0x818968	BLE_InitProfiles	src/vendor/bluex_sdk/ble_stack.c	address	108
+0x8189d8	BLE_GetProfileInterface	src/vendor/bluex_sdk/ble_stack.c	address	48
+0x818a08	prf_src_task_get	src/vendor/bluex_sdk/ble_stack.c	address	16
+0x818a18	STATE_SetFactoryMode	src/application/storage/settings.c	name	18
+0x818a30	QRING_DispatchCommandPacket	src/application/protocol/qring.c	name	488
+0x818cd0	prv_creat_timer	src/vendor/bluex_sdk/kernel.c	address	50
+0x818d08	GPIO_ConfigurePinInterrupt	src/vendor/bluex_sdk/drivers.c	name	130
+0x818d8c	GPIO_UpdateDriverRegistration	src/vendor/bluex_sdk/drivers.c	name	32
+0x818db0	prv_timer_handler	src/vendor/bluex_sdk/kernel.c	address	74
+0x818e00	MEAS_ResetPpgMeasurementState	src/application/health/measurement.c	name	20
+0x818e18	BP_EstimateFromHeartRate	src/application/health/blood_pressure.c	name	132
+0x818ea0	puts	src/vendor/arm_runtime/runtime.c	address	28
+0x818ec0	SYS_AllocSoftwareTimer	src/application/system/system.c	name	122
+0x818f48	BLE_SendV2Notification	src/application/ble/ble.c	name	56
+0x818f88	FLASH_ReadData	src/application/storage/flash.c	name	46
+0x818fb6	FLASH_EraseSector	src/application/storage/flash.c	name	24
+0x818fce	FLASH_WriteDataArea	src/application/storage/flash.c	name	30
+0x818fec	SYS_StartSoftwareTimer	src/application/system/system.c	name	32
+0x81900c	TIMER_Stop	src/application/system/timers.c	name	70
+0x819060	BLE_OnParameterRetryTimer	src/application/ble/ble.c	name	8
+0x819068	LED_BlinkIndicator	src/application/drivers/led_button_touch.c	name	24
+0x819088	LED_OnBlinkTimer	src/application/drivers/led_button_touch.c	name	60
+0x8190cc	BLE_GenerateRandomMacAddress	src/application/ble/ble.c	name	34
+0x8190f8	rc_calib_end	src/vendor/bluex_sdk/system.c	address	30
+0x819120	rc_calib_start	src/vendor/bluex_sdk/system.c	address	16
+0x819134	record_add_parse	src/vendor/bluex_sdk/bxfs.c	address	138
+0x8191c8	record_add_write	src/vendor/bluex_sdk/bxfs.c	address	64
+0x819208	record_compare	src/vendor/bluex_sdk/bxfs.c	address	46
+0x819236	record_data_copy	src/vendor/bluex_sdk/bxfs.c	address	100
+0x81929c	record_remove_parse	src/vendor/bluex_sdk/bxfs.c	address	56
+0x8192dc	record_write	src/vendor/bluex_sdk/bxfs.c	address	102
+0x819348	SYS_SetKernelTableEntry	src/vendor/bluex_sdk/drivers.c	address	6
+0x81934e	SYS_ClearTableSlot	src/vendor/bluex_sdk/drivers.c	address	8
+0x819356	ADC_ApplyTrimCode	src/vendor/bluex_sdk/radio.c	address	8
+0x819360	ADC_SetTrimCode	src/vendor/bluex_sdk/radio.c	address	112
+0x8193e0	reg_pad_voltage_init	src/vendor/bluex_sdk/radio.c	address	26
+0x819408	reg_set	src/vendor/bluex_sdk/drivers.c	address	14
+0x819416	reg_set_xtal_current_normal	src/vendor/bluex_sdk/radio.c	address	16
+0x819428	BATT_ConvertVoltageToPercent	src/application/drivers/battery.c	name	104
+0x819494	OTA_CheckRequestValidity	src/vendor/bluex_sdk/ota.c	address	18
+0x8194a8	HR_ResetPeriodicMeasurementState	src/application/health/heart_rate.c	name	10
+0x8194b8	rf_18_8_3v3_dcon_dcoutput_2dbm	src/vendor/bluex_sdk/radio.c	address	286
+0x819634	rf_force_agc_enable	src/vendor/bluex_sdk/radio.c	address	2
+0x819638	rf_init	src/vendor/bluex_sdk/radio.c	address	88
+0x819778	rf_power_setting	src/vendor/bluex_sdk/radio.c	address	20
+0x819790	rf_reg_adjust_bat	src/vendor/bluex_sdk/radio.c	address	148
+0x819834	rf_reg_rd	src/vendor/bluex_sdk/radio.c	address	4
+0x819838	rf_reg_settings_init_mp	src/vendor/bluex_sdk/radio.c	address	8
+0x819840	rf_reg_wr	src/vendor/bluex_sdk/radio.c	address	2
+0x819842	rf_reset	src/vendor/bluex_sdk/radio.c	address	2
+0x819844	rf_rssi_convert	src/vendor/bluex_sdk/radio.c	address	12
+0x819854	ADC_SelectSamplingAnalogConfig	src/vendor/bluex_sdk/drivers.c	name	8
+0x819864	ADC_SelectIdleAnalogConfig	src/vendor/bluex_sdk/drivers.c	name	10
+0x819874	rf_sleep	src/vendor/bluex_sdk/radio.c	address	12
+0x819884	rf_txpwr_dbm_get	src/vendor/bluex_sdk/radio.c	address	4
+0x819888	TIME_GetCurrentUnixSeconds	src/application/system/time.c	name	12
+0x819898	TIME_OnMinuteTimer	src/application/system/time.c	name	224
+0x819990	rwip_eif_get	src/vendor/bluex_sdk/ble_stack.c	address	12
+0x8199a0	rwip_init	src/vendor/bluex_sdk/ble_stack.c	address	126
+0x819a30	rwip_reset	src/vendor/bluex_sdk/ble_stack.c	address	142
+0x819ac4	rwip_schedule	src/vendor/bluex_sdk/ble_stack.c	address	16
+0x819ad8	rwip_sleep	src/vendor/bluex_sdk/ble_stack.c	address	254
+0x819be8	rwip_us_2_lpcycles	src/vendor/bluex_sdk/ble_stack.c	address	12
+0x819bf8	rwip_wakeup_delay_set	src/vendor/bluex_sdk/ble_stack.c	address	12
+0x819c08	OTA_EraseFlashSector	src/application/ble/ota.c	name	10
+0x819c14	section_head_read_all	src/vendor/bluex_sdk/bxfs.c	address	88
+0x819c70	FLASH_WritePageHeader	src/vendor/bluex_sdk/bxfs.c	address	44
+0x819ca0	FLASH_AdvanceWriteOffset	src/vendor/bluex_sdk/bxfs.c	address	44
+0x819cd0	BLE_SetTransmitPendingFlag	src/application/ble/ble.c	name	14
+0x819ce4	QRING_QueuePackets	src/application/protocol/qring.c	name	46
+0x819d14	STEP_SetModeFlag	src/application/health/step_detector.c	name	6
+0x819d20	STATE_SetKcalGoalReached	src/application/storage/settings.c	name	18
+0x819d38	CHARGER_SetChargingFlag	src/application/drivers/charger.c	name	42
+0x819d74	BLE_LoadRadioCalibrationWords	src/vendor/bluex_sdk/radio.c	address	48
+0x819da8	set_func_io_pin	src/vendor/bluex_sdk/drivers.c	address	72
+0x819df4	set_general_io	src/vendor/bluex_sdk/drivers.c	address	8
+0x819ef8	BUTTON_SetCommandValue	src/application/drivers/led_button_touch.c	name	6
+0x819f04	BLE_SetParameterRequestActive	src/application/ble/ble.c	name	6
+0x819f10	set_lld_evt_schedule_scan_patch	src/vendor/bluex_sdk/ble_stack.c	address	52
+0x819f4c	set_lld_pdu_tx_flush_patch	src/vendor/bluex_sdk/ble_stack.c	address	52
+0x819f8c	set_lld_slave_instant_patch	src/vendor/bluex_sdk/ble_stack.c	address	88
+0x819ff4	set_llm_end_evt_defer_patch	src/vendor/bluex_sdk/ble_stack.c	address	12
+0x81a008	BATT_SetMonitorFlag3	src/application/drivers/battery.c	name	6
+0x81a014	set_scan_timeout_patch	src/vendor/bluex_sdk/ble_stack.c	address	38
+0x81a048	set_slave_finetimecnt_patch	src/vendor/bluex_sdk/ble_stack.c	address	52
+0x81a088	set_slave_latency_patch	src/vendor/bluex_sdk/ble_stack.c	address	40
+0x81a0bc	set_smpc_construct_id_addr_type_patch	src/vendor/bluex_sdk/ble_stack.c	address	52
+0x81a0fc	ACT_SetWorkoutState	src/application/health/activity.c	name	8
+0x81a108	SYS_SetStepGoalReachedFlag	src/application/system/system.c	name	18
+0x81a120	STATE_SetResetMagic	src/application/storage/settings.c	name	16
+0x81a134	BATT_SetLevelPercent	src/application/drivers/battery.c	name	6
+0x81a140	ACCEL_OnMotionTimer	src/application/drivers/accelerometer.c	name	22
+0x81a15c	SLEEP_OnStateChange	src/application/health/sleep.c	name	16
+0x81a16c	SLEEP_CopyCurrentDayRecord	src/application/health/sleep.c	name	142
+0x81a200	TIME_ReadCurrentSeconds	src/application/system/time.c	name	8
+0x81a208	SLEEP_GetSessionState	src/application/health/sleep.c	name	6
+0x81a214	MEAS_CheckSkinContact	src/application/health/measurement.c	name	8
+0x81a21c	SLEEP_PostMinuteEvent	src/application/health/sleep.c	name	12
+0x81a260	SLEEP_KickHeartRateCheck	src/application/health/sleep.c	name	10
+0x81a26c	SLEEP_ProcessMinute	src/application/health/sleep.c	name	114
+0x81a344	SLEEP_HandleWakeCheckState	src/application/health/sleep.c	name	202
+0x81a414	SLEEP_HandleAsleepState	src/application/health/sleep.c	name	248
+0x81a510	SLEEP_HandleAwakeState	src/application/health/sleep.c	name	304
+0x81a64c	SLEEP_ResetState	src/application/health/sleep.c	name	22
+0x81a668	ACT_ClassifyAxisMotion	src/application/health/activity.c	name	106
+0x81a6d8	SLEEP_IsDaytime	src/application/health/sleep.c	name	22
+0x81a6f4	QRING_HandleCommand77	src/application/protocol/qring.c	name	22
+0x81a838	QRING_HandleTodayTotals	src/application/protocol/qring.c	name	122
+0x81a8b2	QRING_HandleCommand44	src/application/protocol/qring.c	name	42
+0x81a8dc	QRING_HandleSyncActivity	src/application/protocol/qring.c	name	398
+0x81aa74	QRING_HandleCommand46	src/application/protocol/qring.c	name	66
+0x81aab8	SPORT_SendLiveUpdate	src/application/health/activity.c	name	164
+0x81ab60	smpc_construct_id_addr_type_patch_c	src/vendor/bluex_sdk/ble_stack.c	address	12
+0x81ab6c	smt_get_range	src/vendor/bluex_sdk/radio.c	address	60
+0x81abac	soc_init	src/vendor/bluex_sdk/system.c	address	78
+0x81ac0c	sorted_list_insert	src/vendor/bluex_sdk/bxfs.c	address	70
+0x81ac58	SPO2_StartPeriodicMeasurement	src/application/health/spo2.c	name	70
+0x81acac	V2_SendSpo2History	src/application/protocol/v2.c	name	80
+0x81acfc	SPO2_UpdateHourMaxMin	src/application/health/spo2.c	name	64
+0x81ad40	SPO2_FlushHourToLog	src/application/health/spo2.c	name	42
+0x81ad74	LOG_ReadSpo2Day	src/application/storage/logs.c	name	122
+0x81adf8	SPO2_StoreHourlyValueStub	src/application/health/spo2.c	name	2
+0x81adfc	ACT_PushDailySteps	src/application/health/activity.c	name	24
+0x81ae18	STEP_GetRecentStepCount	src/application/health/step_detector.c	name	14
+0x81ae2c	ACT_WriteHourlyEntry	src/application/health/activity.c	name	154
+0x81aed4	SLEEP_IsAsleep	src/application/health/sleep.c	name	6
+0x81aee0	ACT_GetTodayKcal	src/application/health/activity.c	name	6
+0x81aeec	ACT_GetTodayDistance	src/application/health/activity.c	name	14
+0x81af00	ACT_GetTodayTotalsField38	src/application/health/activity.c	name	6
+0x81af0c	ACT_GetTodaySteps	src/application/health/activity.c	name	6
+0x81af18	ACT_GetTodayActiveMinutes	src/application/health/activity.c	name	8
+0x81af24	ACT_ResetDailyTotals	src/application/health/activity.c	name	38
+0x81af50	ACT_BuildHourlyEntry	src/application/health/activity.c	name	60
+0x81af90	ACT_ProcessMinuteTick	src/application/health/activity.c	name	142
+0x81b028	LOG_EraseAllRegions	src/application/storage/logs.c	name	18
+0x81b040	QRING_GetCommand46Status	src/application/protocol/qring.c	name	4
+0x81b044	LOG_FindActivityDayRecord	src/application/storage/logs.c	name	16
+0x81b05c	SYS_HookUnusedA	src/application/system/system.c	name	2
+0x81b060	ACT_RebuildTodayTotals	src/application/health/activity.c	name	182
+0x81b124	SLEEP_AppendStageSegment	src/application/health/sleep.c	name	680
+0x81b3dc	SLEEP_TrimSessionEnd	src/application/health/sleep.c	name	136
+0x81b468	LOG_ReadSleepDay	src/application/storage/logs.c	name	66
+0x81b4b4	ACT_AddTodayCalories	src/application/health/activity.c	name	10
+0x81b4c4	ACT_AddTodayDistance	src/application/health/activity.c	name	10
+0x81b4d4	ACT_AddTodaySteps	src/application/health/activity.c	name	18
+0x81b4f0	ACT_UpdateDistanceGoal	src/application/health/activity.c	name	44
+0x81b528	LOG_ClearHistoryOnReset	src/application/storage/logs.c	name	8
+0x81b530	SPORT_UpdateHeartRate	src/application/health/activity.c	name	184
+0x81b5ec	SPORT_ResetWorkoutState	src/application/health/activity.c	name	8
+0x81b5f4	ACT_FinalizeActivitySession	src/application/health/activity.c	name	184
+0x81b6b8	SPORT_FindWorkoutByStartTime	src/application/health/activity.c	name	82
+0x81b714	SPORT_ReadSummaryIfNewer	src/application/health/activity.c	name	70
+0x81b760	SPORT_PauseWorkout	src/application/health/activity.c	name	8
+0x81b76c	SPORT_SendWorkoutDetail	src/application/health/activity.c	name	240
+0x81b85c	SPORT_HandleHistoryRequest	src/application/health/activity.c	name	98
+0x81b8be	SPORT_EncodeSummaryField	src/application/health/activity.c	name	24
+0x81b978	SPORT_EncodeSummary	src/application/health/activity.c	name	110
+0x81b9fc	SPORT_ResumeWorkout	src/application/health/activity.c	name	8
+0x81ba04	SPORT_ScanLog	src/application/health/activity.c	name	124
+0x81ba8c	SPORT_StartWorkout	src/application/health/activity.c	name	38
+0x81babc	ACT_StopWorkout	src/application/health/activity.c	name	10
+0x81bac8	SPORT_Initialize	src/application/health/activity.c	name	20
+0x81bae0	LOG_ClearHistory	src/application/storage/logs.c	name	28
+0x81bb00	FLASH_EraseLogSector	src/application/storage/flash.c	name	18
+0x81bb14	SPORT_StoreWorkoutRecord	src/application/health/activity.c	name	82
+0x81bb70	SPORT_OnSecondTimer	src/application/health/activity.c	name	8
+0x81bb78	MATH_ComputeSquareRoot	src/vendor/arm_runtime/runtime.c	name	66
+0x81bbc0	SYS_WriteResetControl	src/vendor/bluex_sdk/system.c	address	10
+0x81bbd0	ACT_TakeAxisMotionCount	src/application/health/activity.c	name	10
+0x81bbe0	ACT_WriteHourlyRecord	src/application/health/activity.c	name	88
+0x81bc40	ACT_OnStepCountNotifyTimer	src/application/health/activity.c	name	38
+0x81bc6c	STK8321_ClearInterrupts	src/application/drivers/accelerometer.c	name	98
+0x81bcd4	STK8321_EnableSlopeWakeup	src/application/drivers/accelerometer.c	name	104
+0x81bd3c	STK8321_ReadRegister	src/application/drivers/accelerometer.c	name	52
+0x81bd74	STK8321_WriteRegister	src/application/drivers/accelerometer.c	name	24
+0x81bd90	STK8321_Initialize	src/application/drivers/accelerometer.c	name	78
+0x81bde4	HR_StopPeriodicMeasurement	src/application/health/heart_rate.c	name	26
+0x81be04	TIME_WriteHardwareClock	src/application/system/time.c	name	50
+0x81be3c	sys_after_wakeup	src/application/system/system.c	address	52
+0x81be74	sys_before_enter_sleep	src/vendor/bluex_sdk/system.c	address	2
+0x81be78	SETTINGS_IsAutoSpo2Enabled	src/application/storage/settings.c	name	10
+0x81be88	SETTINGS_SetAutoSpo2Enabled	src/application/storage/settings.c	name	32
+0x81beac	sys_setup	src/vendor/bluex_sdk/system.c	address	134
+0x81bf3c	sysc_awo_clk_div_ble_mac_para0_m1_setf	src/vendor/bluex_sdk/system.c	address	20
+0x81bf54	sysc_awo_clk_sel_ble_mac_setf	src/vendor/bluex_sdk/system.c	address	18
+0x81bf6c	srst_awo	src/vendor/bluex_sdk/system.c	address	18
+0x81bf84	sysc_awo_o_ldo_setup_time_setf	src/vendor/bluex_sdk/system.c	address	14
+0x81bf98	sysc_awo_reg_pmu_timer_pack	src/vendor/bluex_sdk/system.c	address	26
+0x81bfb8	SETTINGS_IsAutoHeartRateEnabled	src/application/storage/settings.c	name	10
+0x81bfc8	HRV_IsEnabled	src/application/health/hrv.c	name	12
+0x81bfd8	SETTINGS_IsAutoStressEnabled	src/application/storage/settings.c	name	12
+0x81bfe8	SETTINGS_SetAutoHeartRateEnabled	src/application/storage/settings.c	name	32
+0x81c00c	SETTINGS_SetAutoHrvEnabled	src/application/storage/settings.c	name	18
+0x81c024	SETTINGS_SetAutoStressEnabled	src/application/storage/settings.c	name	18
+0x81c03c	sysctrl_32k_clk_init	src/vendor/bluex_sdk/system.c	address	54
+0x81c07c	sysctrl_awo_init	src/vendor/bluex_sdk/system.c	address	52
+0x81c0b8	sysctrl_awo_modem_clk_init	src/vendor/bluex_sdk/system.c	address	16
+0x81c0cc	sysctrl_awo_pd_onoff_sw	src/vendor/bluex_sdk/system.c	address	50
+0x81c104	sysctrl_awo_power_domain_ctrl_init	src/vendor/bluex_sdk/system.c	address	22
+0x81c120	sysctrl_awo_set_sram_retention_vdd	src/vendor/bluex_sdk/system.c	address	20
+0x81c138	sysctrl_set_ahb_apb_blemac_clk	src/vendor/bluex_sdk/system.c	address	62
+0x81c180	SETTINGS_EraseSettingsBlock	src/application/storage/settings.c	name	12
+0x81c18c	SETTINGS_FillDefaults	src/application/storage/settings.c	name	202
+0x81c26c	SETTINGS_IsImperialUnits	src/application/storage/settings.c	name	10
+0x81c27c	SETTINGS_GetCalorieGoal	src/application/storage/settings.c	name	6
+0x81c288	SETTINGS_GetDistanceGoal	src/application/storage/settings.c	name	6
+0x81c294	SETTINGS_GetStepGoal	src/application/storage/settings.c	name	6
+0x81c2a0	SETTINGS_CheckBlockValid	src/application/storage/settings.c	name	30
+0x81c2c4	SETTINGS_SetImperialUnits	src/application/storage/settings.c	name	32
+0x81c2e8	SETTINGS_StoreTimeSyncStamp	src/application/storage/settings.c	name	6
+0x81c2f4	SETTINGS_SetUserGoals	src/application/storage/settings.c	name	36
+0x81c31c	SETTINGS_SetMinuteGoals	src/application/storage/settings.c	name	28
+0x81c33c	SETTINGS_StoreUserProfile	src/application/storage/settings.c	name	28
+0x81c35c	SETTINGS_SaveBlockToFlash	src/application/storage/settings.c	name	24
+0x81c378	SETTINGS_SaveIfChanged	src/application/storage/settings.c	name	38
+0x81c3a4	LOG_FlushIfTimeSet	src/application/storage/logs.c	name	24
+0x81c3c0	ACT_RebuildAfterTimeChange	src/application/health/activity.c	name	12
+0x81c3cc	SETTINGS_ResetToDefaults	src/application/storage/settings.c	name	50
+0x81c404	SYS_PowerOffDevice	src/application/system/system.c	name	122
+0x81c490	V2_HandleRebootCommand	src/application/protocol/v2.c	name	40
+0x81c4bc	SYS_QueuePowerOffRequest	src/application/system/system.c	name	14
+0x81c4cc	SPO2_TickPeriodicMeasurement	src/application/health/spo2.c	name	50
+0x81c504	HR_TickPeriodicMeasurement	src/application/health/heart_rate.c	name	258
+0x81c614	SYS_SeedRandomGenerator	src/vendor/bluex_sdk/system.c	address	16
+0x81c628	try_to_update_rf_param_with_bat	src/vendor/bluex_sdk/radio.c	address	42
+0x81c65c	try_to_update_rf_param_with_temp	src/vendor/bluex_sdk/system.c	address	42
+0x81c690	lzo_u2p	src/vendor/minilzo/minilzo.c	address	6
+0x81c696	LOG_EraseRegion	src/application/storage/logs.c	name	78
+0x81c6e4	LOG_FindLastRecordAddress	src/application/storage/logs.c	name	62
+0x81c722	LOG_FindDayRecord	src/application/storage/logs.c	name	94
+0x81c780	LOG_WriteDayRecord	src/application/storage/logs.c	name	112
+0x81c7f0	TIME_ConvertUnixToDeviceTime	src/application/system/time.c	name	26
+0x81c810	STATE_StoreFirstTimeSync	src/application/storage/settings.c	name	18
+0x81c828	STATE_ClearFirstSetTime	src/application/storage/settings.c	name	14
+0x81c83c	V2_CleanupGattProfile	src/application/protocol/v2.c	name	2
+0x81c83e	V2_OnGattOperationComplete	src/application/protocol/v2.c	name	4
+0x81c842	V2_CreateGattProfile	src/application/protocol/v2.c	name	2
+0x81c844	V2_DestroyGattProfile	src/application/protocol/v2.c	name	16
+0x81c854	V2_InitGattProfile	src/application/protocol/v2.c	name	116
+0x81c8e4	BLE_GetV2ProfileInterface	src/application/ble/ble.c	name	4
+0x81c8ec	V2_OnGattReadRequest	src/application/protocol/v2.c	name	64
+0x81c934	V2_OnGattWriteRequest	src/application/protocol/v2.c	name	54
+0x81c970	QRING_CleanupGattProfile	src/application/protocol/qring.c	name	2
+0x81c972	QRING_OnGattCompleteEvent	src/application/protocol/qring.c	name	4
+0x81c976	QRING_CreateGattProfile	src/application/protocol/qring.c	name	2
+0x81c978	QRING_DestroyGattProfile	src/application/protocol/qring.c	name	16
+0x81c988	QRING_InitGattProfile	src/application/protocol/qring.c	name	116
+0x81ca18	BLE_GetV1ProfileInterface	src/application/ble/ble.c	name	4
+0x81ca20	QRING_OnGattReadRequest	src/application/protocol/qring.c	name	64
+0x81ca68	QRING_OnGattWriteRequest	src/application/protocol/qring.c	name	54
+0x81caa4	RTC_GetTicks32k	src/application/system/time.c	name	6
+0x81cab0	VC30F_ReadRegisters	src/application/drivers/ppg.c	name	54
+0x81caec	VC30F_WriteRegisters	src/application/drivers/ppg.c	name	54
+0x81cb28	BATT_UpdateVoltageAverage	src/application/drivers/battery.c	name	128
+0x81cbac	BATT_RunMonitorReading	src/application/drivers/battery.c	name	544
+0x81cde4	BATT_StartMonitorTimer	src/application/drivers/battery.c	name	60
+0x81ce38	BATT_ScheduleMonitorBurst	src/application/drivers/battery.c	name	54
+0x81ce8c	BATT_UpdatePercentEstimate	src/application/drivers/battery.c	name	110
+0x81cf00	VC30F_Initialize	src/application/drivers/ppg.c	name	36
+0x81cf28	VC30F_PackRawStream	src/application/drivers/ppg.c	name	144
+0x81cfbc	VC30F_PackRawStreamTwoSlots	src/application/drivers/ppg.c	name	118
+0x81d038	VC30F_DecreaseLedCurrent	src/application/drivers/ppg.c	name	66
+0x81d07c	VC30F_AdjustSlotForSignalLevel	src/application/drivers/ppg.c	name	194
+0x81d148	VC30F_AdjustGainAndCurrent	src/application/drivers/ppg.c	name	198
+0x81d210	VC30F_DetectGainOscillation	src/application/drivers/ppg.c	name	74
+0x81d260	VC30F_MarkAdjustedFifoSamples	src/application/drivers/ppg.c	name	66
+0x81d2a8	VC30F_UpdateWearDetection	src/application/drivers/ppg.c	name	200
+0x81d380	VC30F_CalibrateOscillator	src/application/drivers/ppg.c	name	458
+0x81d55c	VC30F_DropSlot	src/application/drivers/ppg.c	name	100
+0x81d5c4	VC30F_CheckNewSamples	src/application/drivers/ppg.c	name	124
+0x81d648	VC30F_ResetMeasurementState	src/application/drivers/ppg.c	name	20
+0x81d660	VC30F_UpdateFifoPointers	src/application/drivers/ppg.c	name	150
+0x81d700	VC30F_GetControlStatusBit	src/application/drivers/ppg.c	name	36
+0x81d728	VC30F_ReadPpgSamples	src/application/drivers/ppg.c	name	76
+0x81d778	VC30F_GetWearState	src/application/drivers/ppg.c	name	166
+0x81d824	VC30F_ParseFifoForWorkMode	src/application/drivers/ppg.c	name	24
+0x81d8c0	VC30F_SetLedIndicator	src/application/drivers/ppg.c	name	256
+0x81d9c8	QRING_OnFindDeviceTimer	src/application/protocol/qring.c	name	40
+0x81d9f0	VC30F_ConfigureLedIndicatorMode	src/application/drivers/ppg.c	name	36
+0x81da14	VC30F_GetAdjustmentFlags	src/application/drivers/ppg.c	name	32
+0x81da34	VC30F_ReadFifoSamples	src/application/drivers/ppg.c	name	344
+0x81db90	VC30F_ReadFifo	src/application/drivers/ppg.c	name	84
+0x81dbe8	VC30F_ReadStatusRegisters	src/application/drivers/ppg.c	name	434
+0x81dda8	VC30F_ConfigureWorkMode	src/application/drivers/ppg.c	name	436
+0x81df48	VC30F_UpdateSlotLevelCounter	src/application/drivers/ppg.c	name	90
+0x81dfa8	VC30F_FindStatusTableRow	src/application/drivers/ppg.c	name	76
+0x81dff8	VC30F_SetMotionFlag	src/application/drivers/ppg.c	name	6
+0x81e004	VC30F_SetMotionState	src/application/drivers/ppg.c	name	6
+0x81e010	VC30F_SetLedCurrent	src/application/drivers/ppg.c	name	54
+0x81e048	VC30F_SetPdGain	src/application/drivers/ppg.c	name	288
+0x81e170	VC30F_TriggerSoftReset	src/application/drivers/ppg.c	name	18
+0x81e182	VC30F_StartSampling	src/application/drivers/ppg.c	name	38
+0x81e1a8	VC30F_AdjustSlots	src/application/drivers/ppg.c	name	156
+0x81e248	VC30F_StopMeasurement	src/application/drivers/ppg.c	name	40
+0x81e274	VC30F_SetFifoThresholdAndSlots	src/application/drivers/ppg.c	name	112
+0x81e2e8	VC30F_RunWearDetector	src/application/drivers/ppg.c	name	1118
+0x81e774	MEAS_IsPpgIdle	src/application/health/measurement.c	name	16
+0x81e788	VC30F_LearnCalibrationLevel	src/application/drivers/ppg.c	name	296
+0x81e8bc	VC30F_ResetCalibrationLearner	src/application/drivers/ppg.c	name	22
+0x81e8d8	VC30F_IsSensorPresent	src/application/drivers/ppg.c	name	26
+0x81e8f4	VC30F_ReadMode8Samples	src/application/drivers/ppg.c	name	166
+0x81e9a4	VC30F_ApplyFactoryMode8	src/application/drivers/ppg.c	name	24
+0x81e9c0	VC30F_MeasureOscillatorRate	src/application/drivers/ppg.c	name	162
+0x81ea70	VC30F_ReadChipId	src/application/drivers/ppg.c	name	26
+0x81ea8a	VC30F_IsWorn	src/application/drivers/ppg.c	name	18
+0x81ea9c	VC30F_DetectMotion	src/application/drivers/ppg.c	name	102
+0x81eb08	VC30F_ApplyPpgConfig	src/application/drivers/ppg.c	name	40
+0x81eb34	VC30F_ProcessSampleBatch	src/application/drivers/ppg.c	name	68
+0x81eddc	VC30F_ResetSensor	src/application/drivers/ppg.c	name	8
+0x81ede4	MEAS_OnWearCheckFinished	src/application/health/measurement.c	name	52
+0x81ee1c	Reset_Handler	src/application/system/system.c	name	8
+0x81ee2c	SYS_ApplicationEntryInit	src/application/system/system.c	name	70

@@ -7,6 +7,7 @@
 typedef undefined4 code();  // a function Ghidra knows only by its address
 typedef signed char sbyte;
 typedef long long longlong;  // repeats of what types.h has are allowed in C11 and later
+typedef unsigned long long undefined8;
 typedef int int3;
 typedef long long int5, int6, int7;
 typedef unsigned long long uint5, uint6, uint7, undefined5, undefined6, undefined7;
@@ -44,18 +45,11 @@ void halt_baddata(void) __attribute__((noreturn));
 #define CONCAT11(hi, lo) ((undefined2)(((undefined8)(hi) << 8) | ((undefined8)(lo) & 0xffULL)))
 #define CONCAT12(hi, lo) ((undefined4)(((undefined8)(hi) << 16) | ((undefined8)(lo) & 0xffffULL)))
 #define CONCAT13(hi, lo) ((undefined4)(((undefined8)(hi) << 24) | ((undefined8)(lo) & 0xffffffULL)))
-#define CONCAT14(hi, lo) ((undefined8)(((undefined8)(hi) << 32) | ((undefined8)(lo) & 0xffffffffULL)))
-#define CONCAT15(hi, lo) ((undefined8)(((undefined8)(hi) << 40) | ((undefined8)(lo) & 0xffffffffffULL)))
-#define CONCAT16(hi, lo) ((undefined8)(((undefined8)(hi) << 48) | ((undefined8)(lo) & 0xffffffffffffULL)))
-#define CONCAT17(hi, lo) ((undefined8)(((undefined8)(hi) << 56) | ((undefined8)(lo) & 0xffffffffffffffULL)))
 #define CONCAT21(hi, lo) ((undefined4)(((undefined8)(hi) << 8) | ((undefined8)(lo) & 0xffULL)))
 #define CONCAT22(hi, lo) ((undefined4)(((undefined8)(hi) << 16) | ((undefined8)(lo) & 0xffffULL)))
-#define CONCAT24(hi, lo) ((undefined8)(((undefined8)(hi) << 32) | ((undefined8)(lo) & 0xffffffffULL)))
-#define CONCAT26(hi, lo) ((undefined8)(((undefined8)(hi) << 48) | ((undefined8)(lo) & 0xffffffffffffULL)))
 #define CONCAT31(hi, lo) ((undefined4)(((undefined8)(hi) << 8) | ((undefined8)(lo) & 0xffULL)))
 #define CONCAT44(hi, lo) ((undefined8)(((undefined8)(hi) << 32) | ((undefined8)(lo) & 0xffffffffULL)))
 #define SBORROW4(a, b) (__builtin_sub_overflow_p((int)(a), (int)(b), (int)0))
 #define SUB21(v, off) ((undefined1)((undefined8)(v) >> (8 * (off))))
 #define SUB41(v, off) ((undefined1)((undefined8)(v) >> (8 * (off))))
 #define SUB43(v, off) ((undefined4)((undefined8)(v) >> (8 * (off))))
-#define ZEXT48(v) ((undefined8)(undefined4)(v))

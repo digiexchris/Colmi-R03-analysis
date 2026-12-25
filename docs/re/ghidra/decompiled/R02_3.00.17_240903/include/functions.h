@@ -2,198 +2,188 @@
 #pragma once
 
 // ROM and other functions outside the application
-undefined FUN_0000018c();  // 0x18c
-undefined __aeabi_uidivmod();  // 0x1a00
-undefined __aeabi_idivmod();  // 0x1a2c
-undefined __aeabi_uldivmod();  // 0x1a54
+ushort crc16calc(ushort crc, void * data, uint length);  // 0x18c
+ulonglong __aeabi_uidivmod(uint numerator, uint denominator);  // 0x1a00
+longlong __aeabi_idivmod(int numerator, int denominator);  // 0x1a2c
+ulonglong __aeabi_uldivmod(ulonglong numerator, ulonglong denominator);  // 0x1a54
 int rand(void);  // 0x1ab4
 void srand(uint __seed);  // 0x1ac6
-undefined __aeabi_memcpy8();  // 0x1ad8
-undefined __aeabi_memset8();  // 0x1afc
-undefined __aeabi_memclr8();  // 0x1b0a
+void __aeabi_memcpy8(void * dest, void * src, uint length);  // 0x1ad8
+void __aeabi_memset8(void * dest, uint length, int value);  // 0x1afc
+void __aeabi_memclr8(void * dest, uint length);  // 0x1b0a
 int memcmp(void * __s1, void * __s2, size_t __n);  // 0x1b20
-undefined _ll_shift_l();  // 0x1b4c
-undefined _ll_ushift_r();  // 0x1b6c
+ulonglong _ll_shift_l(ulonglong value, int shiftCount);  // 0x1b4c
+ulonglong _ll_ushift_r(ulonglong value, int shiftCount);  // 0x1b6c
 undefined __ARM_common_switch8();  // 0x1b8e
-undefined ahi_init();  // 0x1be0
-undefined attm_svc_create_db();  // 0x2b14
-undefined attmdb_add_service();  // 0x2cac
-undefined co_list_extract();  // 0x50b8
-undefined co_list_init();  // 0x51ce
-undefined co_list_pop_front();  // 0x5328
-undefined co_list_push_back();  // 0x533c
-undefined ea_init();  // 0x59ac
-undefined ea_timer_target_get();  // 0x5dd0
-undefined em_buf_tx_free();  // 0x5f1c
-undefined gapm_get_address_type();  // 0x7d8c
-undefined h4tl_init();  // 0xaeb4
-undefined hci_init();  // 0xc1dc
-undefined hci_reset();  // 0xe570
-undefined hci_send_2_host();  // 0xe64c
-undefined ke_event_schedule();  // 0xee1c
-undefined ke_flush();  // 0xeecc
-undefined ke_free();  // 0xef10
-undefined ke_init();  // 0xf0ac
-undefined ke_malloc();  // 0xf0f4
-undefined ke_mem_init();  // 0xf200
-undefined ke_msg_alloc();  // 0xf248
-undefined ke_msg_send();  // 0xf2b8
-undefined ke_msg_send_basic();  // 0xf2e0
-undefined ke_sleep_check();  // 0xf362
-undefined ke_state_get();  // 0xf374
-undefined ke_state_set();  // 0xf3d0
-undefined ke_task_create();  // 0xf49c
-undefined ke_task_msg_flush();  // 0xf57c
-undefined ke_timer_active();  // 0xf6a0
-undefined ke_timer_clear();  // 0xf6cc
-undefined ke_timer_set();  // 0xf7d4
-undefined ke_timer_target_get();  // 0xf88c
-undefined lld_evt_schedule_next();  // 0x17344
-undefined rwble_hl_init();  // 0x1af80
-undefined rwble_init();  // 0x1afb8
-undefined rwble_reset();  // 0x1b0d8
-undefined rwble_sleep_check();  // 0x1b120
-undefined FUN_00101f04();  // 0x101f04
-undefined FUN_00101fb8();  // 0x101fb8
-undefined FUN_0010218c();  // 0x10218c
-undefined FUN_001021c0();  // 0x1021c0
-undefined FUN_001021ee();  // 0x1021ee
-undefined FUN_001023ee();  // 0x1023ee
-undefined FUN_00102da2();  // 0x102da2
-undefined FUN_00102e14();  // 0x102e14
-undefined FUN_00102e46();  // 0x102e46
-undefined FUN_001030b4();  // 0x1030b4
-undefined FUN_0010312a();  // 0x10312a
-undefined FUN_001031c2();  // 0x1031c2
-undefined FUN_001031e6();  // 0x1031e6
-undefined FUN_00103232();  // 0x103232
-undefined FUN_001033ba();  // 0x1033ba
-undefined FUN_001033f0();  // 0x1033f0
-undefined FUN_0010340e();  // 0x10340e
-undefined FUN_00103460();  // 0x103460
-undefined FUN_0010347c();  // 0x10347c
-undefined FUN_001034b4();  // 0x1034b4
-undefined FUN_001034c0();  // 0x1034c0
-undefined FUN_00103540();  // 0x103540
-undefined FUN_001035d8();  // 0x1035d8
-undefined FUN_001038c2();  // 0x1038c2
-undefined FUN_00103a4c();  // 0x103a4c
+void ahi_init(void);  // 0x1be0
+byte attm_svc_create_db(ushort * shdl, ushort uuid, byte * cfg_flag, byte max_nb_att, byte * att_tbl, ushort dest_id, void * att_db, byte svc_perm);  // 0x2b14
+byte attmdb_add_service(void * svc_desc);  // 0x2cac
+bool co_list_extract(void * list, void * list_hdr, byte nb_following);  // 0x50b8
+void co_list_init(void * list);  // 0x51ce
+void * co_list_pop_front(void * list);  // 0x5328
+void co_list_push_back(void * list, void * list_hdr);  // 0x533c
+void ea_init(bool reset);  // 0x59ac
+uint ea_timer_target_get(uint current_time);  // 0x5dd0
+bool em_buf_tx_free(void * desc_to_be_freed);  // 0x5f1c
+byte gapm_get_address_type(void);  // 0x7d8c
+void h4tl_init(byte tl_type, void * eif);  // 0xaeb4
+void hci_init(void);  // 0xc1dc
+void hci_reset(void);  // 0xe570
+void hci_send_2_host(void * param);  // 0xe64c
+uint ke_event_get_all(void);  // 0xee00
+void ke_event_schedule(void);  // 0xee1c
+void ke_event_set(byte event_type);  // 0xee90
+void ke_flush(void);  // 0xeecc
+void ke_free(void * mem_ptr);  // 0xef10
+void ke_init(void);  // 0xf0ac
+void * ke_malloc(uint size, byte type);  // 0xf0f4
+void ke_mem_init(byte type, byte * heap, ushort heap_size);  // 0xf200
+void * ke_msg_alloc(ushort id, ushort dest_id, ushort src_id, ushort param_len);  // 0xf248
+void ke_msg_send(void * param_ptr);  // 0xf2b8
+void ke_msg_send_basic(ushort id, ushort dest_id, ushort src_id);  // 0xf2e0
+bool ke_sleep_check(void);  // 0xf362
+byte ke_state_get(ushort id);  // 0xf374
+void ke_state_set(ushort id, byte state_id);  // 0xf3d0
+byte ke_task_create(byte task_type, void * p_task_desc);  // 0xf49c
+void ke_task_msg_flush(ushort task);  // 0xf57c
+bool ke_timer_active(ushort timer_id, ushort task_id);  // 0xf6a0
+void ke_timer_clear(ushort timerid, ushort task);  // 0xf6cc
+void ke_timer_set(ushort timer_id, ushort task, uint delay);  // 0xf7d4
+uint ke_timer_target_get(void);  // 0xf88c
+void lld_evt_deferred_elt_push(void * elt, byte type, byte rx_desc_cnt);  // 0x15f74
+void * lld_evt_elt_wait_get(void * elt);  // 0x162e8
+void lld_evt_schedule_next(void * elt);  // 0x17344
+void rwble_hl_init(void);  // 0x1af80
+void rwble_init(void);  // 0x1afb8
+void rwble_isr(void);  // 0x1b01c
+void rwble_reset(void);  // 0x1b0d8
+bool rwble_sleep_check(void);  // 0x1b120
 
-// ble/ble.c
+// application/ble/ble.c
+void BLE_MAC_IRQHandler(void);
+int appm_add_svc(void);
+void appm_init(void);
+void app_dis_add_dis(void);
+ushort BLE_GetEmptyDeviceName(byte *name);
+void BLE_UnusedAdvertisingHook(void);
+void BLE_StartFastAdvertising(void);
+void BLE_InitializeServices(void);
+void BLE_StartSlowAdvertising(void);
+void BLE_OnStartSlowAdvertising(void);
+void BLE_OnFastAdvertisingTimeout(void);
+void app_set_dev_cfg(void *cfg);
+void BLE_AddV2Service(void);
+void BLE_AddV1Service(void);
+void BLE_InitializeColmiServices(void);
 int BLE_RegisterGattService(ushort *serviceHandle,byte *serviceTemplate,byte *charSelectMask,byte charCount,byte *handleOut,ushort serviceUuid,byte *charTemplate,byte flags);
 void BLE_CancelAirOperation(void);
+void BLE_SendStartAdvertising(void *command);
 void BLE_SendCancelCommand(void);
 void BLE_SendDisconnectCmd(void);
+void BLE_OnParameterRequestTimeout(void);
 void BLE_StartInitialConnectionProfile(void);
+void BLE_ResetConnectionProfile(void);
+void BLE_InitConnectionProfiles(void);
 void BLE_SetConnectionProfile(byte profile,ushort durationMs);
 void BLE_LeaveInitialConnectionProfile(void);
 void BLE_SelectParamsForPhoneName(int hasName,byte *payload);
-undefined4 FUN_0080da68(void);
+int BLE_ApplyPendingConnectionProfile(void);
 void BLE_EnterSlowConnectionProfile(void);
+void BLE_CancelParameterTimer(void);
 void BLE_DisconnectLink(void);
-undefined2 BLE_GetMaxPacketSize(void);
-void BLE_SetRadioCalibrationWord(uint calibrationValue);
-void BLE_SetRadioCalibrationWord2(uint calValue);
-void BLE_SetRadioCalibrationWord3(uint calibrationWord);
-void BLE_SetRadioCalibrationWord4(ushort calValue);
-undefined1 * BLE_LoadOrCreateMacAddress(void);
-undefined4 FUN_0080f688(undefined4 param_1,byte *param_2,undefined4 param_3);
-byte * BLE_GetOtaProfileInterface(void);
+int BLE_RequestMtuExchange(void);
+ushort BLE_GetMaxPacketSize(void);
+byte BLE_IsConnected(void);
+int BLE_SendV1Notification(byte *data,uint length);
+void BLE_SendNotification(byte *data,uint length,ushort handle);
+void BLE_FlushTransmitQueues(void);
+void BLE_ResetTransmitQueues(void);
+byte * BLE_LoadOrCreateMacAddress(void);
 void BLE_RequestConnectionParameters(byte *params);
 void BLE_SendConnectionParameterRequest(void);
 void BLE_UpdateDeviceName(void);
-uint FUN_008102c0(int param_1,int param_2);
-byte * BLE_GetDeviceInfoProfileInterface(void);
-undefined4 FUN_008104a0(undefined4 param_1,byte *param_2,undefined4 param_3,undefined4 param_4);
-undefined4 FUN_00811be4(undefined4 param_1,undefined2 *param_2,undefined4 param_3,uint param_4);
-undefined4 FUN_00811ca8(undefined4 param_1,char *param_2,undefined4 param_3,undefined4 param_4);
-void BLE_InitRadioRegisters(void);
-int BLE_GetParamValue(uint paramIndex,byte *ioLength,byte *outValue,uint paramValue);
-byte BLE_SetParamValue(uint paramId,byte length,byte *value);
+int diss_value_req_ind_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+int gapc_cmp_evt_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+int gapc_connection_req_ind_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+int gapc_disconnect_ind_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+int gapc_get_dev_info_req_ind_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+int gapc_set_dev_info_req_ind_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+int gapm_cmp_evt_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+int gapm_device_ready_ind_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+int gapm_gen_rand_nb_ind_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+int gapm_profile_added_ind_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+int gattc_cmp_evt_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+int gattc_mtu_changed_ind_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+uint BLE_BuildAdvertisingData(void);
+uint BLE_BuildScanResponse(void);
+void osapp_gapc_param_update_cfm(ushort msgid,void *param,ushort dest_id,ushort src_id);
 void PROFILE_DeriveStrideAndWeightFactor(byte sex,uint heightCm,uint weightKg);
-undefined8 FUN_008187d4(int param_1,undefined2 *param_2);
-void BLE_NotifyProfilesConnectionClosed(byte connectionIndex,byte reason);
-void BLE_NotifyProfilesConnectionCreated(byte connectionIndex);
-uint BLE_GetProfileTaskForConnection(ushort *profileEnv,int connectionIndex);
-byte * BLE_GetProfileEnvById(ushort profileId);
-uint BLE_GetProfileIdFromTask(uint task);
-uint BLE_GetProfileTaskFromId(uint profileId);
-void BLE_InitProfiles(bool reset);
-byte * BLE_GetProfileInterface(byte profileId);
-void FUN_00819060(void);
+void BLE_PauseAdvertisingWhenStill(void);
+int BLE_SendV2Notification(byte *data,uint length);
+void BLE_OnParameterRetryTimer(void);
 void BLE_GenerateRandomMacAddress(byte *macAddress);
 void BLE_SetTransmitPendingFlag(void);
-void BLE_LoadRadioCalibrationWords(byte tableSelect);
+void BLE_SetParameterRequestActive(byte active);
 byte * BLE_GetV2ProfileInterface(void);
 byte * BLE_GetV1ProfileInterface(void);
 
-// ble/ota.c
+// application/ble/ota.c
 uint OTA_GetTransferProgressPercent(void);
-void OTA_WriteStagingHeader(byte *otaEnv);
-int OTA_CreateBxotaService(byte *taskEnv,ushort *startHandle,ushort appTask,uint securityLevel);
-void OTA_WriteDataBlock(ushort *otaEnv,uint segmentIndex,byte *data,uint length);
-int OTA_HandleControlWrite(byte *command,uint task,int state,uint connectionIndex);
-undefined4 FUN_00811d14(undefined4 param_1,char *param_2,uint param_3,uint param_4);
+void OTA_ProgramFlash(uint address,byte *data,uint length);
+int OTA_HandleStatusRequest(byte *data,uint length);
+int OTA_HandleFinish(byte *data,uint length);
+int OTA_HandleApply(byte *data,uint length);
+int OTA_HandleStart(byte *data,uint length);
+int OTA_HandleData(byte *data,uint length);
+int OTA_HandlePrepare(byte *data,uint length);
+int OTA_GetTransferStatus(byte *status);
+void OTA_SetReplyCallback(void *callback);
+uint OTA_GetProgressPercent(void);
 void OTA_ClearStateFlag(void);
-int OTA_CheckRequestValidity(int state,byte *otaEnv,uint connectionIndex);
+void OTA_OnRebootTimer(void);
+void OTA_EraseFlashSector(uint address);
 
-// drivers/accelerometer.c
+// application/drivers/accelerometer.c
 void STK8321_SetSlowSampling(void);
 void ACCEL_RequestWakeUpConfig(void);
 void STK8321_SetLowPowerMode(void);
 void STK8321_ConfigureFifoMode(void);
+int ACCEL_DetectAndConfigure(void);
 void ACCEL_FlagInterruptPending(void);
 void ACCEL_ApplyWakeUpInterruptConfig(void);
 void ACCEL_ClearStk8321Interrupts(void);
-void FUN_00812464(void);
+void ACCEL_OnPendingConfiguration(void);
 void ACCEL_DrainFifoToBuffer(void);
 uint SC7A20_ReadRegister(byte registerAddress,byte *buffer,int length);
 void ACCEL_ConfigureAccelerometerChip(void);
 uint SC7A20_WriteRegister(byte registerAddress,byte value);
+void DA213_Configure(void);
 uint DA213_ReadRegister(byte registerAddress,byte *buffer,int length);
 uint DA213_WriteRegister(byte registerAddress,byte value);
+int ACCEL_GetSecondsSinceMotion(void);
 void ACCEL_ApplyPendingConfig(void);
 void ACCEL_ProcessFifoSamples(void);
 int ACCEL_ReadSamplesForPpg(short *x,short *y,short *z,int count);
+void ACCEL_InitializeProcessing(void);
+void ACCEL_Start(void);
 void ACCEL_RequestStop(void);
 byte ACCEL_GetChipId(void);
 char ACCEL_DetectChip(void);
-undefined4 STK8321_ClearInterrupts(void);
-undefined4 STK8321_EnableSlopeWakeup(void);
+void ACCEL_OnMotionTimer(void);
+int STK8321_ClearInterrupts(void);
+int STK8321_EnableSlopeWakeup(void);
 uint STK8321_ReadRegister(byte registerAddress,byte *buffer,int length);
 uint STK8321_WriteRegister(byte registerAddress,byte value);
 void STK8321_Initialize(void);
 
-// drivers/battery.c
-void ADC_HookUnused0(void);
-void ADC_HookUnused1(void);
-void ADC_HookUnused2(void);
-void ADC_HookUnused3(void);
-void ADC_HookUnused4(void);
-void ADC_UpdateDriverRegistration(void *driver,int action);
-int FUN_0080ba5c(void);
-ushort FUN_0080baf0(undefined4 param_1);
-uint ADC_ReadAverage(byte channel);
-int ADC_OpenDriver(byte *adcContext,uint param2,uint param3,uint param4);
-uint ADC_ConvertChannel(byte *adcDriver,byte channel,ushort *rawValue);
-void ADC_SetSampleRate(uint *configWord,ushort sampleRateHz);
-int FUN_0080bca8(void);
-void ADC_Deinitialize(byte *driver);
-void ADC_SelectTrimCode(void);
-void FUN_0080cc30(void);
+// application/drivers/battery.c
 byte BATT_GetBarIndex(void);
-int ADC_ReadSample(void *adc,int *millivolts);
-uint ADC_CheckBaseAddress(uint adcBase);
 void BATT_SampleAdcChannels(void);
 bool ADC_IsTrimCalibrationEnabled(void);
 bool BATT_IsChargingActive(void);
 byte BATT_ClampLevel(void);
 int BATT_ReadVoltage(void);
-void ADC_ApplyTrimCode(uint trimCode);
-void ADC_SetTrimCode(uint trimCode);
 uint BATT_ConvertVoltageToPercent(uint millivolts);
-void ADC_SelectSamplingAnalogConfig(void);
-void ADC_SelectIdleAnalogConfig(void);
 void BATT_SetMonitorFlag3(byte value);
 void BATT_SetLevelPercent(byte levelPercent);
 void BATT_UpdateVoltageAverage(int millivolts);
@@ -202,9 +192,10 @@ void BATT_StartMonitorTimer(void);
 void BATT_ScheduleMonitorBurst(void);
 void BATT_UpdatePercentEstimate(uint averageMillivolts);
 
-// drivers/charger.c
-undefined4 CHARGER_IsInputPowerPresent(void);
-undefined4 CHARGER_InitializeInterruptPin(void);
+// application/drivers/charger.c
+int CHARGER_IsInputPowerAbsent(void);
+int CHARGER_InitializeInterruptPin(void);
+void CHARGER_ProcessInterrupt(void);
 void CHARGER_HandlePinInterrupt(void);
 void CHARGER_CheckChipId(void);
 void CHARGER_CompleteStartupAfterId(void);
@@ -234,48 +225,64 @@ void CHARGER_SetSystemVoltage(uint millivolts);
 void CHARGER_SetWatchdogSeconds(uint seconds);
 void CHARGER_WriteRegister(byte registerAddress,byte value);
 byte CHARGER_GetStateByte4(void);
-undefined1 CHARGER_GetChargingFlag(void);
+byte CHARGER_GetChargingFlag(void);
 void CHARGER_UpdateChargeState(void);
 void CHARGER_SetChargingFlag(byte charging);
 
-// drivers/led_button_touch.c
+// application/drivers/gpio.c
+void GPIO_DispatchPinInterrupt(void *gpio,int pin);
+void GPIO_RegisterPinInterruptCallback(void);
+
+// application/drivers/led_button_touch.c
 void LED_BlinkIndicator(byte ledMode);
+void LED_OnBlinkTimer(byte *pattern);
 void BUTTON_SetCommandValue(byte value);
 
-// drivers/ppg.c
-void FUN_00810d3c(int param_1,int param_2);
-undefined4 FUN_00810d7c(undefined4 param_1,int param_2,int param_3);
-undefined8 FUN_00810eac(int param_1,int param_2);
+// application/drivers/ppg.c
+void VC30F_QueueRawStream(uint length);
+void VC30F_ResetSlotAdjustment(int lowerLimit,int upperLimit);
+int VC30F_UpdateWearLevel(int unused,int sample,int threshold);
+int VC30F_DetectWearEdge(int sample,int reference);
 void VC30F_UpdateCalibrationLearner(byte *ppgBatch);
+void VC30F_TrackSampleBatches(void *samples);
 void VC30F_HandleGpioInterrupt(void);
 void VC30F_FlagInterruptPending(void);
 uint VC30F_ReadRegisters(byte registerAddress,byte *buffer,int length);
 uint VC30F_WriteRegisters(byte registerAddress,byte *data,int length);
-undefined4 FUN_0081d038(char *param_1,uint param_2,undefined1 param_3,undefined4 param_4);
+int VC30F_Initialize(void);
+void VC30F_PackRawStream(byte *ppgBatch,byte *accelBatch,byte result,uint unused,uint sampleCount);
+void VC30F_PackRawStreamTwoSlots(byte *ppgBatch,byte *accelBatch,byte result,uint sampleCount);
+uint VC30F_DecreaseLedCurrent(char *slotState,uint slot,byte slotMask,uint unused);
 uint VC30F_AdjustSlotForSignalLevel(byte *slotState,uint slot,int fifoThreshold,uint slotCount);
 uint VC30F_AdjustGainAndCurrent(byte *slotState,byte newGain,byte newCurrent,uint slot);
 bool VC30F_DetectGainOscillation(byte direction,uint *slot,byte gain,byte current);
 void VC30F_MarkAdjustedFifoSamples(uint slot);
 int VC30F_UpdateWearDetection(int ppgChannelValue,int ppgSecondChannelValue);
-longlong VC30F_CalibrateOscillator(void);
+int VC30F_CalibrateOscillator(void);
 int VC30F_DropSlot(uint slot);
 int VC30F_CheckNewSamples(void);
 void VC30F_ResetMeasurementState(void);
+int VC30F_UpdateFifoPointers(byte *readPointer,byte *writePointer,uint slotCount,byte fifoThreshold);
 byte VC30F_GetControlStatusBit(void);
 int VC30F_ReadPpgSamples(byte *ppgBatch,byte *sampleCount);
 int VC30F_GetWearState(void);
 int VC30F_ParseFifoForWorkMode(byte *ppgBatch,byte *sampleCount);
 int VC30F_SetLedIndicator(uint slot,uint on);
 void VC30F_ConfigureLedIndicatorMode(void);
-void FUN_0081da34(int param_1,int param_2,byte *param_3,byte *param_4,byte *param_5,uint param_6);
-int FUN_0081db90(undefined4 param_1,undefined4 param_2);
+uint VC30F_GetAdjustmentFlags(byte *state,uint adjustFlags,uint slotMask);
+void VC30F_ReadFifoSamples(uint fifoThreshold,byte *ppgBatch,byte *sampleCount,byte *readPointer,byte *writePointer,uint slotCount);
+int VC30F_ReadFifo(byte *ppgBatch,byte *sampleCount);
 uint VC30F_ReadStatusRegisters(byte *statusBlock);
 int VC30F_ConfigureWorkMode(ushort *config);
-uint FUN_0081dfa8(char *param_1);
-void FUN_0081e010(char param_1,uint param_2,undefined4 param_3,uint param_4);
+void VC30F_UpdateSlotLevelCounter(byte *slotState,uint slot);
+uint VC30F_FindStatusTableRow(byte *statusBytes);
+void VC30F_SetMotionFlag(byte motion);
+void VC30F_SetMotionState(int motion);
+void VC30F_SetLedCurrent(byte slot,uint value);
 void VC30F_SetPdGain(byte channel,byte sampleCount,byte unused1,byte unused2);
 void VC30F_TriggerSoftReset(void);
 void VC30F_StartSampling(void);
+uint VC30F_AdjustSlots(uint slotMask,uint adjustFlags);
 void VC30F_StopMeasurement(void);
 void VC30F_SetFifoThresholdAndSlots(byte threshold,int slotMask);
 int VC30F_RunWearDetector(byte *vc30fContext,byte channelFlag,byte ppgSampleA,ushort ppgSampleB);
@@ -287,32 +294,44 @@ void VC30F_ApplyFactoryMode8(byte *mode8State);
 uint VC30F_MeasureOscillatorRate(void);
 void VC30F_ReadChipId(byte *chipIdOut,byte *dummyOut);
 bool VC30F_IsWorn(void);
+int VC30F_DetectMotion(int x,int y,int z,uint unused);
 void VC30F_ApplyPpgConfig(byte *ppgConfig);
 void VC30F_ProcessSampleBatch(int activityType,int spo2Mode);
 void VC30F_ResetSensor(void);
 
-// health/activity.c
+// application/health/activity.c
+int ACT_GetStrideScalePercent(void);
 void ACT_CommitTodayTotals(void);
 void ACT_AccumulateHourlyTotals(ushort *hourlyEntry);
 void ACT_UpdateDistanceAndCalories(void);
-void FUN_00813058(void);
+void SPORT_OnLiveUpdateTimer(void);
+int ACT_CaloriesFromHeartRate(int heartRate);
+int ACT_UpdateGoalReachedFlag(void);
+void SPORT_ReadLogBytes(int offset,void *buffer,uint length);
+void SPORT_GetGoal(uint *goal);
+void SPORT_ResumeCounters(void);
 void SPORT_StartWorkoutMode(int sportType);
 void ACT_StopActivitySession(byte stopReason);
+void SPORT_ProcessSecondTick(void);
 byte ACT_TakeMotionCount(void);
 ushort ACT_TakePendingDistance(void);
 ushort ACT_TakePendingCalories(void);
 ushort ACT_TakePendingSteps(void);
 void ACT_SetActivityMode(byte mode,int weightKg);
+void ACT_AddHeartRateCalories(int heartRate);
 void ACT_AddDistanceAndCalories(short stepDelta);
 void ACT_AddMotionCount(int count);
 void ACT_SetWorkoutState(byte active,uint value);
 void ACT_ClassifyAxisMotion(int axisSample);
+void SPORT_SendLiveUpdate(void);
+void ACT_PushDailySteps(uint steps);
 void ACT_WriteHourlyEntry(void);
 uint ACT_GetTodayKcal(void);
 uint ACT_GetTodayDistance(void);
 uint ACT_GetTodayTotalsField38(void);
 uint ACT_GetTodaySteps(void);
 ushort ACT_GetTodayActiveMinutes(void);
+void ACT_ResetDailyTotals(void);
 void ACT_BuildHourlyEntry(short *entry);
 void ACT_ProcessMinuteTick(void);
 void ACT_RebuildTodayTotals(void);
@@ -320,33 +339,45 @@ void ACT_AddTodayCalories(int calories);
 void ACT_AddTodayDistance(int distance);
 void ACT_AddTodaySteps(int steps);
 void ACT_UpdateDistanceGoal(void);
+void SPORT_UpdateHeartRate(void);
+void SPORT_ResetWorkoutState(void);
 void ACT_FinalizeActivitySession(byte stopReason);
-void FUN_0081b9fc(void);
-void FUN_0081ba8c(int param_1);
+int SPORT_FindWorkoutByStartTime(uint startTime,void *record);
+int SPORT_ReadSummaryIfNewer(uint startTime,int index,uint *summary);
+void SPORT_PauseWorkout(void);
+void SPORT_SendWorkoutDetail(byte *data);
+void SPORT_HandleHistoryRequest(uint type,byte *data,uint length);
+int SPORT_EncodeSummaryField(uint fieldId,byte *output,byte *summary);
+int SPORT_EncodeSummary(byte *summary,byte *output);
+void SPORT_ResumeWorkout(void);
+void SPORT_ScanLog(void);
+void SPORT_StartWorkout(int workoutType);
 void ACT_StopWorkout(void);
-void FUN_0081bb14(void);
+void SPORT_Initialize(void);
+void SPORT_StoreWorkoutRecord(uint stopReason);
+void SPORT_OnSecondTimer(void);
 byte ACT_TakeAxisMotionCount(void);
 void ACT_WriteHourlyRecord(void);
+void ACT_OnStepCountNotifyTimer(void);
 void ACT_RebuildAfterTimeChange(void);
 
-// health/blood_pressure.c
+// application/health/blood_pressure.c
 int BP_BuildRandomSampleRecords(int startTimestamp,int recordCount,byte *outRecords);
 int BP_BuildFixedSampleRecords(int startTime,int count,int *records);
 int BP_AddRandomNoiseToEstimate(int heartRate,int age);
 void BP_GetLatestEstimate(byte *systolicOut,byte *diastolicOut);
 void BP_EstimateFromHeartRate(int heartRate,byte *systolic,byte *diastolic);
 
-// health/heart_rate.c
-void HR_ResetAlgorithmState(void);
+// application/health/heart_rate.c
 int HR_RunVcareAlgorithm(int previousHeartRate,byte *ppgBatch,uint sampleCount,byte *accelBatch,int activityType);
 void HR_StartPeriodicMeasurement(void);
 void HR_SetPeriodicMeasurementActive(bool active);
-int HR_TrackSignalEnvelope(int sample);
+void HR_OnRealtimeTimer(void);
 void HR_ResetPeriodicMeasurementState(void);
 void HR_StopPeriodicMeasurement(void);
 void HR_TickPeriodicMeasurement(void);
 
-// health/hrv.c
+// application/health/hrv.c
 void HRV_ClearRrAccumulators(void);
 void HRV_FilterPpgSample(int *sample,int *filtered);
 int HRV_ComputeIntervalDeviation(int *intervals,int count);
@@ -358,8 +389,10 @@ uint HRV_ComputeBeatInterval(uint ppgSample,byte rawSample);
 void HRV_ResetRrState(void);
 void HRV_DetectBeatInterval(int *filteredSample,int *interval);
 void HRV_ProcessPpgSample(uint *result,int *sample,int *arg3,int mode,int measurementSeconds);
+uint MATH_ComputeIntegerSquareRoot(uint value);
 void HRV_ResetMeasurementBuffers(void);
-void FUN_0080a6f0(void);
+void HRV_ClearResults(void);
+int MATH_FilterVectorAndComputeMagnitude(int *rawSamples,int *filterState);
 void HRV_ResetState(void);
 void HRV_SendSelectedDayValues(void);
 void HRV_SendDayHistory(byte *packet);
@@ -371,7 +404,7 @@ void HRV_OnMeasurementTimer(void);
 int HRV_ComputeUnusedScore(int hrv);
 bool HRV_IsEnabled(void);
 
-// health/measurement.c
+// application/health/measurement.c
 void MEAS_TickManualMeasurement(void);
 void MEAS_ReportRealtimeHeartRate(void);
 void MEAS_OnManualMeasurementTimer(void);
@@ -383,34 +416,28 @@ int SCHED_SetHourlyMeasurementSettings(byte *settings);
 void SCHED_SendHourlyMeasurementRecords(void);
 void SCHED_StartHourlyMeasurementIfDue(void);
 void SCHED_TickHourlyMeasurementTimer(void);
-int MEAS_GetSampleValue(int sampleIndex);
-int MEAS_AverageSamples(int sampleCount);
-int MEAS_SampleVariance(int sampleCount);
 byte MEAS_GetAlgorithmInputByte(void);
 void MEAS_StopMeasurementCycle(void);
 bool MEAS_GetLatestResultValue(ushort *valueOut);
-undefined1 MEAS_GetAlgorithmState(void);
-undefined1 MEAS_GetHeartRateResult(void);
-undefined1 MEAS_GetManualType10Result(void);
+byte MEAS_GetAlgorithmState(void);
+byte MEAS_GetHeartRateResult(void);
+byte MEAS_GetManualType10Result(void);
 bool MEAS_GetLatestResultByte(ushort *valueOut);
 byte MEAS_GetSpo2Result(void);
 void MEAS_ClearResultByte(void);
-undefined4 MEAS_HasSkinContact(void);
+int MEAS_HasSkinContact(void);
 void MEAS_ClearMeasurementResult(void);
-void FUN_00812b34(void);
 void MEAS_StartPpgMeasurement(ushort mask);
 void MEAS_ApplyPpgMeasurementMask(ushort measurementMask);
 void MEAS_StopPpgMeasurement(ushort mask);
 void MEAS_ClearMeasurementMask(ushort measurementMask);
 void MEAS_SetFailedFlag(byte failed);
-void FUN_0081780c(void);
 void MEAS_ResetPpgMeasurementState(void);
 bool MEAS_CheckSkinContact(void);
-void FUN_0081b530(void);
 bool MEAS_IsPpgIdle(void);
-void FUN_0081ede4(void);
+void MEAS_OnWearCheckFinished(void);
 
-// health/sleep.c
+// application/health/sleep.c
 void SLEEP_SaveCurrentDayRecord(void);
 void SLEEP_ValidateSessionBuild(void);
 void SLEEP_RequestHeartRateCheck(byte *resultOut);
@@ -426,22 +453,11 @@ void SLEEP_HandleAsleepState(uint score,int minuteOfDay);
 void SLEEP_HandleAwakeState(uint score,int minuteOfDay);
 void SLEEP_ResetState(void);
 int SLEEP_IsDaytime(uint minuteOfDay);
-undefined1 SLEEP_IsAsleep(void);
+byte SLEEP_IsAsleep(void);
 void SLEEP_AppendStageSegment(int startMinute,int minutes,uint stage);
 void SLEEP_TrimSessionEnd(ushort minuteOfDay);
 
-// health/spo2.c
-void FUN_0080728c(void);
-void SPO2_ResetAlgorithmState(void);
-void FUN_00807650(void);
-void FUN_008076e0(void);
-void FUN_00807770(void);
-void FUN_008079f8(void);
-void SPO2_ComputeSpectralPeakRms(int *productSpectrum,int *spectrumA,int *spectrumB,int *fundamentalBins,int *fundamentalCount,int *harmonicBins,int *harmonicCount,int *rmsA,int *rmsB,int *rmsBFundamental);
-bool SPO2_HasAmplitudeOutliers(int rmsA,int rmsB,int *samplesA,int *samplesB);
-bool SPO2_IsEnvelopeUnstable(int *samplesA,int *samplesB);
-int SPO2_ComputePeakEnergyRatio(int *spectrum,int *fundamentalBins,int fundamentalCount,int *harmonicBins,int harmonicCount);
-void SPO2_CollectPeakBins(int *peakPair,int *spectrum,int *fundamentalBins,int *fundamentalCount,int *harmonicBins,int *harmonicCount);
+// application/health/spo2.c
 uint SPO2_RunVcareAlgorithm(uint previousSpo2,byte *ppgBatch,uint sampleCount,byte *accelBatch,int spo2Mode);
 void SPO2_EstimateFromHeartRate(void);
 void SPO2_ArmPeriodicMeasurement(void);
@@ -454,8 +470,7 @@ void SPO2_FlushHourToLog(void);
 void SPO2_StoreHourlyValueStub(uint minuteOfDay,uint spo2);
 void SPO2_TickPeriodicMeasurement(void);
 
-// health/step_detector.c
-undefined4 FUN_0080aea8(void);
+// application/health/step_detector.c
 void STEP_ConfirmStepRun(int stepVote);
 int STEP_CheckPeakTiming(int amplitude,uint interval);
 int STEP_CheckValleyTiming(int amplitude,int interval);
@@ -465,13 +480,17 @@ void STEP_PushSampleWindow(ushort sampleValue);
 void STEP_ProcessAccelSample(int x,int y,int z);
 int STEP_GetLastSwingAmplitude(void);
 bool STEP_IsSampleWindowComplete(void);
+void STEP_InitializeDetector(void);
 void STEP_RunDetector(int magnitude);
+void STEP_SetThreshold(int threshold);
 void STEP_ResetSampleWindow(void);
 void GESTURE_DetectWristMotion(int x,int y,int z);
 int STEP_FindPeaksAndValleys(byte *peakFound,byte *valleyFound);
+void STEP_SetMode(int mode);
+void STEP_SetModeFlag(byte enabled);
 int STEP_GetRecentStepCount(void);
 
-// health/stress.c
+// application/health/stress.c
 void STRESS_SendHistoryPayload(void);
 uint STRESS_EstimateFromHeartRate(uint heartRate);
 void STRESS_EraseRegion(void);
@@ -479,120 +498,23 @@ uint STRESS_BuildHistoryPayload(byte *header,byte *values);
 void STRESS_StartPeriodicMeasurement(void);
 void STRESS_TickPeriodicMeasurement(void);
 
-// lib/runtime.c
-int MATH_AverageInt10(int *samples);
-void MATH_MultiplyIntArrays(int *factorA,int *factorB,int *product);
-void MATH_ComputeBinMagnitudes(int *inSamples,int *outMagnitudes);
-void MATH_ComputeRmsOfSamples(int *sampleBase,int *indexA,int *countA,int *indexB,int *countB,int divisor,uint *rmsB,uint *rmsA);
-ushort MATH_SqrtU32(uint value);
-void MATH_QuickSortArray(byte *base,uint count,int elementSize,void *compare);
-int LIBC_Mktime(int *tm);
-uint MATH_ReadUint32LE(byte *buffer,int unused,uint seed);
-uint MATH_MultiplyFloat(uint a,uint b);
-uint MATH_DivideFloat(uint dividend,uint divisor);
-uint MATH_ScaleFloatByPowerOfTwo(uint floatBits,int exponentShift);
-ulonglong MATH_AddDouble(ulonglong a,ulonglong b);
-ulonglong MATH_SubtractDouble(ulonglong a,ulonglong b);
-ulonglong MATH_MultiplyDouble(ulonglong a,ulonglong b);
-void FUN_008085b4(uint param_1,uint param_2,uint param_3,uint param_4);
-ulonglong MATH_ScaleDoubleByPowerOfTwo(ulonglong value,int exponentShift);
-uint RUNTIME_ConvertIntToFloat(int value);
-uint MATH_ConvertUintToFloat(uint value);
-ulonglong MATH_IntToDouble(int value);
-ulonglong MATH_UintToDouble(uint value);
-int MATH_FloatToInt(uint floatBits);
-uint MATH_ConvertFloatToUint(uint floatValue);
-int MATH_DoubleToInt(ulonglong value);
-uint MATH_DoubleToUint(ulonglong value);
-int MATH_CompareDouble(ulonglong a,ulonglong b);
-void MATH_CompareFloatReversed(uint a,uint b);
-void MATH_CompareFloat(uint a,uint b);
-uint MATH_ShiftRightSigned64(uint lowWord,uint highWord,uint shiftCount);
-byte * LIBC_Localtime(int *seconds);
-undefined4 * FUN_008088a0(undefined4 *param_1,undefined4 *param_2);
-uint MATH_RoundFloat(uint rawFloat,int roundCode);
-uint MATH_NormalizeAndPackFloat(uint mantissa,uint stickyBits,int signBits,int exponent);
-uint MATH_RoundSignificand(uint significandLow,int significandHigh,uint remainderLow,int remainderHigh);
-ulonglong MATH_NormalizeAndPackDouble(ulonglong mantissa,ulonglong stickyBits,ulonglong signBits,int exponent);
-ulonglong MATH_SqrtDouble(ulonglong value);
-ushort MATH_AverageUshortSamples(ushort *samples);
-uint MATH_ComputeIntegerSquareRoot(uint value);
-int MATH_FilterVectorAndComputeMagnitude(int *rawSamples,int *filterState);
-int MATH_CountLeadingZeros(uint value);
-void LIBC_SetErrno(int errorCode);
-int FUN_0080f91c(int param_1);
-ulonglong MATH_ComputeSquareRoot(ulonglong value);
-undefined4 FUN_0081d660(byte *param_1,byte *param_2,undefined4 param_3,char param_4);
-
-// platform/gpio.c
-void GPIO_IRQHandler(void);
-uint GPIO_InitPinInterrupts(byte *driver);
-void GPIO_DispatchPinInterrupt(void *gpio,int pin);
-void GPIO_RegisterPinInterruptCallback(void);
-int GPIO_DisableExtInterrupt(void *gpio,byte pin);
-int GPIO_EnableExtInterrupt(void *gpio,byte pin);
-int GPIO_OpenPort(void *gpio);
-int GPIO_ReadInputPort(void *gpio,uint *value);
-int GPIO_SetInterruptCallback(void *gpio,void *callback);
-int GPIO_SetPinMode(void *gpio,uint pin,uint mode);
-int GPIO_SetPinPull(void *gpio,uint pin,uint pull);
-int GPIO_WritePin(void *gpio,uint pin,int level);
-int GPIO_SetPinFunction(byte pinNumber,byte functionIndex);
-uint GPIO_PinToBitIndex(byte pinNumber);
-byte GPIO_MapPinTriggerType(byte pinIndex,byte triggerKind);
-uint GPIO_ConfigureExternalInterrupt(uint pinNumber,uint mode);
-uint GPIO_ConfigureBasicMode(byte pin,byte mode);
-void GPIO_InitInterruptDriver(void);
-void GPIO_ConfigurePinInterrupt(byte *driver,byte *pinConfig);
-void GPIO_UpdateDriverRegistration(byte *driver,int action);
-
-// platform/i2c.c
-void IIC0_IRQHandler(void);
-void IIC1_IRQHandler(void);
-void IIC_WriteDataCommand(uint iicBase,byte restart,byte stop,byte isRead,byte data);
-void FUN_0080ea70(void);
-undefined4 FUN_0080eadc(undefined *param_1);
-void FUN_0080eaf0(uint param_1);
-int I2C_ReadMemory(byte *iic,uint deviceAddress,byte registerAddress,byte *buffer,int length,int timeoutMs);
-void IIC_HandleRxFull(uint iicBase);
-int IIC_SetMasterMode(uint *iic,uint mode);
-int IIC_SetAddressBits(uint *iic,uint mode);
-int IIC_SetSclPin(void *iic,uint pin);
-int IIC_SetSdaPin(void *iic,uint pin);
-int IIC_SetBusSpeed(uint *iic,uint speed);
-void IIC_FinishTransfer(uint iicBase);
-void IIC_HandleTxEmpty(uint iicBase);
-int IIC_WriteRegisters(uint iicBase,byte deviceAddress,byte registerAddress,byte *dataBuffer,byte count);
-int I2C_WriteMemory(byte *iic,uint deviceAddress,byte registerAddress,byte *data,int length,int timeoutMs);
-void FUN_0081be3c(void);
-
-// platform/interrupts_dma.c
-void DMAC_IRQHandler(void);
-void ECC_IRQHandler(void);
-void EXT_INTR_IRQHandler(void);
-void DMA_DispatchChannelInterrupts(byte *controller);
-void ECC_HandleCompletion(void *driver);
-void FUN_00810618(int param_1,uint param_2);
-void RNG_FillRandomWords32Bytes(byte *output,int skip);
-uint FUN_00810cf4(uint param_1);
-void ECC_UpdateDriverRegistration(void *driver,int action);
-
-// protocol/qring.c
+// application/protocol/qring.c
 void QRING_HandleButtonCommand(byte *packet);
+void QRING_IgnoreCommand09(void);
 void QRING_SendButtonEvent(byte event);
 void QRING_SendNotification(byte type);
 void QRING_HandleDailySummary(byte *packet);
 void QRING_HandleSetDateTime(byte *packet);
 void QRING_HandlePhoneName(byte *packet);
-undefined8 QRING_HandleBatteryCommand(void);
+void QRING_HandleBatteryCommand(void);
 void QRING_HandleFindDevice(byte *packet);
 void QRING_HandlePowerOffCommand(void);
 void QRING_HandleStopMeasurement(byte *packet);
 void QRING_HandleManualMeasurement(byte *packet);
 void QRING_HandleDisplayPreference(byte *packet);
+void QRING_IgnoreCommand06(void);
 void QRING_HandleWriteRequest(byte *data,uint length);
 void QRING_SendPacket(byte *packet,byte length);
-undefined4 FUN_0080abc0(void);
 void QRING_SendHourlyMeasurementRecords(void);
 void QRING_HandleAutoHeartRatePref(byte *packet);
 void QRING_HandleCommand10(void);
@@ -619,14 +541,19 @@ void QRING_HandleStoredStrings(byte *packet);
 void QRING_HandleCommand12(byte *packet);
 void QRING_HandleUnreachableResetMarkerSet(byte *packet);
 void QRING_HandleGoals(byte *packet);
+void QRING_IgnoreCommand19(void);
+void QRING_IgnoreCommand1A(void);
 void QRING_HandleWriteCalibration(byte *packet);
 void QRING_HandlePreferences(byte *packet);
 void QRING_SendCommand91Response(void);
 void QRING_SendCommand94Reply(void);
-undefined8 FUN_0080cd34(void);
-undefined8 FUN_0080cd60(void);
+void QRING_HandleCommand97(byte *packet);
+void QRING_HandleCommand96(byte *packet);
+void QRING_HandleCommand95(byte *packet);
 void QRING_SendCommand9BReply(void);
-undefined8 FUN_0080cdc6(void);
+void QRING_HandleCommand9A(byte *packet);
+void QRING_HandleCommand99(byte *packet);
+void QRING_HandleCommand98(byte *packet);
 void QRING_SendFirmwareVersion(void);
 void QRING_SendHardwareVersionReply(void);
 void QRING_HandleUnimplementedCommand(byte *packet);
@@ -641,98 +568,77 @@ void QRING_EnqueueDeferredCommand(byte *packet);
 void QRING_QueueTransmitPacket(byte *packet);
 void QRING_HandleCommand81(byte *macAddress);
 byte QRING_ComputePacketChecksum(byte *packet,uint length);
-void FUN_0080fe80(undefined4 param_1);
-undefined4 FUN_008105e0(void);
+void QRING_StoreModeAndReply(uint command);
 void QRING_DispatchCommandPacket(byte *packet);
-undefined8 FUN_00819ce4(int param_1,uint param_2,undefined4 param_3,undefined4 param_4);
+void QRING_QueuePackets(byte *data,uint length);
 void QRING_HandleCommand77(byte *packet);
 void QRING_HandleTodayTotals(byte *packet);
 void QRING_HandleCommand44(void);
 void QRING_HandleSyncActivity(byte *packet);
 void QRING_HandleCommand46(byte *packet);
 byte QRING_GetCommand46Status(void);
-undefined4 QRING_OnGattCompleteEvent(void);
+void QRING_CleanupGattProfile(byte *taskEnv,byte connection,byte reason);
+int QRING_OnGattCompleteEvent(ushort msgid,void *param,ushort dest_id,ushort src_id);
+void QRING_CreateGattProfile(byte *taskEnv,byte connection);
+void QRING_DestroyGattProfile(byte *taskEnv);
 int QRING_InitGattProfile(byte *taskEnv,ushort *startHandle,uint appTask,uint securityLevel,ushort *params);
 int QRING_OnGattReadRequest(uint messageId,ushort *request,uint destinationTask,uint sourceTask);
 int QRING_OnGattWriteRequest(uint messageId,ushort *request,uint destinationTask,uint sourceTask);
-void FUN_0081cf28(undefined1 *param_1,int param_2,undefined1 param_3,undefined4 param_4,uint param_5);
-void FUN_0081cfbc(undefined1 *param_1,int param_2,undefined1 param_3,uint param_4);
 void QRING_OnFindDeviceTimer(void);
 
-// protocol/v2.c
+// application/protocol/v2.c
 void V2_ValidateRequestFrame(void);
 void V2_SendReply(byte type,void *data,uint length);
 void V2_SendErrorFrame(byte type,byte errorCode);
-byte FUN_008112b8(void);
+byte V2_HandleFileFinish(void);
+void V2_HandleFileRestart(void);
+void V2_HandleFileStart(void);
+void V2_HandleFileData(void);
+void V2_HandleSleepDayRequest(void);
+void V2_HandleActivityDayRequest(void);
 void V2_SendSleepHistory(uint daysAgo);
 uint V2_ComputeCrc16Modbus(byte *data,int length);
+void V2_SendOtaReply(uint type,uint status);
 void V2_ReassembleRequestFrame(byte *data,uint length);
 void V2_RouteRequestFrame(int type,byte *data,uint length);
+void V2_Initialize(void);
 void V2_ServeQueuedRequests(void);
 void V2_QueueRequest(byte type,byte *data,int length);
 bool V2_IsOtaTransferActive(void);
+void V2_ProcessPendingRequest(void);
+byte * V2_GetTransmitBuffer(void);
 void V2_SendSpo2History(int daysAgo);
 void V2_HandleRebootCommand(void);
+void V2_CleanupGattProfile(byte *taskEnv,byte connection,byte reason);
+int V2_OnGattOperationComplete(ushort msgid,void *param,ushort dest_id,ushort src_id);
+void V2_CreateGattProfile(byte *taskEnv,byte connection);
+void V2_DestroyGattProfile(byte *taskEnv);
+int V2_InitGattProfile(byte *taskEnv,ushort *startHandle,uint appTask,uint securityLevel,ushort *params);
+int V2_OnGattReadRequest(ushort msgid,void *param,ushort dest_id,ushort src_id);
 int V2_OnGattWriteRequest(uint messageId,ushort *request,uint destinationTask,uint sourceTask);
 
-// storage/flash.c
+// application/storage/flash.c
 void FLASH_ReadUniqueId(byte addressHigh,byte addressLow,uint length,void *output);
-void FLASH_AppendPageBuffer(uint pageAddress,ushort length,byte *data);
-void FLASH_ReadBytesAtAddress(uint sourceAddress,ushort length,byte *destBuffer,uint pageContext);
-void FUN_0080f578(void);
-void FLASH_EraseSectorByPageIndex(ushort pageIndex);
-void FUN_0080f65c(uint param_1,uint param_2);
-int FLASH_PadAndFlushPage(void);
-void FUN_008100c8(undefined4 param_1,undefined2 param_2,undefined4 param_3,undefined4 param_4);
-longlong FUN_0081068c(byte *param_1,uint param_2,byte *param_3,ushort *param_4);
-void FUN_00810cb8(uint param_1,byte *param_2,uint param_3);
-int FLASH_EraseSectorChecked(uint addr);
-int FLASH_EraseByKind(uint address,byte eraseKind);
-undefined4 FUN_00811284(undefined4 param_1,int param_2);
-void FUN_0081159a(undefined4 param_1,undefined4 param_2,undefined4 param_3);
-void FLASH_ProgramBytes(uint address,uint length,byte *data);
-void FLASH_ProgramPages(uint address,uint length,byte *data,uint flag);
-void FLASH_ProgramPages4ByteAddress(uint address,uint length,byte *data,uint flag);
-void FLASH_ReadJedecId(byte *manufacturerId,byte *memoryType,byte *capacity,uint flag);
-void FLASH_ReadManufacturerDeviceId(byte *manufacturerId,byte *deviceId);
-void FLASH_ReadSecurityRegister(byte registerIndex,uint address,uint length,void *output);
 int FLASH_ReadRecordKey(uint address);
-ushort FLASH_NextPageIndex(ushort pageIndex);
-undefined4 FUN_00813b4c(ushort *param_1,int param_2);
-undefined1 FUN_00813da4(void);
-uint FLASH_AppendFileData(byte *data,ushort length,byte isFirst,ushort totalSize);
-void FLASH_ReadAtOffset(int pageIndex,ushort offset,ushort length,byte *destBuffer);
 void FLASH_ReadData(uint address,void *buffer,uint length);
 void FLASH_EraseSector(uint address);
 void FLASH_WriteDataArea(uint address,void *data,uint length);
-void FUN_008191c8(uint param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-void FUN_00819c08(uint param_1);
-void FLASH_WritePageHeader(ushort pageIndex,ushort seqNumber,ushort dataSize);
-void FLASH_AdvanceWriteOffset(ushort *address,ushort *offset,int delta);
 void FLASH_EraseLogSector(byte sectorIndex);
 
-// storage/logs.c
+// application/storage/logs.c
 void LOG_BlankRecordTail(uint *region,uint address,int offset);
 uint LOG_FindOrAllocateDayRecord(uint *region,uint *cachedAddress,int day);
 uint LOG_BuildHourlyMeasurementRecords(byte *headerOut,byte *valueOut);
 void LOG_EraseRecordList(void);
-bool LOG_RemoveRecordFromList(ushort *listHeader,ushort *record);
-undefined4 FUN_00810124(undefined4 param_1,undefined4 param_2,int param_3);
-undefined4 FUN_0081066e(byte *param_1,ushort param_2,undefined4 param_3,byte *param_4);
-void FUN_008117c8(int param_1);
-void LOG_FreeSpaceForRecord(uint bytesNeeded);
-byte * LOG_FindRecordByType(byte *listHead,ushort recordType,byte **prevOut);
 void LOG_StoreHeartRateSample(uint timestamp,uint heartRate);
 int LOG_ReadHeartRateDay(uint timestamp,byte *record);
+void LOG_InitializeHeartRateAndSpo2(void);
 void LOG_ClearAllLogs(void);
-uint * FUN_0081403c(int param_1);
-void LOG_RelocateRecord(ushort *record);
-bool LOG_DeleteRecord(byte *listHead,ushort *record,byte *previousRecord);
-void LOG_ReleaseRecord(ushort *record);
-short LOG_GetRecordSize(byte *record);
+void LOG_UnusedInitializer(void);
+void LOG_FindFreeSlot(void);
+void LOG_InitializeHrv(void);
 void LOG_FindStressDayRecord(uint daysAgo);
-void FUN_00819236(uint param_1,uint param_2);
-undefined4 FUN_0081929c(undefined4 param_1,undefined4 param_2,int param_3);
+void LOG_InitializeStress(void);
 int LOG_ReadSpo2Day(uint day,byte *record);
 void LOG_EraseAllRegions(void);
 bool LOG_FindActivityDayRecord(ushort daysAgo);
@@ -745,8 +651,10 @@ void LOG_FindLastRecordAddress(uint *recordDesc,uint *outAddress);
 uint LOG_FindDayRecord(uint *region,uint cachedAddress,int day);
 void LOG_WriteDayRecord(uint *region,uint *cachedAddress,int day,int offset,void *data,int length);
 
-// storage/settings.c
+// application/storage/settings.c
+int STATE_LoadAtBoot(void);
 byte STATE_GetFactoryStatusByte(void);
+uint STATE_GetFactoryMode(void);
 void SETTINGS_StoreTaggedString(byte *data,uint length,byte tag);
 void STATE_EraseDeviceStateSector(void);
 bool STATE_LoadDeviceStateBlock(void);
@@ -755,7 +663,7 @@ void STATE_RecordFirstTimeSync(uint seconds);
 void STATE_ClearTimeSyncRecord(void);
 byte STATE_GetPhoneVersionByte(void);
 int STATE_CheckResetMagic(void);
-void FUN_00818a18(int param_1);
+void STATE_SetFactoryMode(int mode);
 void STATE_SetKcalGoalReached(byte goalReached);
 void STATE_SetResetMagic(int arm);
 uint SETTINGS_IsAutoSpo2Enabled(void);
@@ -771,7 +679,7 @@ bool SETTINGS_IsImperialUnits(void);
 uint SETTINGS_GetCalorieGoal(void);
 uint SETTINGS_GetDistanceGoal(void);
 uint SETTINGS_GetStepGoal(void);
-undefined4 SETTINGS_CheckBlockValid(void);
+int SETTINGS_CheckBlockValid(void);
 void SETTINGS_SetImperialUnits(bool imperial);
 void SETTINGS_StoreTimeSyncStamp(uint seconds);
 void SETTINGS_SetUserGoals(uint stepGoal,int kcalGoal,int distanceGoal);
@@ -783,177 +691,33 @@ void SETTINGS_ResetToDefaults(void);
 void STATE_StoreFirstTimeSync(uint seconds);
 void STATE_ClearFirstSetTime(void);
 
-// system/system.c
-void SYS_ScatterLoadAndEnterMain(void);
-void thunk_FUN_00813ee8(void);
-int SYS_StrLen(byte *str);
-void SYS_ScatterLoad(void);
+// application/system/system.c
 void Default_Handler(void);
 void SYS_PrepareForShutdown(void);
-void FUN_0080a990(uint param_1);
-void FUN_0080a9a4(uint param_1);
-void FUN_0080a9b8(uint param_1,uint param_2);
-undefined4 FUN_0080aa00(void);
-void FUN_0080aaac(void);
-int SYS_DebugPrintf(byte *format,uint arg1,uint arg2,uint arg3);
-int SYS_Sprintf(byte *outBuffer,byte *format,uint arg1,uint arg2);
-undefined4 FUN_0080acfa();
-void thunk_FUN_0080adac(undefined4 *param_1,undefined4 *param_2,int param_3);
-undefined4 FUN_0080af58(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-int SYS_FormatString(byte *formatString,uint *args,uint context,void *emitChar);
-int SYS_EmitSpacePadding(int count,int widthFlags,void *context,void *emitChar);
-int SYS_EmitFieldPadding(int remainingWidth,int fieldWidth,void *context,void *emitChar);
-void FUN_0080b624(undefined1 param_1,undefined4 *param_2);
-undefined4 FUN_0080b834(void);
-void FUN_0080beb4(void);
-void FUN_0080bf14(void);
-void FUN_0080c86c(void);
-undefined4 FUN_0080c870(int param_1);
-void FUN_0080c8d0(void);
-undefined4 FUN_0080c9d0(void *param_1);
-void FUN_0080ca1c(void);
-void FUN_0080ca90(void);
-void FUN_0080cb60(void);
-void FUN_0080cc14(void);
+void SYS_InitializeApplication(void);
 void FACTORY_SendRawSensorReport(void);
-void FUN_0080d314(void);
-byte * SYS_GetBlockPoolEntry(byte *poolDesc,ushort index);
-undefined2 FUN_0080d3e8(int *param_1,int param_2);
-bool SYS_ReleaseBlockPoolEntry(int *pool,byte *block);
 bool SYS_IsCharging(void);
-void SYS_EnablePeripheralClock(uint clockMask);
-void FUN_0080d8bc(void);
-void FUN_0080dc0c(void);
-void FUN_0080dc2c(uint param_1);
-undefined4 FUN_0080dca4(undefined4 param_1,undefined1 param_2);
-void FUN_0080dcb8(int param_1);
-void FUN_0080dcec(undefined4 param_1,int param_2,undefined2 param_3,undefined4 param_4);
-void FUN_0080dd5c(void);
-void FUN_0080ddc8(void);
-int SYS_GetCircularBufferFreeBytes(uint *buffer);
-uint SYS_GetRingBufferAvailableBytes(uint *ringBuffer);
-bool SYS_ReadRingBuffer(uint *ringBuffer,byte *destBuffer,uint length);
-void SYS_DrainRingBuffer(byte *ringBuffer,byte *destBuffer,uint *bytesAvailableOut);
-bool SYS_AppendToCircularBuffer(uint *buffer,byte *data,uint length);
-void FUN_0080e4b0(void);
-void FUN_0080e4e0(void);
-void FUN_0080e624(void);
-void SYS_SetKeepAwakeFlags(uint mask);
-void SYS_ClearKeepAwakeFlags(uint mask);
-void FUN_0080e72c(undefined4 param_1);
-void FUN_0080f2c8(undefined4 param_1);
-void FUN_0080f3dc(short *param_1,byte *param_2);
-undefined4 FUN_0080f418(int *param_1,int param_2,undefined4 param_3);
-int FUN_0080f894(int param_1,int param_2,uint param_3);
-void FUN_0080f9ec(void);
-void SYS_WriteUint32LE(byte *buffer,uint value);
-void FUN_0081015c(void);
-void FUN_008101d0(int param_1,byte *param_2);
-void FUN_00810898(int param_1);
-void FUN_008111a0(int param_1,byte *param_2,ushort *param_3,ushort *param_4,undefined2 *param_5);
-void FUN_00811300(void);
-void FUN_008114a4(void);
-void FUN_008114e8(void);
-undefined8 FUN_008117b4(undefined4 param_1);
-void FUN_00811e04(void);
-undefined1 FUN_00811e14(void);
-byte * FUN_00811f30(int param_1,uint param_2);
-uint FUN_00811fca(int param_1,uint param_2);
-undefined1 FACTORY_GetTestState(void);
+void SYS_OnKeepAwakeTimer(void);
+byte FACTORY_GetTestState(void);
 void BOARD_InitializeGpioAndI2cBus(void);
-void FUN_008126c4(int param_1,int param_2,undefined4 param_3,uint param_4);
-void FUN_008128dc(void);
-void FUN_00812938(void);
-void FUN_00812cbc(void);
-void FUN_00812de8(void);
-void FUN_00812f18(int param_1,uint param_2);
-void FUN_0081332c(void);
-void FUN_00813474(void);
-int SYS_Lzo1xDecompress(byte *srcData,int srcLen,byte *dstBuf,int *outBytesWritten);
-undefined2 FUN_00813748(undefined2 *param_1);
-undefined4 FUN_00813760(undefined4 *param_1);
-undefined2 FUN_00813780(undefined2 *param_1);
-undefined4 FUN_00813798(undefined4 *param_1);
-void FUN_008138f4(void);
-void FUN_00813c4c(void);
-undefined * FUN_00813d68(void);
-void FUN_00813d98(undefined4 param_1);
+void SYS_OnRebootTimer(void);
 void SYS_ScheduleReboot(int delayMs);
-void FUN_00813ebc(void);
-void FUN_00813ee8(void);
-uint FUN_00813f3c(void);
-uint FUN_00813fb4(void);
-void FUN_008140d0(void);
-void FUN_00814168(void);
-void FUN_00814244(void);
-undefined4 FUN_008169d0(int param_1);
-void FUN_008169ec(int param_1);
-byte * SYS_GetBlockByIndex(ushort index);
-void FUN_00816a3c(code *param_1,undefined4 param_2,undefined4 param_3,undefined4 *param_4);
-void FUN_00816b6c(int param_1,undefined4 param_2);
-undefined4 FUN_00816d5c(void);
-void FUN_00816eb4(void);
-undefined4 FUN_00816ee4(undefined1 *param_1);
-void FUN_00816f0c(int param_1,uint param_2,undefined4 param_3);
-void FUN_00816f34(void);
-void FUN_00817518(void);
-void FUN_00817758(int param_1);
 void SYS_HookUnusedB(void);
-void FUN_00817f3c(int param_1);
-void FUN_00818240(void);
-void FUN_008182b4(void);
-void SYS_ResetWithReason(uint reason);
-void FUN_008186dc(void);
-void FUN_00818ea0(char *param_1);
 int SYS_AllocSoftwareTimer(short *timerHandle,int callbackId,int timeoutTicks);
-undefined4 FUN_00818f48(int param_1,uint param_2);
 void SYS_StartSoftwareTimer(short *timerHandle,int callbackId,int periodMs);
-void FUN_008190f8(int param_1);
-void FUN_00819120(void);
-void SYS_SetKernelTableEntry(void *tableBase,int index,void *entryPointer);
-void SYS_ClearTableSlot(uint *tableBase,int index);
-void FUN_00819638(undefined4 *param_1);
-void FUN_00819838(void);
-undefined ** FUN_00819990(int param_1);
-void FUN_008199a0(void);
-void FUN_00819c14(int param_1,int param_2,uint param_3,uint param_4);
-void FUN_00819d14(undefined1 param_1);
-void FUN_00819f10(void);
-void FUN_00819f4c(void);
-void FUN_00819f8c(void);
-void FUN_00819ff4(void);
-void FUN_0081a014(void);
-void FUN_0081a048(void);
-void FUN_0081a088(void);
-void FUN_0081a0bc(void);
 void SYS_SetStepGoalReachedFlag(bool goalReached);
-void FUN_0081abac(void);
-byte * FUN_0081ac0c(ushort param_1);
 void SYS_HookUnusedA(void);
-void FUN_0081b5ec(void);
-void FUN_0081ba04(void);
-void FUN_0081bac8(void);
-void SYS_WriteResetControl(uint value);
-void FUN_0081beac(void);
-void FUN_0081bf3c(uint param_1);
-void FUN_0081bf54(uint param_1);
-void FUN_0081bf6c(uint param_1);
-void FUN_0081c03c(void);
-void FUN_0081c07c(void);
-void FUN_0081c0b8(void);
-void FUN_0081c0cc(uint param_1,int param_2);
-void FUN_0081c104(void);
-void FUN_0081c120(void);
-void FUN_0081c138(void);
+void sys_after_wakeup(void);
 void SYS_PowerOffDevice(void);
 void SYS_QueuePowerOffRequest(void);
-void FUN_0081c614(void);
-int FUN_0081c690(int param_1,int param_2);
-bool FUN_0081cf00(void);
-void Reset_Handler(uint *param_1,byte *param_2,int param_3,int param_4);
+void Reset_Handler(uint *otaInfo,byte *source,int unused,int magic);
 void SYS_ApplicationEntryInit(uint *otaInfo,byte *source,int unused,int magic);
 
-// system/time.c
+// application/system/tasks.c
+int SYS_JumpToMain(void);
+int main(void);
+
+// application/system/time.c
 byte TIME_BcdToBinary(byte bcd);
 byte TIME_BinaryToBcd(byte value);
 uint TIME_ComputeDateDaysAgo(byte *date,int daysAgo);
@@ -963,6 +727,7 @@ void TIME_SecondsToPackedDateTime(byte *outDateTime,uint secondsSince2000);
 void TIME_GetNowAsDateTime(byte *dateTime);
 uint TIME_DateTimeToSeconds(byte *dateTime);
 uint TIME_GetCurrentSeconds(void);
+void TIME_InitializeClock(void);
 void TIME_SetCurrentSeconds(uint seconds);
 bool TIME_ConvertSecondsToDateTime(uint seconds,byte *dateTime);
 uint TIME_ConvertDateTimeToSeconds(byte *dateTime);
@@ -973,298 +738,620 @@ void TIME_RefreshClockCache(void);
 void TIME_ConvertStoredTimestamp(int storedSeconds,int *outUnixTime);
 void TIME_GetCurrentTimeStruct(byte *outTm);
 void TIME_ReadBleSlotClock(uint *seconds,uint *tenMsTicks);
+void RTC_InitializeHandle(uint registerBase);
 void TIME_SetLocalTime(int *tm);
 int TIME_SetCurrentTime(int timestamp);
 uint TIME_AdvanceSeconds(uint seconds,uint mask);
 uint TIME_AdvanceTicks(uint tenMsTicks,uint mask);
 void TIME_ConvertDayCountToDate(int dayCount,byte *outDate);
 uint TIME_GetMinutesOfDay(void);
-undefined4 TIME_GetMinuteOfDay(void);
-undefined2 TIME_GetDayNumber(void);
+uint TIME_GetMinuteOfDay(void);
+ushort TIME_GetDayNumber(void);
 void TIME_ResetClockToEpoch(void);
-int FUN_00817e6c(void);
+void TIME_CheckAtBoot(void);
 uint TIME_GetCurrentUnixSeconds(void);
+void TIME_OnMinuteTimer(void);
 uint TIME_ReadCurrentSeconds(void);
 void TIME_WriteHardwareClock(void);
 void TIME_ConvertUnixToDeviceTime(uint unixTime,int *deviceTime);
-undefined4 RTC_GetTicks32k(void);
+uint RTC_GetTicks32k(void);
 
-// system/timers.c
+// application/system/timers.c
+void TIMER_Stop(short *handle);
+
+// vendor/arm_runtime/runtime.c
+void SYS_ScatterLoadAndEnterMain(void);
+void MATH_QuickSortArray(byte *base,uint count,int elementSize,void *compare);
+int LIBC_Mktime(int *tm);
+int SYS_StrLen(byte *str);
+uint MATH_ReadUint32LE(byte *buffer,int unused,uint seed);
+uint MATH_MultiplyFloat(uint a,uint b);
+uint MATH_DivideFloat(uint dividend,uint divisor);
+uint MATH_ScaleFloatByPowerOfTwo(uint floatBits,int exponentShift);
+ulonglong MATH_AddDouble(ulonglong a,ulonglong b);
+ulonglong MATH_SubtractDouble(ulonglong a,ulonglong b);
+ulonglong MATH_MultiplyDouble(ulonglong a,ulonglong b);
+ulonglong MATH_DivideDouble(ulonglong dividend,ulonglong divisor);
+ulonglong MATH_ScaleDoubleByPowerOfTwo(ulonglong value,int exponentShift);
+uint RUNTIME_ConvertIntToFloat(int value);
+uint MATH_ConvertUintToFloat(uint value);
+ulonglong MATH_IntToDouble(int value);
+ulonglong MATH_UintToDouble(uint value);
+int MATH_FloatToInt(uint floatBits);
+uint MATH_ConvertFloatToUint(uint floatValue);
+int MATH_DoubleToInt(ulonglong value);
+uint MATH_DoubleToUint(ulonglong value);
+int MATH_CompareDouble(ulonglong a,ulonglong b);
+void MATH_CompareFloatReversed(uint a,uint b);
+void MATH_CompareFloat(uint a,uint b);
+longlong MATH_ShiftRightSigned64(longlong value,int shiftCount);
+byte * LIBC_Localtime(int *seconds);
+int * LIBC_SecondsToTm(uint *seconds,int *tm);
+uint MATH_RoundFloat(uint rawFloat,int roundCode);
+uint MATH_NormalizeAndPackFloat(uint mantissa,uint stickyBits,int signBits,int exponent);
+ulonglong MATH_RoundSignificand(ulonglong significand,ulonglong remainder);
+ulonglong MATH_NormalizeAndPackDouble(ulonglong mantissa,ulonglong stickyBits,ulonglong signBits,int exponent);
+ulonglong MATH_SqrtDouble(ulonglong value);
+void SYS_ScatterLoad(void);
+int SYS_DebugPrintf(byte *format,uint arg1,uint arg2,uint arg3);
+int SYS_Sprintf(byte *outBuffer,byte *format,uint arg1,uint arg2);
+int MATH_CountLeadingZeros(uint value);
+void __scatterload_copy_0080ada4(uint *source,uint *destination,uint length);
+void __scatterload_copy_0080adac(uint *source,uint *destination,uint length);
+void LIBC_SetErrno(int errorCode);
+int SYS_FormatString(byte *formatString,uint *args,uint context,void *emitChar);
+int SYS_EmitSpacePadding(int count,int widthFlags,void *context,void *emitChar);
+int SYS_EmitFieldPadding(int remainingWidth,int fieldWidth,void *context,void *emitChar);
+void LIBC_StoreFormattedChar(int character,byte **cursor);
+int LIBC_SemihostPutChar(int character,void *file);
+void free(void *block);
+void * malloc(uint size);
+void puts(byte *text);
+ulonglong MATH_ComputeSquareRoot(ulonglong value);
+
+// vendor/bluex_sdk/ble_stack.c
+void ble_extwkupdsb_setf(byte value);
+void bx_lld_wakeup_time_set(void);
+void lld_sleep_enter(uint sleep_duration,bool ext_wakeup);
+void lld_sleep_init(void);
+void ble_schedule(void);
+void rwip_prevent_sleep_set(ushort prv_slp_bit);
+void rwip_wakeup(void);
+void rwip_prevent_sleep_clear(ushort prv_slp_bit);
+void rwip_wakeup_end(void);
+uint rwip_sleep_lpcycles_2_us(uint lpcycles);
+void lld_sleep_wakeup(void);
+void lld_sleep_wakeup_end(void);
+void lld_sleep_compensate(void);
+void sync_with_ble_sleep(byte step);
+void * lld_evt_schedule_scan_patch(void *elt);
+void lld_evt_slave_instant_evt_patch(void *elt);
+uint slave_event_count_just_before_instant_c(bool rx_sync_win_update,void *elt);
+ulonglong finetimecnt_recalculate(uint uncheck_val,uint *origin);
+void SLAVE_EVT_COUNT_JUST_BEFORE_INSTANT(void);
+void SLAVE_FINETIMECNT_PATCH(uint value);
+byte LLD_PDU_TX_FLUSH_LIST_PATCH(void *txnode);
+byte SMPC_CONSTRUCT_ID_ADDR_TYPE_PATCH(void *pdu);
+void LLC_VERSION_PATCH(ushort conhdl);
+void app_dis_init(void);
+int attm_svc_create_db_128(ushort *shdl,byte *uuid,byte *cfg_flag,uint max_nb_att,byte *att_tbl,ushort dest_id,void *att_db,uint svc_perm);
+void ble_init(void);
+uint ble_samp_getf(void);
+uint cal_patch_bl(uint srcAddr,uint dstAddr);
+void SYS_WriteUint32LE(byte *buffer,uint value);
+int diss_check_val_len(uint char_code,uint val_len);
+void diss_cleanup(byte *env,byte conidx,byte reason);
+uint diss_compute_cfg_flag(uint features);
+void diss_create(byte *env,byte conidx);
+void diss_destroy(void *env);
+int diss_handle_to_value(byte *env,uint handle);
+byte diss_init(void *env,ushort *start_hdl,ushort app_task,byte sec_lvl,void *params);
+byte * BLE_GetDeviceInfoProfileInterface(void);
+int diss_set_value_req_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+int diss_value_cfm_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+ushort diss_value_to_handle(void *env,byte value);
+int dummy_eif_off(void);
+void dummy_eif_on(void);
+void dummy_eif_read(byte *bufptr,uint size,void *callback,void *dummy);
+void dummy_eif_write(byte *bufptr,uint size,void *callback,void *dummy);
+void ecc_gen_new_public_key(byte *secret_key,ushort msg_id,ushort task_id);
+void ecc_gen_new_secret_key(byte *secret_key256,int forced);
+void ecc_generate_key256(byte *secret_key,byte *public_key_x,byte *public_key_y,ushort msg_id,ushort task_id);
+void ecc_generate_key256_callback(void *ind);
+void ecc_init(bool reset);
+int gattc_read_req_ind_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+void half_word_aligned_bl_patch(uint src_addr,void *patch_func);
+void llc_llcp_send(byte conhdl,void *param,byte opcode);
+void llc_llcp_version_ind_pdu_send_patch(ushort conhdl);
+void llc_llcp_version_ind_pdu_send_patch_creat(void);
+byte lld_pdu_tx_flush_patch_c(void *txnode,byte tx_cnt);
+void llm_end_evt_defer_patch(void);
+void llm_util_chk_tst_mode_patch(void);
+int BLE_GetParamValue(uint paramIndex,byte *ioLength,byte *outValue,uint paramValue);
+byte nvds_init(void);
+byte BLE_SetParamValue(uint paramId,byte length,byte *value);
+void patch_adv_int(void);
+bool patch_alloc(byte *no);
+void patch_entrance_exit_addr(byte patch_no,uint entrance_addr,uint run_code);
+void patch_init(void);
+int prf_add_profile(byte *params,ushort *prf_task);
+void BLE_NotifyProfilesConnectionClosed(byte connectionIndex,byte reason);
+void BLE_NotifyProfilesConnectionCreated(byte connectionIndex);
+uint BLE_GetProfileTaskForConnection(ushort *profileEnv,int connectionIndex);
+byte * BLE_GetProfileEnvById(ushort profileId);
+uint BLE_GetProfileIdFromTask(uint task);
+uint BLE_GetProfileTaskFromId(uint profileId);
+void BLE_InitProfiles(bool reset);
+byte * BLE_GetProfileInterface(byte profileId);
+ushort prf_src_task_get(void *env,byte conidx);
+void * rwip_eif_get(int type);
+void rwip_init(uint error);
+void rwip_reset(void);
+void rwip_schedule(void);
+byte rwip_sleep(void);
+uint rwip_us_2_lpcycles(uint us);
+void rwip_wakeup_delay_set(uint wakeup_delay);
+void set_lld_evt_schedule_scan_patch(void);
+void set_lld_pdu_tx_flush_patch(void);
+void set_lld_slave_instant_patch(void);
+void set_llm_end_evt_defer_patch(void);
+void set_scan_timeout_patch(void);
+void set_slave_finetimecnt_patch(void);
+void set_slave_latency_patch(void);
+void set_smpc_construct_id_addr_type_patch(void);
+byte smpc_construct_id_addr_type_patch_c(void *pdu);
+
+// vendor/bluex_sdk/bxfs.c
+byte appm_get_handler(void *handler_list,ushort msgid,void *param,ushort src_id);
+void * array_buf_alloc(void *buf_hdl);
+void * array_buf_alloc_idx(void *buf_hdl,ushort idx);
+byte * SYS_GetBlockPoolEntry(byte *poolDesc,ushort index);
+bool array_buf_has_element(void *buf_hdl,void *ptr);
+ushort array_buf_idx_get(void *buf_hdl,void *ptr);
+bool SYS_ReleaseBlockPoolEntry(int *pool,byte *block);
+byte bxfs_del_record(void *dir,ushort record_name);
+void bxfs_init(uint base);
+bool LOG_RemoveRecordFromList(ushort *listHeader,ushort *record);
+void bxfs_list_push(void *env,void *ptr);
+byte bxfs_mkdir(void **dir_to_make,void *upper_dir,ushort dir_name);
+void bxfs_nvm_program(uint offset,uint length,byte *buffer);
+void FLASH_ReadBytesAtAddress(uint sourceAddress,ushort length,byte *destBuffer,uint pageContext);
+void bxfs_nvm_write_through(void);
+byte bxfs_read(void *dir,ushort record_name,byte *data,ushort *length_ptr);
+void FLASH_EraseSectorByPageIndex(ushort pageIndex);
+byte bxfs_write(void *dir,ushort record_name,byte *data,ushort length);
+int FLASH_PadAndFlushPage(void);
+ushort dir_add_parse(ushort section,ushort offset,void *buf);
+uint dir_add_write(ushort name,ushort id,ushort parent_id);
+bool dir_compare(void *item,void *param);
+ushort dir_remove_parse(ushort section,ushort offset,void *buf);
+void dir_tree_build(void);
+void dir_tree_link(void *parent,void *start);
+byte do_bxfs_del_record(void *dir,ushort record_name);
+byte do_bxfs_read(void *parent,ushort record_name,byte *data,ushort *length_ptr);
+byte do_bxfs_write(void *parent,ushort record_name,byte *data,ushort length);
+void find_head_tail_section(void *section_head_data,byte *valid_mask,ushort *head,ushort *tail,ushort *tail_count);
+void LOG_FreeSpaceForRecord(uint bytesNeeded);
+void * get_child_dir_by_name(void *parent,ushort dir_name);
+ushort FLASH_NextPageIndex(ushort pageIndex);
+ushort get_next_valid_section(byte *valid_mask,ushort curr);
+byte * LOG_FindRecordByType(byte *listHead,ushort recordType,byte **prevOut);
+bool if_dir_exist(void *dir);
+int appm_msg_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+void * node_alloc(void);
+void LOG_RelocateRecord(ushort *record);
+bool LOG_DeleteRecord(byte *listHead,ushort *record,byte *previousRecord);
+void LOG_ReleaseRecord(ushort *record);
+ushort node_idx(void *ptr);
+void node_parent_fix(void *parent);
+byte * SYS_GetBlockByIndex(ushort index);
+void * node_search(void *compare,...);
+short LOG_GetRecordSize(byte *record);
+uint FLASH_AppendFileData(byte *data,ushort length,byte isFirst,ushort totalSize);
+void nodes_info_load(void *section_head_data,byte *valid_mask);
+byte nvds_del(byte tag);
+void FLASH_ReadAtOffset(int pageIndex,ushort offset,ushort length,byte *destBuffer);
+ushort record_add_parse(ushort section,ushort offset,void *buf);
+uint record_add_write(ushort name,ushort parent_id,ushort data_length);
+bool record_compare(void *item,void *param);
+void record_data_copy(uint src,ushort length);
+ushort record_remove_parse(ushort section,ushort offset,void *buf);
+void record_write(void *record,byte *data,ushort length,ushort parent_id);
+void section_head_read_all(void *section_head_data,byte *valid_mask);
+void FLASH_WritePageHeader(ushort pageIndex,ushort seqNumber,ushort dataSize);
+void FLASH_AdvanceWriteOffset(ushort *address,ushort *offset,int delta);
+void * sorted_list_insert(uint insert_node_idx);
+
+// vendor/bluex_sdk/drivers.c
+void dmac_sys_stat(void *inst,uint sys_stat);
+void dmac_block_ts_config(void *inst,byte ch_idx);
+void dmac_stat_clean_if_all_transfer_done(void *inst);
+int app_dmac_start(void *hdl,void *param,byte *channel_idx);
+int app_dmac_transfer_wait(void *hdl,byte ch_idx);
+void dmac_ch_free(void *inst,byte ch_idx);
+int app_dmac_start_wrapper(void *param,byte *ch_idx);
+int app_dmac_transfer_wait_wrapper(byte ch_idx);
+void app_gpio_port_dir_write(void *hdl,uint dir_mask);
+uint app_gpio_port_dir_read(void *hdl);
+uint app_gpio_port_out_read(void *hdl);
+void app_gpio_port_out_write(void *hdl,uint val);
+void io_write_all(uint val);
+uint io_out_read_all(void);
+uint io_dir_read_all(void);
+void io_dir_write_all_noie(uint dir);
+bool periph_lock(void *periph_lock);
+bool periph_unlock(void *periph_lock);
+bool periph_lock_state_get(void *periph_lock);
+void pshare_reset_to_gpio(void);
+uint get_rc32k_calib_val(void);
+ushort MATH_AverageUshortSamples(ushort *samples);
+void DMAC_IRQHandler(void);
+void ECC_IRQHandler(void);
+void EXT_INTR_IRQHandler(void);
+void GPIO_IRQHandler(void);
+void IIC0_IRQHandler(void);
+void IIC1_IRQHandler(void);
+void ADC_HookUnused0(void);
+void ADC_HookUnused1(void);
+int adc_comparator(ushort *a,ushort *b);
+int bxd_adc_comparator(ushort *a,ushort *b);
+void ADC_HookUnused2(void);
+void ADC_HookUnused3(void);
+void ADC_HookUnused4(void);
+void ADC_UpdateDriverRegistration(void *driver,int action);
+uint app_adc_battery(void);
+ushort app_adc_battery_raw(void *adc_p);
+uint ADC_ReadAverage(byte channel);
+int ADC_OpenDriver(byte *adcContext,uint param2,uint param3,uint param4);
+uint ADC_ConvertChannel(byte *adcDriver,byte channel,ushort *rawValue);
+void ADC_SetSampleRate(uint *configWord,ushort sampleRateHz);
+short app_adc_tempSensor(void);
+void ADC_Deinitialize(byte *driver);
+void ADC_SelectTrimCode(void);
+int app_dmac_init(void *hdl);
+void app_dmac_init_wrapper(void);
+void app_dmac_isr(void *inst);
+uint GPIO_InitPinInterrupts(byte *driver);
+int app_hwecc_calculate(void *hdl,void *in,void *rslt);
+int app_hwecc_calculate_wrapper(void *param);
+int app_hwecc_init(void *hdl);
+void app_hwecc_init_wrapper(void);
+void ECC_HandleCompletion(void *driver);
+void IIC_WriteDataCommand(uint iicBase,byte restart,byte stop,byte isRead,byte data);
+int ADC_ReadSample(void *adc,int *millivolts);
+uint ADC_CheckBaseAddress(uint adcBase);
+int GPIO_DisableExtInterrupt(void *gpio,byte pin);
+int GPIO_EnableExtInterrupt(void *gpio,byte pin);
+int GPIO_OpenPort(void *gpio);
+int GPIO_ReadInputPort(void *gpio,uint *value);
+int GPIO_SetInterruptCallback(void *gpio,void *callback);
+int GPIO_SetPinMode(void *gpio,uint pin,uint mode);
+int GPIO_SetPinPull(void *gpio,uint pin,uint pull);
+int GPIO_WritePin(void *gpio,uint pin,int level);
+void bxd_iic_clear_all_pending_irq(void *hdl);
+byte bxd_iic_get_index(void *hdl);
+void bxd_iic_isr(void *hdl);
+int bxd_iic_open(void *hdl);
+int I2C_ReadMemory(byte *iic,uint deviceAddress,byte registerAddress,byte *buffer,int length,int timeoutMs);
+void IIC_HandleRxFull(uint iicBase);
+int IIC_SetAddressBits(uint *iic,uint addressBits);
+int IIC_SetMasterMode(uint *iic,uint mode);
+int IIC_SetSclPin(void *iic,uint pin);
+int IIC_SetSdaPin(void *iic,uint pin);
+int IIC_SetBusSpeed(uint *iic,uint speed);
+void IIC_FinishTransfer(uint iicBase);
+void IIC_HandleTxEmpty(uint iicBase);
+int IIC_WriteRegisters(uint iicBase,byte deviceAddress,byte registerAddress,byte *dataBuffer,byte count);
+int I2C_WriteMemory(byte *iic,uint deviceAddress,byte registerAddress,byte *data,int length,int timeoutMs);
+int bxd_iomux_af_disable(uint enable_type);
+int bxd_iomux_af_enable(uint enable_type);
+int bxd_iomux_set_pin_type(byte pin_num,byte pin_type);
+ushort dmac_get_max_block_transfer_size(void);
+void dmac_tfr_isr(void *inst,uint ch_idx);
+uint GPIO_PinToBitIndex(byte pinNumber);
+uint ext_int_stat_2_pin_state(uint ext_int_stat);
+byte GPIO_MapPinTriggerType(byte pinIndex,byte triggerKind);
+uint GPIO_ConfigureExternalInterrupt(uint pinNumber,uint mode);
+uint GPIO_ConfigureBasicMode(byte pin,byte mode);
+void hwecc_calculate_start(void *inst,void *in);
+void ECC_UpdateDriverRegistration(void *driver,int action);
+void GPIO_InitInterruptDriver(void);
+void mem_to_reg(void *dst_addr,void *src_addr,uint length);
+void GPIO_ConfigurePinInterrupt(byte *driver,byte *pinConfig);
+void GPIO_UpdateDriverRegistration(byte *driver,int action);
+void SYS_SetKernelTableEntry(void *tableBase,int index,void *entryPointer);
+void SYS_ClearTableSlot(uint *tableBase,int index);
+void reg_set(void *src_addr,uint val,uint length);
+void ADC_SelectSamplingAnalogConfig(void);
+void ADC_SelectIdleAnalogConfig(void);
+int set_func_io_pin(uint pin_num,uint pin_type);
+int set_general_io(uint pin_num,uint type);
+
+// vendor/bluex_sdk/flash.c
+void qspi_pin_cfg(void *inst,byte pin_num,uint pin_role,bool enable);
+void qspi_std_byte_write_dma_start(void *reg,byte cs_sel_mask,byte *data,uint length);
+int app_qspi_init(void *hdl);
+int app_qspi_uninit(void *hdl);
+int app_qspi_std_write(void *hdl,byte cs_sel_mask,byte *data,uint length);
+int app_qspi_4wire_write(void *hdl,byte cs_sel_mask,byte *data,uint length);
+int app_qspi_4wire_write_ex(void *hdl,byte cs_sel_mask,byte cmd,uint addr,byte *data,uint length);
+int app_qspi_std_write_no_dma(void *hdl,byte cs_sel_mask,byte *data,ushort length);
+int app_qspi_flash_program(void *hdl,byte cs_sel_mask,byte cmd,uint addr,byte *data,uint length);
+int app_qspi_flash_program_with_4byte_addr(void *hdl,byte cs_sel_mask,byte cmd,uint addr,byte *data,uint length);
+int app_qspi_std_read(void *hdl,byte cs_sel_mask,byte *cmd_buf,byte cmd_len,byte *data_buf,ushort data_len);
+int app_qspi_multi_read_32bits(void *hdl,byte cs_sel_mask,uint *data,ushort length,uint addr);
+int app_qspi_multi_read_32bits_with_4byte_addr(void *hdl,byte cs_sel_mask,uint *data,ushort length,uint addr);
+int app_qspi_config_for_cache(void *hdl,byte cs_sel_mask,ushort cache_line_size);
+uint app_qspi_dr_reg_addr_for_cache(void *hdl);
+byte app_qspi_multi_read_cmd_get(void *hdl);
+int app_qspi_disable_for_cache(void *hdl);
+void qspi_std_byte_write_dma_config(void *reg,ushort fifo_depth);
+void app_qspi_param_init_wrapper(void *multi_read);
+void app_qspi_init_wrapper(void);
+int app_qspi_std_write_wrapper(byte *data,uint length);
+int app_qspi_4wire_write_wrapper(byte *data,uint length);
+int app_qspi_4wire_write_ex_wrapper(byte cmd,uint addr,byte *data,uint length);
+int app_qspi_std_write_no_dma_wrapper(byte *data,ushort length);
+int app_qspi_flash_program_wrapper(byte cmd,uint addr,byte *data,uint length);
+int app_qspi_flash_program_wrapper_with_4byte_addr(byte cmd,uint addr,byte *data,uint length);
+int app_qspi_std_read_wrapper(byte *cmd_buf,byte cmd_len,byte *data_buf,ushort data_len);
+int app_qspi_multi_read_32bits_wrapper(uint *data,ushort length,uint addr);
+int app_qspi_multi_read_32bits_wrapper_with_4byte_addr(uint *data,ushort length,uint addr);
+int app_qspi_config_for_cache_wrapper(ushort cache_line_size);
+byte app_qspi_multi_read_cmd_get_wrapper(void);
+uint app_qspi_dr_reg_addr_for_cache_wrapper(void);
+int app_qspi_disable_for_cache_wrapper(void);
+int flash_operation_wait(byte *status_reg_1);
+int flash_program_operation_start(byte cmd,uint offset,uint length,byte *buffer);
+int flash_program_operation_start_with_4byte_addr(byte cmd,uint offset,uint length,byte *buffer);
+int flash_erase_operation_start(byte cmd,uint addr,bool whole_chip);
+int flash_erase_operation_start_with_4byte_addr(byte cmd,uint addr,bool whole_chip);
+int flash_multi_read_32bits_operation_start(uint *data,ushort length,uint addr);
+int flash_multi_read_32bits_operation_start_with_4byte_addr(uint *data,ushort length,uint addr);
+int flash_read_operation_start(byte *cmd_buf,byte cmd_len,byte *data_buf,ushort data_len);
+int flash_write_no_dma_operation_start(byte *data,ushort length);
+int flash_write_status_reg_start(byte cmd,byte *data,byte length);
+int flash_write_enable(void);
+void flash_cache_flush_all(void);
+void flash_cache_config(uint flash_base_addr);
+int flash_cache_enable(void);
+int flash_cache_disable(void);
+int flash_program_operation(byte cmd,uint offset,uint length,byte *buffer);
+int flash_program_operation_with_4byte_addr(byte cmd,uint offset,uint length,byte *buffer);
+int flash_erase_operation(byte cmd,uint addr,bool whole_chip);
+int flash_erase_operation_with_4byte_addr(byte cmd,uint addr,bool whole_chip);
+int flash_read_operation(byte *cmd_buf,byte cmd_len,byte *data_buf,ushort data_len);
+int flash_multi_read_32bits_operation(uint *data,ushort length,uint addr);
+int flash_multi_read_32bits_operation_with_4byte_addr(uint *data,ushort length,uint addr);
+int flash_write_status_reg_operation(byte cmd,byte *data,byte length);
+int flash_multi_read_0_16M(uint offset,uint length,byte *buffer);
+int flash_multi_read_32_256M(uint offset,uint length,byte *buffer);
+int flash_multi_read(uint offset,uint length,byte *buffer);
+int flash_wakeup(void);
+int flash_deep_power_down(void);
+int XMC_flash_enter_OTP_mode(void);
+int XMC_flash_exit_OTP_mode(void);
+void flash_recovery(void);
+int FLASH_EraseSectorChecked(uint addr);
+int FLASH_EraseByKind(uint address,byte eraseKind);
+int flash_erase_16_256m(uint offset,int type);
+int flash_multi_read_word_with_4byte_addr(uint offset,ushort length,uint *buffer);
+int FLASH_ProgramPage(uint offset,uint length,byte *data);
+void FLASH_ProgramBytes(uint address,uint length,byte *data);
+void FLASH_ProgramPages(uint address,uint length,byte *data,uint flag);
+void FLASH_ProgramPages4ByteAddress(uint address,uint length,byte *data,uint flag);
+void FLASH_ReadJedecId(byte *manufacturerId,byte *memoryType,byte *capacity,uint flag);
+void FLASH_ReadManufacturerDeviceId(byte *manufacturerId,byte *deviceId);
+void FLASH_ReadSecurityRegister(byte registerIndex,uint address,uint length,void *output);
+
+// vendor/bluex_sdk/kernel.c
 int TIMER_Start(void *callback,void *context,uint periodMs,int repeatCount);
-void FUN_0080e284(void *param_1);
+void bx_dwork_cancel(void *func);
+int SYS_GetCircularBufferFreeBytes(uint *buffer);
+uint SYS_GetRingBufferAvailableBytes(uint *ringBuffer);
+void bx_fifo_init(uint *pfifo,void *data,uint data_size);
+bool SYS_ReadRingBuffer(uint *ringBuffer,byte *destBuffer,uint length);
+void SYS_DrainRingBuffer(byte *ringBuffer,byte *destBuffer,uint *bytesAvailableOut);
+bool SYS_AppendToCircularBuffer(uint *buffer,byte *data,uint length);
+int bx_ke_busy(void);
+void bx_kernel_init(void);
+void bx_kernel_schedule(void);
 uint TIMER_AllocTimerId(uint periodMs,int repeatCount);
 uint TIMER_IdToIndex(ushort timerId);
+void bx_kernel_timer_init(void);
 void TIMER_CancelKernelTimer(ushort timerId);
-undefined4 FUN_00811888(undefined4 param_1,char *param_2);
+void bx_kernel_timer_timeout_callback(ushort timer_id,int end_of_repeat);
+int bx_pm_check(uint flag);
+void SYS_SetKeepAwakeFlags(uint mask);
+void SYS_ClearKeepAwakeFlags(uint mask);
 ushort TIMER_FindIdByCallback(void *callback);
-void TIMER_Stop(short *handle);
-void FUN_0081a140(void);
+uint post(int src,int dst,uint msg,uint param0,uint param1);
+int prv_creat_timer(ushort msgid,void *param,ushort dest_id,ushort src_id);
+int prv_timer_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
 
-// unsorted/unsorted.c
-void FUN_0080518c(undefined4 param_1,int param_2);
-void FUN_008051c0(int param_1,int param_2);
-void FUN_008051ee(int param_1);
-undefined4 FUN_0080522e(int param_1,undefined4 *param_2,undefined1 *param_3);
-longlong FUN_00805358(int param_1,uint param_2);
-void FUN_008053ee(int param_1,uint param_2);
-void FUN_00805414(undefined4 param_1,undefined4 param_2);
-void FUN_00805422(undefined4 param_1);
-void FUN_00805466(undefined4 param_1,undefined4 param_2,undefined4 param_3);
-void FUN_008054b2(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-undefined4 FUN_00805524(int param_1);
-undefined4 FUN_008055ba(int param_1);
-undefined4 FUN_008055d6(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-undefined4 FUN_0080561e(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-undefined4 FUN_008056d8(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,uint param_6);
-undefined4 FUN_0080579a(int param_1,undefined4 param_2,int param_3,uint param_4);
-undefined4 FUN_008057f8(int param_1,undefined4 param_2,undefined4 param_3,uint param_4,undefined4 param_5,undefined4 param_6);
-undefined4 FUN_00805868(int param_1,undefined4 param_2,undefined4 param_3,uint param_4,undefined4 param_5,undefined4 param_6);
-undefined4 FUN_008058c6(int param_1,undefined4 param_2,int param_3,uint param_4,undefined4 param_5,int param_6);
-undefined4 FUN_00805984(int param_1,int param_2,int param_3,uint param_4,int param_5);
-undefined4 FUN_00805a9c(int param_1,int param_2,int param_3,uint param_4,int param_5);
-undefined4 FUN_00805baa(int param_1,int param_2,uint param_3);
-int FUN_00805bfe(int param_1);
-undefined1 FUN_00805c04(int param_1);
-undefined4 FUN_00805c08(int param_1);
-void FUN_00805c2c(undefined4 *param_1,int param_2);
-void FUN_00805c88(undefined4 param_1,undefined4 param_2);
-void FUN_00805c98(undefined4 param_1,undefined4 param_2);
-void FUN_00805ca8(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-void FUN_00805cbc(undefined4 param_1,undefined4 param_2);
-void FUN_00805ccc(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-void FUN_00805ce0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-void FUN_00805cf4(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-void FUN_00805d08(undefined4 param_1,undefined4 param_2,undefined4 param_3);
-void FUN_00805d1a(undefined4 param_1,undefined4 param_2,undefined4 param_3);
-void FUN_00805d2c(undefined4 param_1);
-void FUN_00805d3a(void);
-void FUN_00805d44(void);
-void FUN_00805e46(uint param_1);
-void FUN_00805e8c(undefined1 *param_1,undefined4 param_2,uint param_3,undefined4 param_4);
-void FUN_00805ec0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-void FUN_00805ee8(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-void FUN_00805f10(undefined4 param_1,undefined4 param_2,int param_3);
-void FUN_00805f4e(undefined4 param_1,undefined4 param_2,int param_3);
-void FUN_00805ffa(void);
-bool FUN_00806460(char *param_1);
-bool FUN_0080647c(char *param_1);
-undefined1 FUN_0080649a(undefined1 *param_1);
-void FUN_00806540(uint param_1);
-void FUN_00806922(uint param_1,uint param_2);
-uint FUN_00807268(void);
-void FUN_00807278(void);
-void FUN_00807284(void);
-void FUN_00809b44(void);
-void FUN_0080a9fc(void);
-void FUN_0080adac(undefined4 *param_1,undefined4 *param_2,int param_3);
-undefined4 FUN_0080b880(ushort *param_1,ushort *param_2);
-undefined4 FUN_0080b892(ushort *param_1,ushort *param_2);
-void FUN_0080b8aa(void);
-bool FUN_0080be8c(void);
-void FUN_0080bedc(void);
-void FUN_0080bef8(void);
-void FUN_0080bf18(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-void FUN_0080c7c0(void);
-void FUN_0080c7c2(void);
-void FUN_0080c838(void);
-undefined2 FUN_0080c924(void);
-undefined4 FUN_0080c93c(void);
-undefined4 FUN_0080c980(int param_1,undefined4 param_2,undefined4 *param_3);
-void FUN_0080c9ac(int param_1);
-void FUN_0080caf0(void);
-void FUN_0080caf4(void);
-void FUN_0080cb70(void);
-void FUN_0080cbc4(void);
-void FUN_0080cbcc(void);
-void FUN_0080cbf0(void);
-void FUN_0080cc48(undefined1 *param_1);
-void FUN_0080cd30(void);
-void FUN_0080cdbc(void);
-void FUN_0080cdf6(void);
-void FUN_0080d2b4(void);
-void FUN_0080d2e4(void);
-undefined1 FUN_0080d318(int *param_1,uint param_2,undefined4 param_3,undefined4 param_4);
-undefined4 FUN_0080d354(int param_1);
-int FUN_0080d376(int *param_1,int param_2);
-undefined4 FUN_0080d3a4(uint *param_1,uint param_2);
-int FUN_0080d544(char *param_1,undefined4 param_2,int param_3,uint param_4,int param_5,undefined2 param_6,int param_7,uint param_8);
-void FUN_0080d6b0(undefined4 param_1);
-void FUN_0080d868(void);
-void FUN_0080d894(void);
-void FUN_0080da98(void);
-undefined4 FUN_0080dba4(void);
-undefined1 FUN_0080dc00(void);
-uint FUN_0080dcd0(void);
-void FUN_0080ddf8(uint param_1);
-void FUN_0080e366(undefined4 *param_1,undefined4 param_2,undefined4 param_3);
-undefined1 FUN_0080e4a4(void);
-void FUN_0080e66c(ushort param_1,int param_2);
-undefined4 FUN_0080e6c8(uint param_1);
-undefined4 FUN_0080eb64(undefined *param_1);
-undefined4 FUN_0080f0fc();
-undefined4 FUN_0080f1c0(uint param_1);
-undefined4 FUN_0080f2aa(undefined4 param_1,undefined4 param_2);
-undefined4 FUN_0080f5ac(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-undefined4 FUN_0080f604(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-void FUN_0080f628(int param_1,uint param_2);
-void FUN_0080f64a(void);
-void FUN_0080f64c(int param_1);
-void FUN_0080f6a8(int param_1);
-undefined4 FUN_0080f7e8(undefined4 param_1,char *param_2,undefined4 param_3);
-void FUN_0080f82c(int param_1,undefined1 param_2);
-uint FUN_0080fc98(void);
-undefined4 FUN_0080fe90(void);
-void FUN_00810004(void);
-undefined8 FUN_00810038(int param_1,ushort param_2,int param_3);
-undefined4 FUN_00810104(int param_1,undefined4 *param_2);
-undefined4 FUN_0081023e(int param_1,uint param_2);
-void FUN_00810268(void);
-uint FUN_0081026a(uint param_1);
-void FUN_00810290(void);
-void FUN_00810292(int param_1);
-int FUN_008102f0(int param_1,ushort *param_2,undefined4 param_3,uint param_4,ushort *param_5);
-undefined4 FUN_00810388(undefined4 param_1,byte *param_2,undefined4 param_3,undefined4 param_4);
-undefined4 FUN_00810424(undefined4 param_1,byte *param_2,undefined4 param_3,undefined4 param_4);
-short FUN_008105a8(int param_1,uint param_2);
-undefined4 FUN_00810610(void);
-undefined4 FUN_0081070c(byte *param_1,ushort param_2,undefined4 param_3,undefined4 param_4);
-undefined4 FUN_00810770(void);
-void FUN_00810774(void);
-void FUN_00810776(void);
-void FUN_00810778(void);
-void FUN_0081077c(undefined4 param_1,undefined4 param_2,undefined4 param_3);
-void FUN_00810848(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5);
-void FUN_0081088c(void);
-void FUN_00810894(void);
-undefined4 FUN_00810e14(int *param_1,int param_2);
-void FUN_0081121e(int param_1,undefined4 param_2,undefined4 param_3);
-void FUN_0081133c(void);
-void FUN_008113fc(void);
-void FUN_0081158c(undefined4 param_1,undefined4 param_2,undefined4 param_3);
-void FUN_00811744(void);
-undefined4 FUN_008118ac(undefined4 param_1,undefined2 *param_2,undefined4 param_3,uint param_4);
-undefined4 FUN_00811908(void);
-undefined4 FUN_0081192c(undefined4 param_1,char *param_2,undefined4 param_3,undefined4 param_4);
-undefined4 FUN_00811998(undefined4 param_1,undefined1 *param_2,undefined4 param_3,undefined4 param_4);
-undefined4 FUN_008119bc(undefined4 param_1,byte *param_2);
-undefined4 FUN_00811aa4(void);
-undefined4 FUN_00811ac4(undefined4 param_1,undefined4 param_2);
-undefined4 FUN_00811aec(undefined4 param_1,short *param_2,undefined4 param_3);
-undefined4 FUN_00811bd0(void);
-undefined4 FUN_00811bd4(undefined4 param_1,short *param_2);
-undefined4 * FUN_00812178(undefined4 *param_1);
-void FUN_0081272c(void);
-void FUN_00812f3e(void *param_1,undefined4 *param_2);
-undefined4 FUN_00813020(int param_1);
-void FUN_0081317c(void);
-undefined4 thunk_FUN_008133dc(int param_1,int param_2);
-undefined4 FUN_008133dc(int param_1,int param_2);
-void FUN_008133e4(int param_1,undefined4 param_2,undefined1 param_3);
-void FUN_00813450(undefined1 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-uint FUN_008134b4(undefined4 param_1,uint param_2);
-void FUN_008134d4(void);
-void FUN_008134dc(void);
-undefined8 FUN_008137e4(uint param_1,undefined4 param_2);
-undefined4 FUN_00813a18(void);
-undefined4 FUN_00813a2c(void);
-undefined4 FUN_00813a70(void);
-undefined4 FUN_00813ac0(char *param_1,int param_2,undefined4 param_3,undefined4 param_4);
-undefined4 FUN_00813c38(void);
-undefined4 FUN_00813d70(undefined1 *param_1);
-void FUN_00813ddc(void);
-void FUN_00813e34(void);
-undefined8 FUN_00813e64(uint param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-void FUN_008140a8(uint *param_1,byte *param_2,uint param_3);
-undefined4 FUN_00816858(uint param_1,undefined4 param_2);
-void FUN_00816898(void);
-undefined4 FUN_00816c6c(uint param_1);
-void FUN_00816e90(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-void FUN_00818278(void);
-uint FUN_00818380(void);
-void FUN_00818394(int param_1,uint param_2);
-undefined4 FUN_008183e0(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5);
-uint FUN_00818a08(int param_1,int param_2);
-undefined4 FUN_00818cd0(void);
-undefined4 FUN_00818db0(undefined4 param_1);
-void FUN_00819088(byte *param_1);
-ulonglong FUN_00819134(int param_1,ushort param_2,int param_3);
-undefined4 FUN_00819208(int param_1,undefined4 *param_2);
-void FUN_008192dc(ushort *param_1,byte *param_2,int param_3,undefined4 param_4);
-void FUN_008193e0(void);
-void FUN_00819408(undefined4 *param_1,undefined4 param_2,uint param_3);
-void FUN_00819416(void);
-void FUN_008194b8(void);
-void FUN_00819634(void);
-void FUN_00819778(void);
-void FUN_00819790(undefined *param_1);
-undefined4 FUN_00819834(void);
-void FUN_00819840(void);
-void FUN_00819842(void);
-int FUN_00819844(uint param_1);
-void FUN_00819874(void);
-undefined4 FUN_00819884(void);
-void FUN_00819898(void);
-void FUN_00819a30(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
-void FUN_00819ac4(void);
-undefined8 FUN_00819ad8(undefined4 param_1,uint param_2);
-void FUN_00819be8(int param_1);
-void FUN_00819bf8(void);
-undefined4 FUN_00819da8(int param_1,int param_2);
-undefined4 FUN_00819df4(uint param_1);
-void FUN_00819f04(undefined1 param_1);
-void FUN_0081aab8(void);
-uint FUN_0081ab60(void);
-char FUN_0081ab6c(int param_1);
-void FUN_0081adfc(undefined4 param_1);
-void FUN_0081af24(void);
-longlong FUN_0081b6b8(uint param_1,undefined4 param_2);
-undefined4 FUN_0081b714(uint param_1,int param_2,uint *param_3);
-void FUN_0081b760(void);
-void FUN_0081b76c(byte *param_1);
-void FUN_0081b85c(int param_1,undefined4 param_2);
-char FUN_0081b8be(uint param_1,char *param_2,int param_3);
-char FUN_0081b978(int param_1,char *param_2);
-void FUN_0081bb70(void);
-void FUN_0081bc40(void);
-void FUN_0081be74(void);
-void FUN_0081bf84(uint param_1);
-void FUN_0081bf98(int param_1,int param_2,int param_3,int param_4,uint param_5);
-void FUN_0081c628(undefined4 param_1,undefined4 param_2,uint param_3);
-void FUN_0081c65c(undefined4 param_1,undefined4 param_2,uint param_3);
-void FUN_0081c83c(void);
-undefined4 FUN_0081c83e(void);
-void FUN_0081c842(void);
-void FUN_0081c844(int param_1);
-int FUN_0081c854(int param_1,ushort *param_2,undefined4 param_3,uint param_4,ushort *param_5);
-undefined4 FUN_0081c8ec(undefined4 param_1,undefined2 *param_2,undefined4 param_3,undefined4 param_4);
-void FUN_0081c970(void);
-void FUN_0081c976(void);
-void FUN_0081c978(int param_1);
-uint FUN_0081da14(int param_1,int param_2,int param_3);
-void FUN_0081df48(int param_1,int param_2);
-void FUN_0081dff8(undefined1 param_1);
-void FUN_0081e004(undefined4 param_1);
-undefined8 FUN_0081e1a8(uint param_1,uint param_2);
-int FUN_0081ea9c(int param_1,int param_2,int param_3);
-void FUN_0081f8b6(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4);
+// vendor/bluex_sdk/ota.c
+void app_bxotas_config(void);
+int app_bxotas_finish_ind_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+void app_bxotas_init(void);
+int app_bxotas_start_req_ind_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+void bxotas_cleanup(void *env,byte conidx,byte reason);
+void bxotas_create(byte *env,byte conidx);
+void bxotas_destroy(void *env);
+void bxotas_erase_flash(uint offset,uint image_limit);
+int bxotas_firmware_dest_cmd_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+void bxotas_flash_cleanup_for_ota(byte *bxotas_env);
+void OTA_WriteStagingHeader(byte *otaEnv);
+int OTA_CreateBxotaService(byte *taskEnv,ushort *startHandle,ushort appTask,uint securityLevel);
+byte * BLE_GetOtaProfileInterface(void);
+void OTA_WriteDataBlock(ushort *otaEnv,uint segmentIndex,byte *data,uint length);
+int bxotas_start_cfm_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+void bxotas_start_rsp_indicate(void *bxotas_env,byte status);
+int OTA_HandleControlWrite(byte *command,uint task,int state,uint connectionIndex);
+int bxotas_gattc_read_req_ind_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+int gattc_write_req_ind_handler(ushort msgid,void *param,ushort dest_id,ushort src_id);
+int OTA_CheckRequestValidity(int state,byte *otaEnv,uint connectionIndex);
 
-// vendor/hr_library.c
+// vendor/bluex_sdk/radio.c
+void ble_rxpwrup0_setf_0010216e(byte rxpwrup0);
+void reg_set_xtal_current(uint iboost_current,uint xtal_current,uint vboost,uint iboost);
+void reg_set_xtal_current_startup(void);
+void reg_pll_enable(byte en);
+void adc_sys_adjust_bat(void);
+ushort app_get_cur_bat(void);
+void app_set_cur_bat(void);
+void ble_mdm_vco_deviation_cal_start_setf(byte vco_deviation_cal_start);
+void BLE_SetRadioCalibrationWord(uint calibrationValue);
+void BLE_SetRadioCalibrationWord2(uint calValue);
+void BLE_SetRadioCalibrationWord3(uint calibrationWord);
+void BLE_SetRadioCalibrationWord4(ushort calValue);
+void ble_rxpwrup0_setf_0080dcb8(byte rxpwrup0);
+void ble_txpwrup0_setf(uint txpwrup0);
+void enable_vco_value(bool is_aa55);
+void handle_read_temp(void);
+void modem_dev_calib_in_main(void);
+void BLE_InitRadioRegisters(void);
+void modem_vcocali_start(void);
+void ADC_ApplyTrimCode(uint trimCode);
+void ADC_SetTrimCode(uint trimCode);
+void reg_pad_voltage_init(void);
+void reg_set_xtal_current_normal(void);
+void rf_18_8_3v3_dcon_dcoutput_2dbm(void);
+void rf_force_agc_enable(int en);
+void rf_init(void *api);
+void rf_power_setting(void);
+void rf_reg_adjust_bat(ushort bat_volt);
+uint rf_reg_rd(ushort addr);
+void rf_reg_settings_init_mp(void);
+void rf_reg_wr(ushort addr,uint value);
+void rf_reset(void);
+int rf_rssi_convert(uint rssi_reg);
+void rf_sleep(void);
+uint rf_txpwr_dbm_get(byte txpwr_idx,byte modulation);
+void BLE_LoadRadioCalibrationWords(byte tableSelect);
+byte smt_get_range(short val);
+void try_to_update_rf_param_with_bat(void);
+
+// vendor/bluex_sdk/system.c
+void HardFault_Handler(void);
+void rwip_assert_c(uint lvl,uint param0,uint param1,uint lr);
+void cache_enable(void);
+void cache_config(void);
+void mpu_enable_for_xip_region(void);
+void cache_disable(void);
+void cache_restart(void);
+void ble_clk_gate_clr_all_clk(void);
+void ble_clk_gate_awo(uint map);
+void ble_clk_gate_cpu_g1(uint map);
+void srst_cpu(uint mask);
+void ble_lp_intr_clr(void);
+void ble_lp_irq_enable(void);
+void ble_lp_irq_disable(void);
+byte sleep_prepare_and_check(void);
+void sleep_check(void);
+void ble_soft_wakeup(void);
+uint enable_32m_rc(void);
+void system_recovery(void);
+void switch_to_32m_xtal(uint current_time);
+void BLE_LP_IRQHandler(void);
+bool time_after(uint a,uint b);
+void wait_rtc_until(uint target);
+void pre_deepsleep_processing_mp_00103706(void);
+uint get_real_rtc(void);
+void pre_deepsleep_processing_mp_001037d6(void);
+void post_deepsleep_processing_mp(void);
+bool sysctrl_pwr_pwm_2_sleep_en_get(void);
+void sysctrl_io_config_mask(uint mask,uint config);
+void sysctrl_io_config(byte num,uint config);
+void sysctrl_close_32m_rc(void);
+void rwip_assert_asm(uint level,uint param0,uint param1);
+void bx_delay_asm(uint loops);
+void hardfault_env_save(void);
+void NVIC_ClearPendingIRQ(uint irq);
+void NVIC_EnableIRQ(uint irq);
+void NVIC_SetPriority(int irq,uint priority);
+void app_rtc_init_wrapper(void);
+void SYS_EnablePeripheralClock(uint clockMask);
+int cpu_domain_busy(void);
+int deep_sleep_check(void);
+void generate_random_seed(void);
+byte get_32k_val_8bit(void);
+void hw_trng_get_numbers(byte *buffer,uint length);
+void irq_priority(void);
+int is_all_zero_008133d0(byte *src,uint size);
+int is_all_zero_008133dc(byte *src,uint size);
+int periph_domain_busy(void);
+void periph_recovery(void *recovery_buf,uint size);
+void SYS_ResetWithReason(uint reason);
+void rc_calib_end(int wait);
+void rc_calib_start(void);
+void soc_init(void);
+void SYS_WriteResetControl(uint value);
+void sys_before_enter_sleep(void);
+void sys_setup(void);
+void sysc_awo_clk_div_ble_mac_para0_m1_setf(uint clk_div_ble_mac_para0_m1);
+void sysc_awo_clk_sel_ble_mac_setf(uint clk_sel_ble_mac);
+void srst_awo(uint mask);
+void sysc_awo_o_ldo_setup_time_setf(uint o_ldo_setup_time);
+void sysc_awo_reg_pmu_timer_pack(uint o_pmu_seq_time,uint o_clk_swc_dly,uint o_ldo_swc_dly,uint o_osc_stb_dly,uint o_ldo_stb_dly);
+void sysctrl_32k_clk_init(void);
+void sysctrl_awo_init(void);
+void sysctrl_awo_modem_clk_init(void);
+void sysctrl_awo_pd_onoff_sw(ushort sel,byte sw);
+void sysctrl_awo_power_domain_ctrl_init(void);
+void sysctrl_awo_set_sram_retention_vdd(void);
+void sysctrl_set_ahb_apb_blemac_clk(void);
+void SYS_SeedRandomGenerator(void);
+void try_to_update_rf_param_with_temp(void);
+
+// vendor/minilzo/minilzo.c
+int __lzo_init_v2(uint version, int sizeofShort, int sizeofInt, int sizeofLong, int sizeofUint32, int sizeofUint, int sizeofDictT, int sizeofCharPointer, int sizeofVoidPointer, int sizeofCallback);
+int _lzo_config_check(void);
+int lzo1x_decompress(byte *src,uint src_len,byte *dst,uint *dst_len);
+ushort lzo_ReadAligned16(ushort *source);
+uint lzo_ReadAligned32(uint *source);
+ushort lzo_ReadUnaligned16(ushort *source);
+uint lzo_ReadUnaligned32(uint *source);
+byte * lzo_u2p(byte *pointer,uint offset);
+
+// vendor/vcare/ppg_library.c
+void SPO2_ClearFilterState(void);
+void SPO2_ResetAlgorithmState(void);
 int VCARE_ComputeSpo2Sample(int sampleA,int sampleB,int mode);
+void SPO2_ClearBufferState1(void);
 int VCARE_HighPassFilterChannelA(int rawSample);
+void SPO2_ClearBufferState2(void);
 int VCARE_HighPassFilterChannelB(int rawSample);
+void SPO2_ClearBufferState3(void);
 void VCARE_EvaluateSpo2Sample(int *irWindow,int *redWindow,int *irRefWindow,int *redRefWindow,int *spo2Out,int *validOut,int *qualityOut,int *metricsOut);
+void SPO2_ClearResultState(void);
+void SPO2_ComputeSpectralPeakRms(int *productSpectrum,int *spectrumA,int *spectrumB,int *fundamentalBins,int *fundamentalCount,int *harmonicBins,int *harmonicCount,int *rmsA,int *rmsB,int *rmsBFundamental);
+int MATH_AverageInt10(int *samples);
+void MATH_MultiplyIntArrays(int *factorA,int *factorB,int *product);
+void MATH_ComputeBinMagnitudes(int *inSamples,int *outMagnitudes);
+bool SPO2_HasAmplitudeOutliers(int rmsA,int rmsB,int *samplesA,int *samplesB);
+bool SPO2_IsEnvelopeUnstable(int *samplesA,int *samplesB);
+int SPO2_ComputePeakEnergyRatio(int *spectrum,int *fundamentalBins,int fundamentalCount,int *harmonicBins,int harmonicCount);
+void MATH_ComputeRmsOfSamples(int *sampleBase,int *indexA,int *countA,int *indexB,int *countB,int divisor,uint *rmsB,uint *rmsA);
+void SPO2_CollectPeakBins(int *peakPair,int *spectrum,int *fundamentalBins,int *fundamentalCount,int *harmonicBins,int *harmonicCount);
+ushort MATH_SqrtU32(uint value);
+void HR_ResetAlgorithmState(void);
 void VCARE_FeedHeartRateSample(int *sample,int arg2,int activityType,int arg4,int arg5);
 void VCARE_ProcessHeartRateWindow(void);
 void VCARE_GetHeartRateResult(int *result);
-undefined4 FUN_00810e28(undefined4 *param_1);
-int * FUN_00810e3e(int *param_1,int param_2,int param_3);
-undefined4 FUN_00810e58(int *param_1,undefined4 param_2);
-uint FUN_00810e84(uint param_1);
+int VCARE_GetHistoryByAge(int *ring,int age);
+int VCARE_GetHistoryOldest(int *ring);
+void VCARE_InitHistory(int *ring,int *buffer,int capacity);
+int VCARE_PushHistory(int *ring,int value);
+uint VCARE_IntegerSquareRoot(uint value);
+int MEAS_GetSampleValue(int sampleIndex);
+int MEAS_AverageSamples(int sampleCount);
 int VCARE_GetOldestInterval(void);
+int MEAS_SampleVariance(int sampleCount);
 void VCARE_ResetIntervalHistory(void);
 void VCARE_PushInterval(int interval);
 int VCARE_NormalizeByPeak(int sample);
 int VCARE_UpdateSignalEnvelope(int sampleAmplitude);
+int HR_TrackSignalEnvelope(int sample);
 void VCARE_UpdateResonatorBank(int sample,byte *bandMask,int *bandOutputs,int activityType,int subMode,int frequency);
 void VCARE_ResetResonatorBanks(void);
 void VCARE_SelectBestHeartRate(int *candidateWindows,int *bestIndex,uint *scaleFactor,int *validCount);
@@ -1286,12 +1373,3 @@ int VCARE_SlewLimitBaseline(int targetValue);
 int VCARE_ScoreHeartRateConfidence(int *samplePairs,int sampleCount,int peakIndex,int forceReject,int *sumOut);
 bool VCARE_IsMotionHoldoffActive(int *accelSample);
 int VCARE_FilterAccelMagnitude(int *accelSample,int *filterState);
-
-// Called, but Ghidra has no function there
-undefined4 FUN_0010319e();
-undefined4 FUN_00809fc0();
-undefined4 FUN_0080d904();
-undefined4 FUN_00819d74();
-undefined4 func_0x00704b8e();
-undefined4 func_0x00f1c348();
-undefined4 func_0x00f1c34e();

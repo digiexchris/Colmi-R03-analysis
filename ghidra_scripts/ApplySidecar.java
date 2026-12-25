@@ -116,18 +116,48 @@ public class ApplySidecar extends GhidraScript {
                 default -> throw new IllegalArgumentException("unknown sidecar line: " + line);
             }
         }
+        // Functions the XML loader made up: a function that starts with a jump
+        // becomes a thunk of a second one at the jump's target.
+        if (!merge) {
+            Set<Address> listed = new HashSet<>();
+            for (String[] f : sig) {
+                listed.add(addr(f[1]));
+            }
+            List<Address> extra = new ArrayList<>();
+            for (Function fn : currentProgram.getFunctionManager().getFunctions(true)) {
+                if (!listed.contains(fn.getEntryPoint())) {
+                    extra.add(fn.getEntryPoint());
+                }
+            }
+            for (String[] f : funcbody) {
+                Function fn = getFunctionAt(addr(f[1]));
+                if (fn != null && fn.isThunk()) {
+                    fn.setThunkedFunction(null);
+                }
+            }
+            for (Address a : extra) {
+                removeFunctionAt(a);
+            }
+        }
         // Functions the XML loader couldn't create (an entry that isn't an
-        // instruction, inside data the loader made first).
+        // instruction, inside data the loader made first) or gave a wrong body.
         int created = 0;
         for (String[] f : funcbody) {
             Address entry = addr(f[1]);
-            if (getFunctionAt(entry) != null) {
+            Function present = getFunctionAt(entry);
+            if (present != null && merge) {
                 continue;
             }
             AddressSet body = new AddressSet();
             for (String range : f[3].split(",")) {
                 String[] ends = range.split("-");
                 body.add(addr(ends[0]), addr(ends[1]));
+            }
+            if (present != null) {
+                if (!present.getBody().equals(body)) {
+                    present.setBody(body);
+                }
+                continue;
             }
             SourceType src = SourceType.valueOf(f[2]);
             currentProgram.getFunctionManager().createFunction(src == SourceType.DEFAULT ? null : f[4], entry, body, src);

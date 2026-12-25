@@ -2,7 +2,8 @@
 // into compilable C files: one JSON object per function (code, prototype,
 // callers, callees), every global the code uses, and a header with the types.
 // tools/ghidra-decompile turns the result into source files.
-// Headless: -postScript ExportCSource.java <out-dir> <start> <end>
+// Only functions whose entry point is in one of the address ranges are exported.
+// Headless: -postScript ExportCSource.java <out-dir> <start> <end> [<start> <end> ...]
 //@category BlueX
 import com.google.gson.Gson;
 import ghidra.app.decompiler.*;
@@ -22,6 +23,15 @@ public class ExportCSource extends GhidraScript {
     private final Gson gson = new Gson();
     private final Map<String, Map<String, Object>> globals = new TreeMap<>();
     private final Set<String> looked = new HashSet<>();
+    private String[] args;
+
+    /** Whether an address is in one of the ranges given as arguments 1 and up. */
+    private boolean wanted(long at) {
+        for (int i = 1; i + 1 < args.length; i += 2) {
+            if (at >= Long.decode(args[i]) && at <= Long.decode(args[i + 1])) return true;
+        }
+        return false;
+    }
 
     private void addGlobal(String name, Address at, DataType t, int size) {
         use(t);
@@ -66,9 +76,11 @@ public class ExportCSource extends GhidraScript {
 
     @Override
     public void run() throws Exception {
-        String[] a = getScriptArgs();
-        File dir = new File(a[0]);
-        long lo = Long.decode(a[1]), hi = Long.decode(a[2]);
+        args = getScriptArgs();
+        if (args.length < 3 || args.length % 2 == 0) {
+            throw new IllegalArgumentException("usage: ExportCSource.java <out-dir> <start> <end> [<start> <end> ...]");
+        }
+        File dir = new File(args[0]);
         DecompInterface d = new DecompInterface();
         DecompileOptions o = new DecompileOptions();
         o.grabFromProgram(currentProgram);  // respects read-only memory: literal pools become constants
@@ -80,7 +92,7 @@ public class ExportCSource extends GhidraScript {
         try (PrintWriter out = new PrintWriter(new File(dir, "functions.jsonl"), "UTF-8")) {
             for (Function f : currentProgram.getFunctionManager().getFunctions(true)) {
                 long e = f.getEntryPoint().getOffset();
-                if (e < lo || e > hi) continue;
+                if (!wanted(e)) continue;
                 Map<String, Object> r = new LinkedHashMap<>();
                 r.put("address", e);
                 r.put("name", f.getName());
@@ -93,7 +105,7 @@ public class ExportCSource extends GhidraScript {
                 for (Function c : f.getCalledFunctions(monitor)) {
                     long at = c.getEntryPoint().getOffset();
                     callees.add(at);
-                    if (at < lo || at > hi) {
+                    if (!wanted(at)) {
                         Map<String, Object> x = new LinkedHashMap<>();
                         x.put("address", at);
                         x.put("name", c.getName());
@@ -122,6 +134,7 @@ public class ExportCSource extends GhidraScript {
                     }
                     addNamedData(code);
                 } else {
+                    r.put("prototype", f.getPrototypeString(true, false));
                     r.put("error", res.getErrorMessage());
                     failed++;
                 }

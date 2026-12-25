@@ -13,7 +13,7 @@ All findings are **inferred** (static analysis). Addresses are in the RY03 image
 3. If the state is 2 and HR is 40–220: the measurement state becomes "done"; if bit `0x100` is in the request mask, `HRV_SetResult` (`0x830618`) gets `+0x20`; if bit `0x200` is set, `STRESS_SetResult` (`0x830464`) gets `+0x24`.
 4. If the debug stream is on, every sample is also sent as an 11-byte packet `0xC5` (raw PPG, accelerometer, HR).
 
-The R02's Vcare library is fed one sample at a time with the accelerometer shifted `>> 5` and returns HR only; its HRV (3.00.17) is Colmi's own beat detector. **So RY03's HR, HRV and stress come from a different vendor algorithm**, probably TYHX's own library for the HX3918 PPG chip, which TYHX ships for HR, HRV, SpO₂ and blood pressure ([sensors.md](sensors.md)). Its internals weren't analysed.
+The R02's Vcare library is fed one sample at a time with the accelerometer shifted `>> 5` and returns HR only; its HRV (3.00.17) is Colmi's own beat detector. **So RY03's HR, HRV and stress come from a different vendor algorithm**, probably TYHX's own library for the HX3918 PPG chip, which TYHX ships for HR, HRV, SpO₂ and blood pressure ([sensors.md](sensors.md)). SpO₂ comes from a second library with its own state (`0x83d948`–`0x83ead8`, found 2026-12-24). The internals of neither were analysed.
 
 ## Schedule
 

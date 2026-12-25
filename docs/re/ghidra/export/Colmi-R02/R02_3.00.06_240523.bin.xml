@@ -8260,6 +8260,8 @@ Notes: docs/re/R02_3.00.06_240523/power.md &#xB7; inferred, R02 3.00.06</COMMENT
         <COMMENT ADDRESS="0080e3be" TYPE="end-of-line">switch8 table: 14 cases + default; target = (table+1+2*off) &amp; ~1</COMMENT>
         <COMMENT ADDRESS="0080e600" TYPE="plate">SDK: I2C memory read.
 Notes: docs/re/R02_3.00.06_240523/vc30f.md &#xB7; inferred, R02 3.00.06</COMMENT>
+        <COMMENT ADDRESS="0080e704" TYPE="plate">Clears (0: 7-bit addresses) or sets (1: 10-bit) bits 3 and 4 of the I2C control register. The BlueX SDK&apos;s bxd_iic_set_addr_bit; this name and IIC_SetMasterMode were swapped until 2026-12-24. Reviewed against the code. Inferred from static analysis.</COMMENT>
+        <COMMENT ADDRESS="0080e748" TYPE="plate">0 sets the master-enable and slave-disable bits (0 and 6) of the I2C control register, 1 clears them. The BlueX SDK&apos;s bxd_iic_set_mode; this name and IIC_SetAddressBits were swapped until 2026-12-24. Reviewed against the code. Inferred from static analysis.</COMMENT>
         <COMMENT ADDRESS="0080ea60" TYPE="plate">SDK: I2C memory write.
 Notes: docs/re/R02_3.00.06_240523/vc30f.md &#xB7; inferred, R02 3.00.06</COMMENT>
         <COMMENT ADDRESS="0080eb14" TYPE="pre">switch8 on r3 (index into 44 cases): case 0x2e = index 0; case 0x36 = index 1; case 0x40 = index 2; case 0x46 = index 3; case 0x4c = index 4; case 0x54 = index 5; case 0x5c = index 6; case 0x62 = index 7; case 0x68 = index 8; case 0x6e = index 9; case 0x74 = index 10; case 0x7c = index 11; case 0x84 = index 12; case 0x8c = index 43; case 0x96 = index 13,14,15,16,17,18,19,20; case 0xa2 = index 21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42; case 0xb0 = index default; </COMMENT>
@@ -8279,8 +8281,9 @@ At ota_base + 0x100 + offset, via FLASH_ProgramBytes.
 Notes: docs/re/R02_3.00.06_240523/boot-ota.md &#xB7; inferred, R02 3.00.06</COMMENT>
         <COMMENT ADDRESS="0080f310" TYPE="plate">V1 packet checksum: byte 15 = (sum of bytes 0..14) mod 256.
 Notes: docs/re/R02_3.00.06_240523/protocol.md &#xB7; inferred, R02 3.00.06</COMMENT>
-        <COMMENT ADDRESS="0080f37c" TYPE="plate">Input power present (charger reg 0x08 bit 1).
-Notes: docs/re/R02_3.00.06_240523/stk8321.md &#xB7; inferred, R02 3.00.06</COMMENT>
+        <COMMENT ADDRESS="0080f37c" TYPE="plate">1 when no input power is seen: the charger&apos;s power-good bit (register 0x08 bit 1) reads 0 or can&apos;t be read, three times in a row. 0 when input power is present.
+Named CHARGER_IsInputPowerPresent until 2026-12-25, the opposite of what it returns.
+Notes: docs/re/R02_3.00.17_240903/power.md &#xB7; inferred, R02 3.00.06</COMMENT>
         <COMMENT ADDRESS="0080f4a0" TYPE="plate">1 s timer that runs while a charger is attached (corrected 2026-12-23: CHARGER_IsInputPowerPresent returns 0 when power is present).
 On flagged chip variants steps the ADC trim code 0x14 -&gt; 0x21 -&gt; 0x24 -&gt; 0x33 until 3 readings fall in 4400-4600 mV, then stores it at device state +0x1C.
 After 3 polls without input: reapply the charger setup, clear register 6 bit 5, clear the charging flag, LED, stop.
@@ -8292,8 +8295,7 @@ Op 0 START (seg len, CRC, length; erase done later in the app task), op 2 NEW_BL
 Notes: docs/re/R02_3.00.06_240523/boot-ota.md &#xB7; inferred, checked against code + SDK, R02 3.00.06</COMMENT>
         <COMMENT ADDRESS="0080fe86" TYPE="pre">switch8 on r3 (index into 9 cases): case 0xc = index 0; case 0x12 = index 1; case 0x18 = index 6; case 0x38 = index 8; case 0x3e = index 2; case 0x44 = index 3; case 0x4a = index 4; case 0x50 = index 5; case 0x56 = index 7; case 0x5a = index default; </COMMENT>
         <COMMENT ADDRESS="0080fe8a" TYPE="end-of-line">switch8 table: 9 cases + default; target = (table+1+2*off) &amp; ~1</COMMENT>
-        <COMMENT ADDRESS="00810168" TYPE="plate">Fills 32 bytes with rand() words, retrying while all zero. Reached only through the pointer table at 0x8030c0 (likely a random-number hook the BLE stack calls). Not analysed further.
-Notes: none &#xB7; inferred, R02 3.00.06</COMMENT>
+        <COMMENT ADDRESS="00810168" TYPE="plate">BlueX SDK3, ecc_p256.c. Fills 32 bytes with rand() until the key is in range. Same code as 3.00.17 0x810794. Named RNG_FillRandomWords32Bytes until 2026-12-25. Inferred from static analysis, 2026-12-25.</COMMENT>
         <COMMENT ADDRESS="00810380" TYPE="plate">Charge state, reg 0x08 bits 4:3.
 0 none, 1-2 charging, 3 done.
 Notes: docs/re/R02_3.00.06_240523/stk8321.md &#xB7; inferred, R02 3.00.06</COMMENT>
@@ -11021,8 +11023,8 @@ Notes: docs/re/R02_3.00.06_240523/steps-sleep.md &#xB7; inferred, checked agains
         <SYMBOL ADDRESS="0080e5ba" NAME="caseD_fe" NAMESPACE="switchD_0080e3ba::" TYPE="global" SOURCE_TYPE="ANALYSIS" PRIMARY="y" />
         <SYMBOL ADDRESS="0080e5bc" NAME="caseD_ff" NAMESPACE="switchD_0080e3ba::" TYPE="global" SOURCE_TYPE="ANALYSIS" PRIMARY="y" />
         <SYMBOL ADDRESS="0080e600" NAME="I2C_ReadMemory" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
-        <SYMBOL ADDRESS="0080e704" NAME="IIC_SetMasterMode" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
-        <SYMBOL ADDRESS="0080e748" NAME="IIC_SetAddressBits" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
+        <SYMBOL ADDRESS="0080e704" NAME="IIC_SetAddressBits" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
+        <SYMBOL ADDRESS="0080e748" NAME="IIC_SetMasterMode" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
         <SYMBOL ADDRESS="0080e790" NAME="IIC_SetSclPin" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
         <SYMBOL ADDRESS="0080e7fc" NAME="IIC_SetSdaPin" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
         <SYMBOL ADDRESS="0080e85c" NAME="IIC_SetBusSpeed" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
@@ -11141,7 +11143,7 @@ Notes: docs/re/R02_3.00.06_240523/steps-sleep.md &#xB7; inferred, checked agains
         <SYMBOL ADDRESS="0080f144" NAME="OTA_CreateBxotaService" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
         <SYMBOL ADDRESS="0080f1ac" NAME="OTA_WriteDataBlock" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
         <SYMBOL ADDRESS="0080f310" NAME="QRING_ComputePacketChecksum" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
-        <SYMBOL ADDRESS="0080f37c" NAME="CHARGER_IsInputPowerPresent" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
+        <SYMBOL ADDRESS="0080f37c" NAME="CHARGER_IsInputPowerAbsent" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
         <SYMBOL ADDRESS="0080f3ac" NAME="CHARGER_InitializeInterruptPin" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
         <SYMBOL ADDRESS="0080f494" NAME="CHARGER_HandlePinInterrupt" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
         <SYMBOL ADDRESS="0080f4a0" NAME="BATT_SampleAdcChannels" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
@@ -11416,7 +11418,7 @@ Notes: docs/re/R02_3.00.06_240523/steps-sleep.md &#xB7; inferred, checked agains
         <SYMBOL ADDRESS="00810084" NAME="caseD_fd" NAMESPACE="switchD_0080fe86::" TYPE="global" SOURCE_TYPE="ANALYSIS" PRIMARY="y" />
         <SYMBOL ADDRESS="00810086" NAME="caseD_fe" NAMESPACE="switchD_0080fe86::" TYPE="global" SOURCE_TYPE="ANALYSIS" PRIMARY="y" />
         <SYMBOL ADDRESS="00810088" NAME="caseD_ff" NAMESPACE="switchD_0080fe86::" TYPE="global" SOURCE_TYPE="ANALYSIS" PRIMARY="y" />
-        <SYMBOL ADDRESS="00810168" NAME="RNG_FillRandomWords32Bytes" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
+        <SYMBOL ADDRESS="00810168" NAME="ecc_gen_new_secret_key" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
         <SYMBOL ADDRESS="00810380" NAME="CHARGER_GetChargeState" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
         <SYMBOL ADDRESS="008104e4" NAME="CHARGER_ReadRegister" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
         <SYMBOL ADDRESS="00810510" NAME="CHARGER_UpdateRegisterField" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
@@ -20742,12 +20744,14 @@ Notes: docs/re/R02_3.00.06_240523/vc30f.md &#xB7; inferred, R02 3.00.06</REGULAR
             <ADDRESS_RANGE START="0080e6b4" END="0080e6fd" />
             <STACK_FRAME LOCAL_VAR_SIZE="0x0" PARAM_OFFSET="0x0" RETURN_ADDR_SIZE="0x0" />
         </FUNCTION>
-        <FUNCTION ENTRY_POINT="0080e704" NAME="IIC_SetMasterMode" LIBRARY_FUNCTION="n">
+        <FUNCTION ENTRY_POINT="0080e704" NAME="IIC_SetAddressBits" LIBRARY_FUNCTION="n">
             <ADDRESS_RANGE START="0080e704" END="0080e73f" />
+            <REGULAR_CMT>Clears (0: 7-bit addresses) or sets (1: 10-bit) bits 3 and 4 of the I2C control register. The BlueX SDK&apos;s bxd_iic_set_addr_bit; this name and IIC_SetMasterMode were swapped until 2026-12-24. Reviewed against the code. Inferred from static analysis.</REGULAR_CMT>
             <STACK_FRAME LOCAL_VAR_SIZE="0x0" PARAM_OFFSET="0x0" RETURN_ADDR_SIZE="0x0" />
         </FUNCTION>
-        <FUNCTION ENTRY_POINT="0080e748" NAME="IIC_SetAddressBits" LIBRARY_FUNCTION="n">
+        <FUNCTION ENTRY_POINT="0080e748" NAME="IIC_SetMasterMode" LIBRARY_FUNCTION="n">
             <ADDRESS_RANGE START="0080e748" END="0080e785" />
+            <REGULAR_CMT>0 sets the master-enable and slave-disable bits (0 and 6) of the I2C control register, 1 clears them. The BlueX SDK&apos;s bxd_iic_set_mode; this name and IIC_SetAddressBits were swapped until 2026-12-24. Reviewed against the code. Inferred from static analysis.</REGULAR_CMT>
             <STACK_FRAME LOCAL_VAR_SIZE="0x0" PARAM_OFFSET="0x0" RETURN_ADDR_SIZE="0x0" />
         </FUNCTION>
         <FUNCTION ENTRY_POINT="0080e790" NAME="IIC_SetSclPin" LIBRARY_FUNCTION="n">
@@ -20939,10 +20943,13 @@ Notes: docs/re/R02_3.00.06_240523/protocol.md &#xB7; inferred, R02 3.00.06</REGU
             <ADDRESS_RANGE START="0080f32c" END="0080f365" />
             <STACK_FRAME LOCAL_VAR_SIZE="0x0" PARAM_OFFSET="0x0" RETURN_ADDR_SIZE="0x0" />
         </FUNCTION>
-        <FUNCTION ENTRY_POINT="0080f37c" NAME="CHARGER_IsInputPowerPresent" LIBRARY_FUNCTION="n">
+        <FUNCTION ENTRY_POINT="0080f37c" NAME="CHARGER_IsInputPowerAbsent" LIBRARY_FUNCTION="n">
+            <RETURN_TYPE DATATYPE="int" DATATYPE_NAMESPACE="/" SIZE="0x4" />
             <ADDRESS_RANGE START="0080f37c" END="0080f3a9" />
-            <REGULAR_CMT>Input power present (charger reg 0x08 bit 1).
-Notes: docs/re/R02_3.00.06_240523/stk8321.md &#xB7; inferred, R02 3.00.06</REGULAR_CMT>
+            <REGULAR_CMT>1 when no input power is seen: the charger&apos;s power-good bit (register 0x08 bit 1) reads 0 or can&apos;t be read, three times in a row. 0 when input power is present.
+Named CHARGER_IsInputPowerPresent until 2026-12-25, the opposite of what it returns.
+Notes: docs/re/R02_3.00.17_240903/power.md &#xB7; inferred, R02 3.00.06</REGULAR_CMT>
+            <TYPEINFO_CMT>int CHARGER_IsInputPowerAbsent(void)</TYPEINFO_CMT>
             <STACK_FRAME LOCAL_VAR_SIZE="0x10" PARAM_OFFSET="0x0" RETURN_ADDR_SIZE="0x0">
                 <STACK_VAR STACK_PTR_OFFSET="-0x10" NAME="local_10" DATATYPE="undefined1" DATATYPE_NAMESPACE="/" SIZE="0x1" />
             </STACK_FRAME>
@@ -21201,16 +21208,19 @@ Notes: docs/re/R02_3.00.06_240523/boot-ota.md &#xB7; inferred, checked against c
                 <STACK_VAR STACK_PTR_OFFSET="-0x8" NAME="local_8" DATATYPE="undefined4" DATATYPE_NAMESPACE="/" SIZE="0x4" />
             </STACK_FRAME>
         </FUNCTION>
-        <FUNCTION ENTRY_POINT="00810168" NAME="RNG_FillRandomWords32Bytes" LIBRARY_FUNCTION="n">
+        <FUNCTION ENTRY_POINT="00810168" NAME="ecc_gen_new_secret_key" LIBRARY_FUNCTION="n">
+            <RETURN_TYPE DATATYPE="void" DATATYPE_NAMESPACE="/" SIZE="0x0" />
             <ADDRESS_RANGE START="00810168" END="00810215" />
-            <REGULAR_CMT>Fills 32 bytes with rand() words, retrying while all zero. Reached only through the pointer table at 0x8030c0 (likely a random-number hook the BLE stack calls). Not analysed further.
-Notes: none &#xB7; inferred, R02 3.00.06</REGULAR_CMT>
+            <REGULAR_CMT>BlueX SDK3, ecc_p256.c. Fills 32 bytes with rand() until the key is in range. Same code as 3.00.17 0x810794. Named RNG_FillRandomWords32Bytes until 2026-12-25. Inferred from static analysis, 2026-12-25.</REGULAR_CMT>
+            <TYPEINFO_CMT>void ecc_gen_new_secret_key(byte * secret_key256, int forced)</TYPEINFO_CMT>
             <STACK_FRAME LOCAL_VAR_SIZE="0x28" PARAM_OFFSET="0x0" RETURN_ADDR_SIZE="0x0">
                 <STACK_VAR STACK_PTR_OFFSET="-0x28" NAME="local_28" DATATYPE="undefined4" DATATYPE_NAMESPACE="/" SIZE="0x4" />
                 <STACK_VAR STACK_PTR_OFFSET="-0x24" NAME="local_24" DATATYPE="undefined4" DATATYPE_NAMESPACE="/" SIZE="0x4" />
                 <STACK_VAR STACK_PTR_OFFSET="-0x20" NAME="local_20" DATATYPE="undefined4" DATATYPE_NAMESPACE="/" SIZE="0x4" />
                 <STACK_VAR STACK_PTR_OFFSET="-0x1c" NAME="local_1c" DATATYPE="undefined4" DATATYPE_NAMESPACE="/" SIZE="0x4" />
             </STACK_FRAME>
+            <REGISTER_VAR NAME="secret_key256" REGISTER="r0" DATATYPE="byte *" DATATYPE_NAMESPACE="/" />
+            <REGISTER_VAR NAME="forced" REGISTER="r1" DATATYPE="int" DATATYPE_NAMESPACE="/" />
         </FUNCTION>
         <FUNCTION ENTRY_POINT="0081021c" NAME="FUN_0081021c" LIBRARY_FUNCTION="n">
             <ADDRESS_RANGE START="0081021c" END="0081025b" />

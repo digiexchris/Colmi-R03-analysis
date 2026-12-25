@@ -62,7 +62,7 @@ The vendor boundaries are in [vc30f.md](vc30f.md) ("Vendor code boundaries") and
 ### Boot
 
 1. The **bootloader** (flash `0x0000`, loaded to `0x128000`) checks the OTA staging area at flash `0x4C000`. If it holds a staged image with a valid header and CRC-32, it copies it to `0x3000`, then erases the stage. It never verifies the copy, and it has no radio: it never starts BLE, so a recovery OTA is only possible if the installed application starts BLE itself. ([boot-ota.md](boot-ota.md))
-2. It starts the **application** at `0x3000` with `r3 = 0x3399` and a pointer to `{ota_base 0x4C000, data_base 0x6C000}`. A pre-init hook (`0x81e94c`) stores those; the scatter loader (`0x8071e0`) copies the vector table, RAM code and `.data` to SRAM and clears three zero-init regions; then the SDK starts.
+2. It starts the **application** at `0x3000` with `r3 = 0x3399` and a pointer to `{ota_base 0x4C000, data_base 0x6C000}`. A pre-init hook (`0x81e94c`) stores those; the scatter loader (`0x8071e0`) copies the vector table, the code that must run from RAM (flash driver, sleep entry and exit) and `.data` to SRAM, zeroes the SDK kernel's state and clears three zero-init regions; then the SDK starts.
 3. At start-up the app also probes for the accelerometer, sets up the VC30F, loads the settings block (`0x7A000`) and device-state block (`0x7B000`), and rebuilds today's activity totals from the log (`0x81ab00`).
 
 The OTA file contains only the application. The bootloader exists only in the full flash dump, and no OTA path can replace it.
@@ -73,7 +73,9 @@ The OTA file contains only the application. The bootloader exists only in the fu
 | --- | --- | --- | --- |
 | V1 command service (Nordic-UART style) | `6e40fff0-…` | Gadgetbridge and QRing | Fixed 16-byte packets: command, 14 argument bytes, additive checksum |
 | V2 "big data" service | `de5bf728-…` | Gadgetbridge (sleep, SpO₂) and QRing | Frames `BC type len crc16 payload`, CRC-16/MODBUS |
-| `bxotas` (BlueX SDK OTA) | `0x2600` | OTA flashers (atc1441's, QRing) | SDK protocol |
+| Device information | standard | Any app | Standard reads |
+
+Firmware updates use the V2 service. The BlueX SDK's own update service, `bxotas` (`0x2600`), is compiled in but never started (corrected 2026-12-25).
 
 Full command tables are in [protocol.md](protocol.md).
 
@@ -85,7 +87,7 @@ The firmware is event-driven on the BlueX SDK kernel (messages and timers in ROM
 
 - **GATT write callbacks** parse V1 packets and V2 frames.
   - V1 goes to the dispatcher `0x8184f4`. Commands that touch flash or reboot (0x01, 0x08, 0x1E, 0x44, 0x68, 0xC6, 0xFF and a few others) are copied to a 10-slot **deferred queue** and run from the main loop.
-  - V2 frames are reassembled, CRC-checked, then routed: history requests go to a 1 KB **request queue** served from the main loop; everything else (including the second OTA path) goes to a **slot dispatcher**.
+  - V2 frames are reassembled, CRC-checked, then routed: history requests go to a 1 KB **request queue** served from the main loop; everything else (including the firmware update) goes to a **slot dispatcher**.
 - **Replies** go through a 128-slot **transmit queue** (16 bytes each) drained by the BLE task, one notification per slot. V2 replies are chunked to the MTU (at most 182 bytes).
 - **The per-minute function** (`0x819340`) drives the logging: it updates active minutes, closes the activity hour and writes the SpO₂ hour at `hh:00`, and starts periodic SpO₂ at minute 32. The sleep detector (`0x819d0c`) also runs once a minute, and periodic HR starts when its interval slot is due (`0x812320`).
 - **Software timers** (1 s, or 500 ms for manual measurements) run each PPG measurement.
@@ -138,10 +140,7 @@ The system-state byte (`0x1041E0`) is 1 for soft-off (`[08, 01]`, factory 0x9C, 
 
 ### OTA
 
-Two paths, both staging the image at `0x4C000` for the bootloader to install:
-
-1. **`bxotas`**, the BlueX SDK service. The phone supplies the CRC, which the app writes into the header without checking. It doesn't check the image size either.
-2. **A Colmi path over V2 frames** (types 1–5 and 7): it checks sequence numbers and the size (at most 128 KB), but not the CRC.
+One working path: **Colmi's, over V2 frames** (types 1–5 and 7). It stages the image at `0x4C000` for the bootloader to install, and checks sequence numbers and the size (at most 128 KB), but not the CRC. atc1441's flasher uses it. The SDK's `bxotas` service is in the image but never started, so nothing can reach it (corrected 2026-12-25; earlier versions called it the main path).
 
 The bootloader's CRC-32 check is the only integrity check ([boot-ota.md](boot-ota.md)).
 
@@ -156,8 +155,8 @@ Severity is from the rewrite's point of view: how much it matters to the user or
 | B-01 | Destructive commands need no authentication, and `[A1, 01]` and `[68]` have no magic bytes either: `[A1, 01]` wipes settings and logs, `[68]` factory-resets, `[C6, 'l']` also erases the device-state sector (losing the VC30F calibration), `[FF, 66, 66]` factory-resets | Any connected client can wipe the ring | [protocol.md](protocol.md) |
 | B-02 | Debug commands 0xBF and 0xC0 read and write any memory address | Any connected client can read or change all RAM and read flash | [protocol.md](protocol.md) |
 | B-03 | Command 0x69 (manual measurement, any type except 6) runs the `[A1, 01]` wipe when the VC30F calibration values are zero | A ring whose device state was erased loses its settings and logs on the first manual HR or SpO₂ request. The relearn runs only during the following ≤ 120 s factory raw-PPG run; if it doesn't find two well-separated levels, the values stay zero and every later 0x69 wipes again (inferred) | [protocol.md](protocol.md), [vc30f.md](vc30f.md) |
-| B-04 | `bxotas` doesn't check the image size against the 128 KB staging area | An oversized image overwrites the data area (logs, settings, calibration) | [boot-ota.md](boot-ota.md) |
-| B-05 | The application never checks the image CRC on either OTA path; the bootloader checks it but never verifies the copy or bounds-checks the length | A corrupted copy isn't detected | [boot-ota.md](boot-ota.md) |
+| B-04 | `bxotas` doesn't check the image size against the 128 KB staging area. **Can't be reached:** the service is never started (found 2026-12-25) | None in the stock firmware. Reusing the SDK's service in ours would bring it back: an oversized image overwrites the data area | [boot-ota.md](boot-ota.md) |
+| B-05 | The application never checks the image CRC; the bootloader checks it but never verifies the copy or bounds-checks the length | A corrupted copy isn't detected | [boot-ota.md](boot-ota.md) |
 | B-06 | The stress writer stores at `+4 + 4 × slot` for 48 slots, reaching `+192` in a 128-byte record | Writes past the end of the record into the next day's record; on the region's last record into the never-erased sector at `0x78000`, and the second time round there, a `memset` length underflow in `LOG_BlankRecordTail` (`0x80b22c`) probably overwrites RAM and crashes the ring (inferred) | [log-formats.md](log-formats.md) |
 | B-07 | The activity shutdown flush lacks the midnight case: at `00:00` with seconds ≠ 0 it computes offset −8 | Overwrites today's record's day key (orphaning today's record) and writes 8 bytes into the previous slot | [log-formats.md](log-formats.md) |
 | B-08 | Received V1 checksums are never verified | Corrupt packets are acted on | [protocol.md](protocol.md) |
@@ -212,7 +211,7 @@ Ideas for the rewrite, gathered while reverse engineering. **None is decided.** 
 | I-02 | Sleep staging from measurements, not time: onset and wake from HR falling below the wearer's resting baseline and HRV rising, with motion as a gate; stages from HR, HRV and breathing-rate regularity | Tells still-but-awake from asleep (B-24); real stages instead of a table | Needs denser overnight PPG (battery) and validation against the Polar H10 |
 | I-03 | Implement HRV: RMSSD over clean beat intervals, longer windows overnight, served on 0x39 | Already planned in CLAUDE.md; stock has none (B-16) | Needs a beat detector of our own |
 | I-04 | Stress from HRV (baseline-normalised RMSSD), or report it as unsupported | Stock stress is random | CLAUDE.md lists stress as "Later" |
-| I-05 | Own SpO₂ from the red/IR ratio, no 90 % floor, real hourly min and max | Stock floors and fabricates | Needs calibration data (CLAUDE.md: SpO₂ is "Later") |
+| I-05 | Own SpO₂ from the red/IR ratio, no 90 % floor, real hourly min and max. Per window: R = (AC/DC of red) / (AC/DC of infrared), converted to a percentage only if the window passes its checks. Proposed checks: no LED or gain step inside the window ([vc30f.md](vc30f.md)), and R agreeing from beat to beat. Further proposals from the owner (2026-12-25): no reading during exercise or other movement (accelerometer), and none when either channel's signal is too weak (perfusion index, AC/DC). `110 − 25 R` is the usual textbook start, to be replaced by our own calibration curve. A rejected window would be stored as "no result" (I-01, I-26) and can be retried at the next quiet moment | Stock floors and fabricates. Motion and weak blood flow both upset the ratio, which is why other wearables hide SpO₂ during exercise ([NovaSolver](https://novasolver.jp/en/tools/photoplethysmography-ppg.html)) | Needs calibration data against a reference oximeter (CLAUDE.md: SpO₂ is "Later"). Limits must come from our recordings: a finger-ring sensor reads reflected light, and the page's score (perfusion index / 5 %, usable above about 50 to 60 %) would need an index of 2.5 to 3 % and could reject most good windows. Fewer data points |
 | I-06 | Wear detection between measurements: a cheap periodic proximity/ambient check on the VC30F, or accelerometer micro-motion | Off-wrist time detected promptly (B-23); avoids wasted measurements | Small extra current |
 | I-07 | Adaptive HR sampling: sample more often during sleep or after detected activity, less when off-wrist | Better resting HR and sleep data for the same average power | Battery model must cover it |
 | I-08 | Trim the VC30F sample clock against the RTC in hardware as stock does, plus software correction | Accurate beat timing for HRV | Settles a CLAUDE.md open question |
@@ -239,7 +238,7 @@ Ideas for the rewrite, gathered while reverse engineering. **None is decided.** 
 | I-17 | Require a confirmation step or magic for destructive commands, keeping `[FF, 66, 66]` as Gadgetbridge sends it | B-01 | Gadgetbridge's factory reset must still work |
 | I-18 | Never erase or reuse flash `0x7B000`; read the calibration values only, and find out what they mean before relying on them | Protects the per-ring VC30F calibration (B-03) | — |
 | I-19 | OTA: check the image size and CRC in the app before staging, reject an oversized image, and read back after writing | B-04, B-05. (Principle 7: every release is safe to flash) | No OTA path replaces the bootloader, so its own gaps remain |
-| I-20 | Keep exactly one OTA path, chosen deliberately, and remove the other | Smaller attack surface, one path to test | The app's flasher must target the kept path |
+| I-20 | Ship exactly one OTA path, chosen deliberately. Stock has one that works, over V2, plus the SDK's `bxotas`, which is never started | Smaller attack surface, one path to test | Flashing from stock needs the V2 path whatever we choose. If ours differs, the app needs both |
 
 ### Power
 
@@ -249,6 +248,9 @@ Ideas for the rewrite, gathered while reverse engineering. **None is decided.** 
 | I-22 | Measure and expose the battery curve and a proper low-battery shutdown | Both versions use a fixed 11-point table, a time-based charging ramp and a power-off confirmed in about 0.3 s (B-30, [power.md](power.md), [../R02_3.00.17_240903/power.md](../R02_3.00.17_240903/power.md)) | Needs bench measurements |
 | I-28 | Learn each ring's battery curve in the firmware. Start from a curve measured once on the bench ring with the PPK2 (charge delivered against resting voltage). Then per ring: "full" is the voltage when the charger reports done, "empty" the cut-off voltage, and the shape in between is refined from logged discharges, with the voltage sampled only at rest (PPG off, no radio event) and the charge used estimated from the power model (time with the PPG on, accelerometer rate, BLE activity), which is software coulomb counting. The curve keeps adjusting: every run from a charger-reported full charge down to the cut-off is a complete calibration run and updates the whole curve, and partial runs (unplugged before empty, or charged before empty) update the part of the curve they covered, so the curve follows the cell as it ages. Each run is weighted against the stored curve rather than replacing it, so one unusual run (cold weather, a long real-time HR session) can't swing the reading; runs that look wrong (a reset mid-run, a missing charger-done event, an implausible total charge) are discarded. The total charge of each full run also gives the cell's remaining capacity, which the app can show as battery health. The ring logs the run (resting voltage and estimated charge used, at intervals); the app does the fitting and writes the curve to the config store | The RF03 only measures voltage (ADC at `0x20136000`); there is no fuel gauge, and the charger IC reports only not charging, charging or done. A fixed curve (3.00.17's table) ignores cell-to-cell variation, ageing and temperature | Load-dependent voltage sag and the power model's error limit the accuracy; needs the bench curve first. A first learning run means one full discharge |
 | I-23 | Batch flash writes (activity, SpO₂ and HR hours) to reduce erase cycles | Flash wear and power | Data at risk until flushed; flush on shutdown as stock does |
+| I-31 | Use lookup tables where the firmware would otherwise repeat slow maths: sine and cosine for the circle detector and any PPG frequency analysis, atan2 or square root if the pose gate needs them, CRC, and sensor curves. Generate them at compile time with `consteval` (allowed by deviation D-001), so no table is typed by hand and the host tests check it against the exact maths (owner's idea, 2026-12-24) | The Cortex-M0 has no floating-point unit and no divide instruction, so both run in software; finishing sooner means more time asleep. Stock does it too: an 11-point battery curve, a CRC-16 table (`0x81f184`), and 31 sine and 31 cosine steps in Vcare's SpO₂ frequency analysis (3.00.17 `0x807b1a`, inferred) | Where a table lives matters: by default constants stay in external flash and are read through the 16 KB cache, so a miss is slow. A small, often-used table can be placed in RAM instead (copied at boot, like stock's `.data`), at the cost of RAM; see also I-32. Often fixed-point maths, or comparing squared values or cosines, avoids the function altogether. Measure on the bench ring first: the PPG LED and the radio probably use far more power than this maths |
+| I-32 | Run the whole firmware from RAM, or as much of it as fits: the datasheet's "mirrored mode" (RF03 datasheet V3.2, section 4.4), in which code is copied from flash to SRAM and the cache is off, freeing its 16 KB (found 2026-12-24) | The datasheet says cached mode, which stock and the SDK's linker file use, costs more power and is much slower, and is meant only for firmware too big for RAM | A stock-sized firmware would need roughly 163 KB of about 181 KB (estimate from the stock image and memory map), leaving little for Record mode's sample buffer. A middle way is to put only the code that runs often (detector, PPG processing, interrupts) in RAM. Choose it from the design first (how often each timer and interrupt runs, times the work it does), then correct the choice with timings from the bench ring (owner's idea, 2026-12-24). Whether the cache keeps its contents through sleep isn't known; if it doesn't, every short wake-up starts with slow flash reads, which favours RAM. The SDK has no ready-made full-RAM layout that we've found. Measure both on the bench ring |
+| I-33 | Keep 64-bit maths out of code that runs on every sample: 32-bit integers or fixed point, `float` only where needed, never `double`; add `-Wdouble-promotion` to the warnings. Protect 64-bit values shared with interrupts, or use a 32-bit millisecond counter (owner's interest, 2026-12-25) | The Cortex-M0 is 32-bit only: 64-bit multiplies and divides, and all floating point, are library calls, and a 64-bit read can be interrupted halfway | Sums of products can overflow 32 bits: scale first, or use a 64-bit total, since adding is cheap |
 
 ### Development
 
@@ -267,7 +269,7 @@ Colmi's R02 3.00.17 (September 2024) is analysed in [../R02_3.00.17_240903/](../
 
 These are still unanswered after static analysis; the area notes have the details:
 
-- What the battery ADC measures while a charger is attached (3.00.17 assumes 4.5 V there), and the BLE advertising settings ([power.md](power.md)).
+- What the battery ADC measures while a charger is attached (3.00.17 assumes 4.5 V there) ([power.md](power.md)).
 - The stress record's header as Gadgetbridge sees it, the remaining settings fields, the 0x0E reply layout, and commands 0x07, 0x44, 0x77 and 0x81 ([protocol.md](protocol.md), [log-formats.md](log-formats.md)).
 - Which code posts sleep-detector events 1, 2, 4, 5 and 6 ([steps-sleep.md](steps-sleep.md)).
 - The accelerometer's effective sample rate: about 25 Hz by the datasheet (10 ms low-power sleep, every 4th sample kept), still to be measured ([stk8321.md](stk8321.md)).

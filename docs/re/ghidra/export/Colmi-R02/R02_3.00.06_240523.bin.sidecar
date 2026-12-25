@@ -114,6 +114,8 @@ FLOW 0081db1c RETURN
 FLOW 0081db28 RETURN
 FLOW 0081e674 CALL_RETURN
 FLOW 0081e942 CALL_RETURN
+FUNCBODY 00101ea4 DEFAULT 00101ea4-00101ea5 FUN_00101ea4
+FUNCBODY 00808b34 USER_DEFINED 00808b34-00808b35 Default_Handler
 NS @00007574::override USER_DEFINED
 NS @00007574::override::jmp_000075a8 USER_DEFINED
 NS @00007958::override USER_DEFINED
@@ -250,6 +252,8 @@ PURGE 00001ac6 0
 PURGE 00001b0e 0
 PURGE 00001b20 0
 PURGE 00001b3a 0
+PURGE 0080f37c 0
+PURGE 00810168 0
 PURGE 0081cab0 0
 REF 0000008c 0012fc50 PARAM:107 0 1
 REF 00000096 00000308 COMPUTED_JUMP:6 0 1
@@ -12603,6 +12607,8 @@ SIGNATURE 00001ac6 :: false :: false :: __stdcall :: / | void | - :: __seed | / 
 SIGNATURE 00001b0e :: false :: false :: __stdcall :: / | void * | - :: __s | / | void * | USER_DEFINED | - :: __c | / | int | USER_DEFINED | - :: __n | /stddef.h | size_t | USER_DEFINED | -
 SIGNATURE 00001b20 :: false :: false :: __stdcall :: / | int | - :: __s1 | / | void * | USER_DEFINED | - :: __s2 | / | void * | USER_DEFINED | - :: __n | /stddef.h | size_t | USER_DEFINED | -
 SIGNATURE 00001b3a :: false :: false :: __stdcall :: / | char * | - :: __dest | / | char * | USER_DEFINED | - :: __src | / | char * | USER_DEFINED | -
+SIGNATURE 0080f37c :: false :: false :: unknown :: / | int | -
+SIGNATURE 00810168 :: false :: false :: unknown :: / | void | - :: secret_key256 | / | byte * | USER_DEFINED | - :: forced | / | int | USER_DEFINED | -
 SIGNATURE 0081cab0 :: false :: false :: unknown :: / | uint | - :: slotState | / | byte * | USER_DEFINED | - :: slot | / | uint | USER_DEFINED | - :: fifoThreshold | / | int | USER_DEFINED | - :: slotCount | / | uint | USER_DEFINED | -
 SIGSRC 00000058 DEFAULT
 SIGSRC 000000b4 DEFAULT
@@ -14075,7 +14081,7 @@ SIGSRC 0080f23c DEFAULT
 SIGSRC 0080f2a4 DEFAULT
 SIGSRC 0080f310 DEFAULT
 SIGSRC 0080f32c DEFAULT
-SIGSRC 0080f37c DEFAULT
+SIGSRC 0080f37c USER_DEFINED
 SIGSRC 0080f3ac DEFAULT
 SIGSRC 0080f3fc DEFAULT
 SIGSRC 0080f494 DEFAULT
@@ -14123,7 +14129,7 @@ SIGSRC 00810148 DEFAULT
 SIGSRC 0081014a DEFAULT
 SIGSRC 0081014c DEFAULT
 SIGSRC 00810150 DEFAULT
-SIGSRC 00810168 DEFAULT
+SIGSRC 00810168 USER_DEFINED
 SIGSRC 0081021c DEFAULT
 SIGSRC 00810260 DEFAULT
 SIGSRC 00810268 DEFAULT

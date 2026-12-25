@@ -14,6 +14,7 @@ The general rules for these notes are in [../README.md](../README.md).
 4. The protocol dispatchers were walked for every command byte, every `rand()` call (39 in 14 functions) was followed, and the health, sensor, storage, battery and OTA paths were read in full.
 5. `AnnotateFromTsv.java` applied the names and plate comments listed in [address-map.md](address-map.md).
 6. `ApplyRomSymbols.java` named the calls into ROM (2026-12-24) from the RTL8762E SDK's ROM symbol table in [atc1441/ATC_RTL_BLE_OEPL](https://github.com/atc1441/ATC_RTL_BLE_OEPL) (commit `6b3b782`, `ATC_RTL_BLE_OEPL_8762ESL/sdk/lib/rom_symbol_gcc.axf`): 71 ROM functions named and 350 labels added. That every ROM call target is in this table is what identifies the SoC as an RTL8762E ([memory-map.md](memory-map.md)).
+7. The image was matched against the Realtek SDK 1.4.1 copy in `references/MIOT-RTL8762E-B12G` (2026-12-24): compiled library functions byte for byte, the rest by reading them next to the SDK's sources. This gave 379 functions their SDK names, corrected about 25 names given earlier, and added functions that Ghidra had missed. All 1231 functions now have a name, and all but the one Ghidra can't decompile are in the C files, which pass the compiler's syntax check.
 
 Every finding is **inferred** (static analysis only). Addresses are in the RY03 image unless marked otherwise.
 

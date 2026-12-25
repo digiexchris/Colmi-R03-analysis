@@ -3,11 +3,15 @@
 // line per item, so it diffs cleanly in git:
 //   SIGSRC <entry> <source>                 every function's signature source
 //   FUNCBODY <entry> <source> <ranges> <name>
-//                                           functions whose entry isn't an
-//                                           instruction (placeholders in memory
-//                                           with no bytes), which the XML loader
-//                                           can fail to create; ranges are
-//                                           start-end pairs joined by ","
+//                                           functions the XML loader can get wrong:
+//                                           those whose entry isn't an instruction
+//                                           (placeholders in memory with no bytes),
+//                                           which it can fail to create, and those
+//                                           that start with a jump inside
+//                                           themselves, which it turns into a thunk
+//                                           of a second function at the jump's
+//                                           target; ranges are start-end pairs
+//                                           joined by ","
 //   SIGNATURE <entry> :: <custom storage> :: <varargs> :: <calling convention> :: <return> :: <parameter> :: ...
 //                                           every stored signature, exactly: the XML
 //                                           keeps it only as C text, which can fail
@@ -122,6 +126,23 @@ import java.util.List;
 public class ExportSidecar extends GhidraScript {
     static final String[] PROGRAM_FLAGS = {"Analyzed", "Should Ask To Analyze"};
 
+    /** Whether the XML loader can create this function wrongly; see FUNCBODY above. */
+    static boolean loaderNeedsBody(Function f) {
+        Instruction first = f.getProgram().getListing().getInstructionAt(f.getEntryPoint());
+        if (first == null) {
+            return true;
+        }
+        if (f.isThunk() || !first.getFlowType().isJump() || first.getFlowType().isConditional()) {
+            return false;
+        }
+        for (Address target : first.getFlows()) {
+            if (f.getBody().contains(target)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     public void run() throws Exception {
         String[] args = getScriptArgs();
@@ -140,7 +161,7 @@ public class ExportSidecar extends GhidraScript {
             if (f.getSignatureSource() != SourceType.DEFAULT) {
                 lines.add(signature(f));
             }
-            if (currentProgram.getListing().getInstructionAt(f.getEntryPoint()) == null) {
+            if (loaderNeedsBody(f)) {
                 List<String> ranges = new ArrayList<>();
                 for (AddressRange r : f.getBody()) {
                     ranges.add(r.getMinAddress() + "-" + r.getMaxAddress());

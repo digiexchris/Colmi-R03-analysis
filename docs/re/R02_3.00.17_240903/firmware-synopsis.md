@@ -7,6 +7,8 @@ A summary of how Colmi's R02 firmware 3.00.17 (3 September 2024) differs from 3.
 - **Hardware and build:** the same RF03 hardware and the same toolchain.
   - The OTA file is 118,688 bytes, 1,172 more than 3.00.06's, with hardware string `R02_V3.0`.
   - 1253 of 3.00.06's 1272 functions were matched in 3.00.17. 1174 pairs have identical masked fingerprints (914 of them matched on a unique fingerprint), and 57 have real code changes. 36 functions are listed as new, but several of those are artefacts of how Ghidra split functions in the two projects ([address-map.md](address-map.md)).
+- **How much is vendor code** (counted 2026-12-25): of 1241 functions, 593 are identified as vendor code: 478 from the BlueX SDK, 59 from Vcare's library, 48 from the Arm runtime and 8 from miniLZO. The other 648 are Colmi's or adapted by Colmi. The method is in [../../bluex-sdk.md](../../bluex-sdk.md), "SDK code in the stock firmware".
+- **It contains miniLZO** (decompressor `0x813548`), which is GPL-2.0. A leftover file-transfer handler of the V2 service (`0x8113fc`) unpacks each chunk with it and discards the result; the firmware update path doesn't use it. V2 type 0x32 reaches it (0x31 to 0x34 are the whole transfer; traced 2026-12-25).
 - **It is probably what new RF03-based R02 and R03 rings ship with or update to.** Colmi's update server offers it for hardware `R02_V3.0`. Current R03s may be the Realtek RY03 instead ([../firmware-versions.md](../firmware-versions.md)).
 
 ## What changed
@@ -38,7 +40,7 @@ The IDs are from the 3.00.06 synopsis.
 | B-01 | Present | Destructive commands still need no authentication |
 | B-02 | Present | 0xBF and 0xC0 still read and write any address. Useful for reading the stock ring's RAM and flash, never to be carried over |
 | B-03 | **Fixed** | 0x69 no longer wipes anything |
-| B-04, B-05 | Present | OTA code unchanged |
+| B-04, B-05 | Present | OTA code unchanged; B-04 can't be reached, because the `bxotas` service is never started |
 | B-06 | Present, **and copied into the HRV log**, where it is worse | The HRV writer stores at `+4 + 4 × slot`; slot 32 (16:00) is the first written beyond the 128-byte record, and the reader goes to `+192`. On the region's last record the overflow lands in the live settings sector at `0x7A000`, and a `memset` length underflow then very probably overwrites RAM and crashes the ring, about every 32 days with HRV on (inferred). The stress log hits the same underflow one cycle later ([log-formats.md](log-formats.md)) |
 | B-07, B-08 | Present | Same code |
 | B-09 | Present, worse | Stress runs the PPG for 40 s, and the value is still random |
@@ -62,7 +64,7 @@ The IDs are from the 3.00.06 synopsis.
 
 ## Improvements for the rewrite
 
-The full list (I-01 to I-30) is in the 3.00.06 synopsis and applies unchanged. What 3.00.17 adds to it:
+The full list (I-01 to I-33) is in the 3.00.06 synopsis and applies unchanged. What 3.00.17 adds to it:
 
 - **I-26 ("no result" convention)** now covers HRV too. Both of 3.00.17's fallbacks should become "no value" (0), which Gadgetbridge already skips.
 - **I-03 (real HRV):** 3.00.17 shows the cost of doing it at 25 Hz without interpolation. Our design should:

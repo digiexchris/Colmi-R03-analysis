@@ -13,9 +13,14 @@ Ghidra must not have it open) and writes to OUT/<program>/:
   index.tsv          each function's address, name, file and why it was put there
   compile-check.txt  what the ring's compiler says about each file
 
-A function with a name goes where its prefix says. An unnamed one goes with the
-functions that call it or, failing that, that it calls, when most of them agree;
-otherwise to src/unsorted/. The placement of unnamed functions is a guess.
+A function goes where the rules in tools/ghidra-decompile.toml say: first the
+rules for its program (by address or name), then the patterns and prefixes that
+hold for every program. An unnamed one that no rule covers goes with the functions
+that call it or, failing that, that it calls, when most of them agree; otherwise to
+src/unsorted/. That placement is a guess, and marked as one.
+
+Only functions in the program's code ranges are written: the "code" list in its
+rules, or 0x800000-0x8fffff when it has none.
 
 OUT defaults to docs/re/ghidra/decompiled/, which is in git; its README says what
 the code is. An existing output folder is left alone unless --replace, which
@@ -39,6 +44,9 @@ SCRIPTS = REPO / "ghidra_scripts"
 DEFAULT_ROOT = REPO / "docs" / "re" / "ghidra"
 DEFAULT_MODULES = REPO / "tools" / "ghidra-decompile.toml"
 UNSORTED = "unsorted/unsorted"
+VENDOR = "vendor/"
+APPLICATION = ["0x800000-0x8fffff"]  # where the code is when a program's rules don't say
+RANGE = re.compile(r"(0x[0-9a-fA-F]+)-(0x[0-9a-fA-F]+)")
 AGREEMENT = 0.6  # share of an unnamed function's neighbours that must agree on a file
 LOCKED = 3
 DEFAULT_NAME = re.compile(r"(thunk_)?FUN_[0-9a-f]+$|caseD_\w+$|switchD\w*$|LAB_[0-9a-f]+$")
@@ -56,6 +64,7 @@ HELPERS = """\
 typedef undefined4 code();  // a function Ghidra knows only by its address
 typedef signed char sbyte;
 typedef long long longlong;  // repeats of what types.h has are allowed in C11 and later
+typedef unsigned long long undefined8;
 typedef int int3;
 typedef long long int5, int6, int7;
 typedef unsigned long long uint5, uint6, uint7, undefined5, undefined6, undefined7;
@@ -95,11 +104,12 @@ class DecompileError(Exception):
     pass
 
 
-def export(root: Path, project: str, program: str, out: Path) -> None:
+def export(root: Path, project: str, program: str, out: Path, code: list[str]) -> None:
+    bounds = [end for r in code for end in RANGE.fullmatch(r).groups()]
     proc = subprocess.run(
         ["analyzeHeadless", str(root), project, "-process", program, "-noanalysis", "-readOnly",
          "-scriptPath", str(SCRIPTS), "-postScript", "ExportCSource.java", str(out),
-         "0x800000", "0x8fffff"],
+         *bounds],
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=False)
     if "Unable to lock project" in proc.stdout:
         raise PermissionError(f"{project} is open in Ghidra; close it first")
@@ -145,6 +155,22 @@ def to_c(text: str, own: dict, qualified: dict[str, str], callees: list[dict], v
     known |= {p for p in re.findall(r"(\w+)[,)]", text[:text.find("{")])}
     text = re.sub(r"(?<![\w.>])_([A-Za-z]\w*)",
                   lambda m: f"GH_WIDE({m[1]})" if m[1] in known or m[1].startswith("DAT_") else m[0], text)
+    # The byte at an offset of a global: DAT_00208528_3.
+    text = re.sub(r"\b(DAT_[0-9a-f]{8})_(\d)\b",
+                  lambda m: m[0] if m[0] in variables else f"GH_PART({m[1]},{m[2]},1)", text)
+    # Small byte arrays that Ghidra reads and writes as one value; C would use their address.
+    text = re.sub(r"\b(\w+) = \(undefined1\s*\[([248])\]\)", r"*(undefined\2 *)\1 = ", text)
+    for name, size in re.findall(r"^\s*undefined1 (\w+) \[([248])\];$", text, re.M):
+        value = f"*(undefined{size} *){name}"
+        text = re.sub(rf"(CONCAT\d{size}\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*,){name}\)", rf"\1{value})", text)
+        if size == "2":
+            text = re.sub(rf"\(ushort\){name}\b(?!\[)", value, text)
+    # A table read through the function it sits next to: the element is a byte of code.
+    functions = "|".join(re.escape(f["cname"]) for f in [own, *callees])
+    text, tables = re.subn(rf"(?<!\w)({functions})\[", r"((byte *)\1)[", text)
+    if tables:
+        text = re.sub(r"^(\s+)code (\w+);$", r"\1byte \2;", text, flags=re.M)
+        text = re.sub(r"\(code\)(?=0x|\d)", "(byte)", text)
     # A call through a variable: Ghidra often types the variable as plain data.
     return re.sub(r"\(\*([A-Za-z_]\w*)\)\s*\(", r"(*(code *)\1)(", text)
 
@@ -162,21 +188,56 @@ def unlisted_globals(code: str, declared: set[str]) -> list[dict]:
 
 # --- grouping --------------------------------------------------------------------
 
-def load_modules(path: Path) -> tuple[dict[str, str], list[tuple[re.Pattern, str]], dict[str, str]]:
+class Rules:
+    """One program's own rules: which addresses and names go in which file."""
+
+    def __init__(self, table: dict[str, list[str]]):
+        self.ranges, self.patterns = [], []
+        for file, rules in table.items():
+            for rule in rules:
+                if m := re.fullmatch(r"(0x[0-9a-fA-F]+)(?:-(0x[0-9a-fA-F]+))?", rule):
+                    self.ranges.append((int(m[1], 16), int(m[2] or m[1], 16), file))
+                else:
+                    self.patterns.append((re.compile(rule), file))
+        # The smallest range wins, so one address can be taken out of a range.
+        self.ranges.sort(key=lambda r: r[1] - r[0])
+
+    def find(self, f: dict) -> tuple[str, str] | None:
+        for first, last, file in self.ranges:
+            if first == last == f["address"]:
+                return file, "address"
+        if f["named"]:
+            for pattern, file in self.patterns:
+                if pattern.fullmatch(f["name"]):
+                    return file, "name"
+        for first, last, file in self.ranges:
+            if first <= f["address"] <= last:
+                return file, "address"
+        return None
+
+
+def load_modules(path: Path, program: str
+                 ) -> tuple[dict[str, str], list[tuple[re.Pattern, str]], Rules, dict[str, str], list[str]]:
     with path.open("rb") as f:
         cfg = tomllib.load(f)
+    own = cfg.get("program", {}).get(program.removesuffix(".bin"), {})
+    code = own.pop("code", APPLICATION)
+    if not isinstance(code, list) or not code or not all(isinstance(r, str) and RANGE.fullmatch(r) for r in code):
+        raise DecompileError(f'{path.name}: "code" for {program} must be a list of ranges such as "0x800000-0x8fffff"')
+    if unknown := sorted(set(own) - set(cfg["files"])):
+        raise DecompileError(f"{path.name}: rules for {program} name files with no [files] entry: {', '.join(unknown)}")
     prefixes = {p: file for file, m in cfg["files"].items() for p in m.get("prefixes", [])}
     patterns = [(re.compile(p), file) for file, m in cfg["files"].items() for p in m.get("patterns", [])]
     about = {file: m["about"] for file, m in cfg["files"].items()}
-    return prefixes, patterns, about
+    return prefixes, patterns, Rules(own), about, code
 
 
-def place(functions: list[dict], prefixes: dict, patterns: list) -> None:
+def place(functions: list[dict], prefixes: dict, patterns: list, rules: Rules) -> None:
     """Sets each function's "file" and "why"."""
     by_address = {f["address"]: f for f in functions}
     for f in functions:
-        f["file"], f["why"] = None, ""
-        if not f["named"]:
+        f["file"], f["why"] = rules.find(f) or (None, "")
+        if f["file"] or not f["named"]:
             continue
         for pattern, file in patterns:
             if pattern.match(f["name"]):
@@ -187,7 +248,8 @@ def place(functions: list[dict], prefixes: dict, patterns: list) -> None:
             f["file"] = prefixes.get(prefix, UNSORTED)
             f["why"] = "name" if prefix in prefixes else f"no file for prefix {prefix}"
 
-    # Each round sees the files the previous rounds gave to unnamed functions.
+    # Each round sees the files the previous rounds gave to unnamed functions. A guess
+    # never puts a function in vendor/: that needs a rule, backed by evidence.
     waiting = [f for f in functions if f["file"] is None]
     while waiting:
         found = {}
@@ -196,7 +258,9 @@ def place(functions: list[dict], prefixes: dict, patterns: list) -> None:
                 if f["address"] in found:
                     continue
                 files = [by_address[a]["file"] for a in f[relation] if a in by_address and a != f["address"]]
-                votes = collections.Counter(x for x in files if x and x != UNSORTED)
+                if relation == "callees":  # calling a library says nothing about the topic
+                    files = [x for x in files if not (x or "").startswith(VENDOR)]
+                votes = collections.Counter(x for x in files if x and x != UNSORTED and not x.startswith(VENDOR))
                 if not votes:
                     continue
                 file, n = votes.most_common(1)[0]
@@ -251,18 +315,21 @@ def body(f: dict) -> str:
     if f["why"].startswith("guess"):
         head += f"  (file is a {f['why']})"
     if "c" not in f:
-        return f"{head}\n// Ghidra could not decompile this function: {' '.join(f.get('error', 'no reason given').split())}\n"
+        about = f"/* {f['comment'].strip()} */\n" if (f.get("comment") or "").strip() else ""
+        reason = " ".join((f.get("error") or "no reason given").split())
+        return (f"{head}\n{about}// Ghidra could not decompile this function: {reason}\n"
+                + (f"{f['declaration']}\n" if "declaration" in f else ""))
     return f"{head}\n{f['c'].strip()}\n"
 
 
-def write_output(data: Path, out: Path, program: str, modules: Path) -> tuple[list[dict], dict[str, list[dict]]]:
+def write_output(data: Path, out: Path, program: str, modules: tuple) -> tuple[list[dict], dict[str, list[dict]]]:
     functions = [json.loads(l) for l in (data / "functions.jsonl").read_text().splitlines()]
     functions.sort(key=lambda f: f["address"])
     if not functions:
         raise DecompileError(f"{program} has no functions in the application's address range")
     externals = json.loads((data / "externals.json").read_text())
     variables = json.loads((data / "globals.json").read_text())
-    prefixes, patterns, about = load_modules(modules)
+    prefixes, patterns, rules, about, _ = modules
 
     qualified = unify_names(functions, externals)
     by_address = {f["address"]: f for f in functions}
@@ -277,14 +344,17 @@ def write_output(data: Path, out: Path, program: str, modules: Path) -> tuple[li
             callees = [by_address[a] for a in f["callees"] if a in by_address]
             callees += [stray[n] for n in set(re.findall(r"\bcaseD_\w+", f["code"])) if n in stray]
             f["c"] = to_c(f["code"], f, qualified, callees, names)
+        if "prototype" in f:
             f["declaration"] = declaration(to_c(f["prototype"], f, qualified, [], names))
-    place(functions, prefixes, patterns)
+    place(functions, prefixes, patterns, rules)
 
     include, src = out / "include", out / "src"
     include.mkdir(parents=True)
     note = f"// {program}: decompiled by Ghidra. Generated by tools/ghidra-decompile; see the README in docs/re/ghidra/decompiled.\n"
     code = "\n".join(f.get("c", "") for f in functions)
-    (include / "types.h").write_text(note + "#pragma once\n\n" + (data / "types.h").read_text())
+    # Plain char is unsigned on Arm; Ghidra's sbyte is signed.
+    types = re.sub(r"\btypedef char(\s+sbyte;)", r"typedef signed char\1", (data / "types.h").read_text())
+    (include / "types.h").write_text(note + "#pragma once\n\n" + types)
     (include / "ghidra.h").write_text(note + HELPERS + "\n" + helper_macros(code))
 
     variables += unlisted_globals(code, names)
@@ -309,7 +379,8 @@ def write_output(data: Path, out: Path, program: str, modules: Path) -> tuple[li
         lines.append(f"\n// {file}.c")
         lines += [f.get("declaration") or f"undefined4 {f['cname']}();" for f in group]
     known = {f["cname"] for f in functions} | {x["name"] for x in externals}
-    if extra := sorted(set(re.findall(r"\b((?:FUN_|func_0x)[0-9a-f]{8})\s*\(", code)) - known):
+    uncommented = re.sub(r"/\*.*?\*/", "", code, flags=re.S)
+    if extra := sorted(set(re.findall(r"\b((?:FUN_|func_0x)[0-9a-f]{8})\s*\(", uncommented)) - known):
         lines += ["\n// Called, but Ghidra has no function there"] + [f"undefined4 {n}();" for n in extra]
     (include / "functions.h").write_text(note + "#pragma once\n\n" + "\n".join(lines) + "\n")
     (include / "firmware.h").write_text(
@@ -367,14 +438,15 @@ def main() -> int:
     try:
         if not (root / f"{args.project}.gpr").exists():
             raise DecompileError(f"no project {args.project} in {root}")
+        modules = load_modules(args.modules, args.program)
         if out.exists() and not args.replace:
             raise DecompileError(f"{out} exists; --replace moves it to {base / 'backup'} and writes a new one")
         base.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=base) as tmp:
             data, new = Path(tmp) / "data", Path(tmp) / "new"
             data.mkdir()
-            export(root, args.project, args.program, data)
-            functions, files = write_output(data, new, args.program, args.modules)
+            export(root, args.project, args.program, data, modules[-1])
+            functions, files = write_output(data, new, args.program, modules)
             result = None if args.no_check else compile_check(new)
             if out.exists():
                 stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")

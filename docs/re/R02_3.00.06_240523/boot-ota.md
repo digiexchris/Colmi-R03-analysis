@@ -26,9 +26,15 @@ The QRing app and atc1441's flasher compare the hardware string `R02_V3.0` (also
 
 ## OTA transport
 
-OTA isn't part of the 16-byte QRing protocol. The main path is the BlueX SDK's **`bxotas`** profile, compiled into the app image (a second path over V2 frames is described below):
+OTA isn't part of the 16-byte QRing protocol. **The working path is Colmi's own, over V2 frames** (next section). The BlueX SDK's `bxotas` service is compiled in too, but it is never started.
 
-- GATT service **`0x2600`** (`ATT_SVC_BXOTA`), created by `0x80f144`. It has a control characteristic (write, indicate) and a data characteristic (write without response).
+**Corrected 2026-12-25 (inferred):** earlier notes called `bxotas` the main path. The application asks the BLE stack for only three services (message `0xD1B`): device information, V1 and V2 (list at `0x81f4ac` in 3.00.17). Nothing calls the code that creates service `0x2600`; it is only reachable through the profile's own table, which the stack never gets. To confirm on a ring, list its GATT services: `0x2600` should be missing.
+
+### The unused `bxotas` service
+
+Kept here because it writes the same staging format:
+
+- GATT service **`0x2600`** (`ATT_SVC_BXOTA`), which `0x80f144` would create. It has a control characteristic (write, indicate) and a data characteristic (write without response).
 - **Control handler** `0x80f680`:
   - Opcode 0 starts a transfer: `u16` segment parameters, `u32` (CRC), `u32` image length. It's accepted only as a write request. The app task then erases the staging area (`bxotas_erase_flash`, `length + 0x100` plus the header).
   - Opcode 2 starts a new block (SDK `OTA_NEW_BLOCK_CMD`): it stores the block id and clears the ack map.
@@ -38,9 +44,9 @@ OTA isn't part of the 16-byte QRing protocol. The main path is the BlueX SDK's *
 - **Staging base:** `ota_base` = flash **`0x4C000`**, from the boot header's `app_info` `{0x4C000, 0x6C000}` at flash `0x10`. The bootloader passes it to the app (`r0` → app_info, `r3 = 0x3399`), and `0x81e94c` stores it at RAM `0x12DAC4` (`data_base` at `0x12DAC8`). The staging window is `0x4C000`–`0x6BFFF`, **128 KB** (corrected in the 2026-12-22 audit; earlier notes guessed `0x40000` from the SDK example).
 - **Size limit:** an image must fit in 128 KB − 0x100. `bxotas` doesn't check this, so a larger image would overwrite the data area at `0x6C000`. The V2 path below does check it.
 
-## Second OTA path: V2 frames
+## The working OTA path: V2 frames
 
-Found in the 2026-12-22 audit. Besides `bxotas`, the application accepts an image over the QRing V2 service, through the slot dispatcher `0x813754` (state at `0x106F44`, replies as V2 frames via `0x8132ec`):
+Found in the 2026-12-22 audit. The application accepts an image over the QRing V2 service, through the slot dispatcher `0x813754` (state at `0x106F44`, replies as V2 frames via `0x8132ec`):
 
 | Type | Handler | Meaning |
 | --- | --- | --- |
@@ -50,9 +56,9 @@ Found in the 2026-12-22 audit. Besides `bxotas`, the application accepts an imag
 | 5 | `0x813578` | Apply: save, then reboot after 999 ms |
 | 7 | `0x813520` | Status: `[0, state, received u32]` |
 
-The application computes no CRC here either; the bootloader's check is the only one. 0x73 notifications are suppressed while this transfer is active (`0x813510`). The QRing app may use this path rather than `bxotas`. The Kotlin flasher must know which one it targets, and the rewrite must keep at least one working.
+The application computes no CRC here either; the bootloader's check is the only one. 0x73 notifications are suppressed while this transfer is active (`0x813510`).
 
-atc1441's web flasher (CLAUDE.md, References) implements the phone side of `bxotas`. Port it, rather than this description, to Kotlin.
+atc1441's web flasher (CLAUDE.md, References) uses this path: it writes V2 frames to service `de5bf728-…`, and its 9-byte start payload is `01, length u32, CRC-16 u16, byte sum u16` (checked in its source, 2026-12-25). Port it to Kotlin.
 
 ## Boot
 
@@ -65,7 +71,7 @@ atc1441's web flasher (CLAUDE.md, References) implements the phone side of `bxot
   4. Doesn't read back or verify the copy, and doesn't bounds-check `length` against the application area.
   5. Only after the whole copy, erases the `ceil((length + 0x100) / 4 KB)` staged sectors, header included.
   6. Writes progress codes `0x1001`…`0x1006` and `0x2000` to `0x12940C`.
-  7. **Has no radio.** Its only calls outside itself are the ROM's `memcpy` (`0x1AD9`) and `memset` (`0x1B0F`), and its literal pools hold no other ROM symbol address, so it never starts BLE. Once it has jumped to `0x3000`, OTA works only if that application starts BLE and `bxotas`. An application that passes the CRC but crashes before then (or breaks OTA) can be recovered only over SWD; a bad *staged* image is harmless, because it fails the CRC and the old application boots. (Checked 2026-12-23 on the code at flash `0x18`–`0x1433`, run address `0x128008`; inferred.)
+  7. **Has no radio.** Its only calls outside itself are the ROM's `memcpy` (`0x1AD9`) and `memset` (`0x1B0F`), and its literal pools hold no other ROM symbol address, so it never starts BLE. Once it has jumped to `0x3000`, OTA works only if that application starts BLE and its V2 service. An application that passes the CRC but crashes before then (or breaks OTA) can be recovered only over SWD; a bad *staged* image is harmless, because it fails the CRC and the old application boots. (Checked 2026-12-23 on the code at flash `0x18`–`0x1433`, run address `0x128008`; inferred.)
 - **Progress codes for testing:** the codes at `0x12940C` can be read over SWD after a power cut to see which step it hit.
 - **Fail-safe, statically:** because the staging header is erased only after a complete copy, a power cut mid-copy should leave a valid header, and the copy reruns at the next boot. A power cut during the final erase could leave a partly erased stage with an intact application. **Confirm both with a pulled-power test on the bench ring.** This is the **Boot and OTA** open question in CLAUDE.md.
 - **Partition table** in the image at `0x81f8dc`: bootloader `0x0`/`0x3000`, app `0x3000`/`0x2D000`, kvdb `0x30000`/`0x10000`.
@@ -85,7 +91,7 @@ atc1441's web flasher (CLAUDE.md, References) implements the phone side of `bxot
 | `[69, …]` with zero calibration bytes at `0x10428C` | Runs the `[A1, 01]` wipe ([protocol.md](protocol.md)) |
 | V2 OTA type 5 | Saves state, reboots after 999 ms (`0x813578`) |
 
-**Rewrite:** the new firmware must keep a working `bxotas` service, or a compatible OTA service, in every release (CLAUDE.md design principle 7). Until the bootloader's fallback behaviour is known, treat a bad application image as needing SWD recovery.
+**Rewrite:** the new firmware must keep a working OTA service in every release (CLAUDE.md design principle 7). Until the bootloader's fallback behaviour is known, treat a bad application image as needing SWD recovery.
 
 ## Audit (2026-12-22)
 

@@ -7,7 +7,7 @@ All findings are **inferred** (static analysis only). **Unchanged from 3.00.06.*
 - **OTA file header:** start marker `0x12345678`, CRC-32 `0xD374B94F` (verified against bytes `0x100`…end), length `0x1CEA0` twice. Firmware version `R02_3.00.17_240903`, hardware version `R02_V3.0`. The layout is the same as 3.00.06.
 - **The same code, byte for byte,** at new addresses:
   - the reset handler (`0x81ee1c`);
-  - the BlueX OTA service: `OTA_CreateBxotaService` `0x80f734`, `OTA_HandleControlWrite` `0x80fcac`, `OTA_WriteDataBlock` `0x80f79c`, `OTA_WriteStagingHeader` `0x80f6dc`, `OTA_CheckRequestValidity` `0x819494`;
+  - the BlueX OTA service, which is never started (3.00.06's boot-ota.md): `OTA_CreateBxotaService` `0x80f734`, `OTA_HandleControlWrite` `0x80fcac`, `OTA_WriteDataBlock` `0x80f79c`, `OTA_WriteStagingHeader` `0x80f6dc`, `OTA_CheckRequestValidity` `0x819494`;
   - the reboot path (`SYS_ScheduleReboot` `0x813e0c`, `V2_HandleRebootCommand` `0x81c490`);
   - the V2 transport (frame reassembly, routing, queue, CRC-16, replies).
 
@@ -15,7 +15,7 @@ All findings are **inferred** (static analysis only). **Unchanged from 3.00.06.*
 - **Unchanged behaviour:**
   - The image is staged at flash `0x4C000`, so the real OTA size limit is 128 KB minus the 256-byte header.
   - The application never checks the CRC; only the bootloader does.
-  - The second OTA path over the V2 service is still there.
+  - Updates go over the V2 service, the only working path.
 - **The bootloader** isn't in the OTA file, and no OTA path can replace it, so a ring updated to 3.00.17 keeps its factory bootloader.
 
 ## Related changes elsewhere

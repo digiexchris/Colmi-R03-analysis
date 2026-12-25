@@ -2,13 +2,13 @@
 
 The names in the Ghidra program `Colmi-RY03` / `RY03_3.00.28_250401.bin` that these notes describe, with what each one is and the note about it. The program has several hundred more function names, given on 2026-12-24 with `tools/llm-name` and then reviewed against the code; each one's plate comment says what the function does, and they are all in the text export (`docs/re/ghidra/export/Colmi-RY03/`). All **inferred** (static analysis).
 
-Functions are named by area: `QRING_` protocol, `OTA_`, `SCHED_`, `BATT_`, `HR_`, `HRLIB_` (vendor HR library), `HRV_`, `STRESS_`, `SPO2_`, `BP_`, `MEAS_` (manual measurements), `SLEEP_`, `ACT_`, `SPORT_`, `PPG_`, `ACC_`, `SETTINGS_`; `g_` marks data.
+Functions are named by area: `QRING_` protocol, `OTA_`, `SCHED_`, `BATT_`, `HR_`, `HRLIB_` (vendor HR library), `SPO2LIB_` (vendor SpO₂ library), `WECHAT_`, `HRV_`, `STRESS_`, `SPO2_`, `BP_`, `MEAS_` (manual measurements), `SLEEP_`, `ACT_`, `SPORT_`, `PPG_`, `ACC_`, `SETTINGS_`; `g_` marks data. Functions from the Realtek SDK, miniLZO and the Arm runtime have their original names (since 2026-12-24).
 
 | Address | Name | What it is | Notes |
 | --- | --- | --- | --- |
 | `0x208474` | `g_WearOnThreshold` | Wear 'on' threshold, initial 1000. | [sensors.md](sensors.md) |
 | `0x208478` | `g_WearOffThreshold` | Wear 'off' threshold, initial 800. | [sensors.md](sensors.md) |
-| `0x824450` | `APP_InitData` | Copies RW data 0x207c00 <- 0x8401e8 (0x7d8) and 0x2083d8 <- 0x8409c0 (0x28c), zeroes 0x208664 (0x5634). | [memory-map.md](memory-map.md) |
+| `0x824450` | `ram_init` | Copies RW data 0x207c00 <- 0x8401e8 (0x7d8) and 0x2083d8 <- 0x8409c0 (0x28c), zeroes 0x208664 (0x5634). | [memory-map.md](memory-map.md) |
 | `0x8247CC` | `LIBC_Rand` | rand(): additive lagged-Fibonacci (random()-style), result & 0x7fffffff. 39 calls in 14 functions. | [firmware-synopsis.md](firmware-synopsis.md) |
 | `0x825134` | `SCHED_MinuteTick` | Per-minute scheduler: battery, periodic HR, SpO2 (minute 32), HRV (minute 0), stress (every 30 min), sleep step; 0x82d48e daily at midnight. | [power.md](power.md) |
 | `0x826482` | `BATT_ReadVoltage` | 10 ADC reads, drop max and min, /8. | [power.md](power.md) |

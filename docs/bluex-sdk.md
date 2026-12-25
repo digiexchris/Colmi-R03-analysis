@@ -4,7 +4,7 @@ Assessment of the BlueX RF03 SDK as a vendored dependency of the firmware, made 
 
 ## What it is
 
-- **Source:** [osresearch/bx3-sdk](https://github.com/osresearch/bx3-sdk), one commit, `4b760693f8ab1d89760e5200d7f4ef1f95c4c6b3` (2023-06-06). To be added as a submodule at `references/bx3-sdk`, pinned to that commit.
+- **Source:** [osresearch/bx3-sdk](https://github.com/osresearch/bx3-sdk), one commit, `4b760693f8ab1d89760e5200d7f4ef1f95c4c6b3` (2023-06-06). Included as a submodule at `references/bx3-sdk`, pinned to that commit.
 - **Same as atc1441's copy:** byte-for-byte identical (`diff -rq`, no differences) to `SDK3-release-v3.3.6-20230606` in atc1441's SDKs folder. The submodule replaces unpacking that zip.
 - **Platform:** `apollo00` (BX2400, sold as the RF03), Cortex-M0, BLE stack in ROM.
 - **Contents:** 985 `.c` and 1541 `.h` files, most of them examples. The part a firmware build needs, `platform/bluex`, `components/bluex`, `kernel` and `include`, is 183 `.c` and 377 `.h` files, about 182,000 lines. The BLE host and controller code and profiles are RivieraWaves (CEVA) code, copyright 2009–2016; the drivers and platform are BlueX's.
@@ -57,6 +57,19 @@ So the port looks moderate, not large: one header, about 660 lines of assembly, 
   - `bxd_gpio.c:627` and `:652`: `0x1 << i` with `i` up to 31 shifts into the sign bit of an `int`, which is undefined behaviour in C. GCC and Clang produce the intended result in practice; a stricter optimiser could break the pin-31 interrupt.
   - `bxd_spim.c` lines 179, 360 and 380: redundant member accesses, harmless.
 - **C++ compatibility:** 131 of the 377 core headers have `extern "C"` guards; the rest need wrapping when `hal/` includes them. No header uses C++ keywords as identifiers (the `this` and `operator` hits are in comments).
+
+## SDK code in the stock firmware
+
+The stock R02 firmware was built from this SDK, or one close to it. 478 functions of R02 3.00.17 are identified as SDK code (467 on 2026-12-24, the rest on 2026-12-25) (inferred, static analysis), so that the decompiled code can keep them apart from Colmi's ([re/ghidra/decompiled/](re/ghidra/decompiled/README.md)).
+
+- **Order:** Keil's linker sorted the image's functions by their original names, uppercase before lowercase, from about `0x809b44` to the end. An SDK function can therefore only be in one place, between its alphabetical neighbours.
+- **Matching:** 179 SDK source files were compiled with GCC for the Cortex-M0. Each function's constants, ROM calls and size were compared with the firmware's, in name order. This gave 98 matches; one was wrong (`0x80e9f8` is `bxd_gpio_set_pull`, not `bxd_gpio_toggle`).
+- **The rest** was placed by its position between two matches together with what its code does, from the SDK's source where there is one. The ROM patches at `0x807268`–`0x807289` aren't in name order and were placed by what they do.
+- **Limits:** the compilers differ, so nothing matches byte for byte. The firmware also has driver functions that this SDK version lacks, so Colmi used another version or changed it. Timer functions built on `bx_kernel` that aren't in this SDK (`0x818ec0`, `0x818fec`, `0x81900c`) are kept with the application.
+- **Code that runs from RAM:** the boot code copies `0x804ea4`–`0x806a7b` to RAM at `0x101ea4`. 143 of the 144 functions there were matched to the SDK, by its source order and by code: the flash and QSPI driver, DMA, clock gating, sleep entry and exit, and the BLE sleep patches. They must be read at their RAM addresses; in the flash copy the calls into ROM point to the wrong places.
+- **Names:** SDK functions that had no name now have the SDK's name and signature, each with a comment that gives the source file. Functions that already had one of our names kept it, except nine whose old name was wrong or vague (renamed 2026-12-25). The ROM functions the application calls have the prototypes from the SDK's headers.
+- **Two swapped names, fixed 2026-12-24:** `IIC_SetAddressBits` (`0x80ecf4` in 3.00.17, `0x80e704` in 3.00.06) is the SDK's `bxd_iic_set_addr_bit`, and `IIC_SetMasterMode` (`0x80ed38`, `0x80e748`) is `bxd_iic_set_mode`.
+- **Sorting:** the rules that sort the files are in `tools/ghidra-decompile.toml`.
 
 ## Recommendation
 

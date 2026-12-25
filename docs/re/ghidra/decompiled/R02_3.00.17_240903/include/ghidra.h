@@ -7,6 +7,7 @@
 typedef undefined4 code();  // a function Ghidra knows only by its address
 typedef signed char sbyte;
 typedef long long longlong;  // repeats of what types.h has are allowed in C11 and later
+typedef unsigned long long undefined8;
 typedef int int3;
 typedef long long int5, int6, int7;
 typedef unsigned long long uint5, uint6, uint7, undefined5, undefined6, undefined7;

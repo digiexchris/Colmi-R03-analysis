@@ -30,7 +30,9 @@ Details: [hr-hrv.md](hr-hrv.md), [steps-sleep.md](steps-sleep.md), [sensors.md](
 
 ## Architecture
 
-- **Boot:** Realtek boot code (not in the OTA file) starts the image at `0x824400`; `APP_Entry` (`0x824664`) sets some peripheral registers, sets up RW data (`APP_InitData`), then calls a function pointer, probably the SDK's main ([memory-map.md](memory-map.md)).
+- **Boot:** Realtek boot code (not in the OTA file) starts the image at `0x824400`; the SDK's `SystemInit` (`0x824664`) sets some peripheral registers, sets up RW data (`ram_init`), then calls a function pointer. `main` (`0x824988`) sets up Bluetooth and the services and starts the tasks, as in the SDK's `ble_peripheral` sample ([memory-map.md](memory-map.md)).
+- **Vendor code:** Realtek SDK 1.4.1 (Bluetooth library, drivers, start-up), miniLZO 2.09, which is GPL-2.0, and two separate PPG libraries, one for heart rate, HRV and stress and one for SpO₂ ([memory-map.md](memory-map.md), "Code from other vendors").
+- **Services:** besides the two QRing services and the battery service there is a **WeChat sport service**, UUID `0xFEE7` ([protocol.md](protocol.md)).
 - **Protocol:** the R02's V1 16-byte commands and V2 `0xBC` frames ([protocol.md](protocol.md)). Real-time HR (0x1E) is missing; there are new commands 0xCD and 0xCE (debug memory and I²C access) and 0xFE (writes a made-up night), and V2 IDs for workouts, sleep summaries and hourly activity.
 - **Scheduler:** a one-minute tick runs the battery monitor, the measurement starters and the sleep step ([power.md](power.md)).
 - **Storage:** separate flash regions per data type, with 128–512-byte daily records, plus workout records ([memory-map.md](memory-map.md)).
@@ -82,7 +84,7 @@ The IDs are from the 3.00.06 and 3.00.17 synopses. "Not checked" means the RY03 
 
 ## Improvements for the rewrite
 
-RY03 adds no new ideas to the list in [../R02_3.00.06_240523/firmware-synopsis.md](../R02_3.00.06_240523/firmware-synopsis.md) (I-01 to I-30), but it supports some of them:
+RY03 adds no new ideas to the list in [../R02_3.00.06_240523/firmware-synopsis.md](../R02_3.00.06_240523/firmware-synopsis.md) (I-01 to I-33), but it supports some of them:
 
 - **I-06 (wear detection between measurements):** RY03 does it with the PPG chip's own wear-detect mode, thresholds 800/1000 and a 5-step hysteresis. That's evidence the approach works in a ring; the VC30F/VC31B equivalent needs checking.
 - **I-03 and I-04 (real HRV and stress):** RY03 shows a vendor library returning both from one PPG block. Our own RMSSD-based approach stays the plan; nothing here is copied.

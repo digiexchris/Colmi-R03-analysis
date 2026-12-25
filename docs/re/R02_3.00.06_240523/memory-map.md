@@ -54,8 +54,8 @@ The scatter loader at reset (`Region$$Table` at `0x81f99c`) copies:
 | From flash | To RAM | Length | Contents |
 | --- | --- | --- | --- |
 | `0x803000` | `0x100000` | `0x100` | Vector table copy |
-| `0x803100` | `0x100100` | `0x1DA4` | RAM code, run from SRAM for speed or for flash-busy safety |
-| `0x804EA4` | `0x101EA4` | `0x1BD8` | RAM code, second part |
+| `0x803100` | `0x100100` | `0x1DA4` | All zeros: the SDK kernel's state (`bx_kernel`: a queue of 128 messages, the timers and the task table, between guard words at `0x100100` and `0x101EA0`). Corrected 2026-12-24: it isn't code |
+| `0x804EA4` | `0x101EA4` | `0x1BD8` | RAM code: the flash and QSPI driver, DMA, clock gating, sleep entry and exit, and the BLE sleep patches. It must run from RAM because flash or the cache is off while it works |
 | `0x806A7C` | `0x103A7C` | `0x764` | Initialised data (`.data`) |
 
 - **Zero-initialised:** `0x1041E0` (`0x6CC0` bytes), `0x129DC8` (`0x410` bytes) and `0x12A1D8` (`0x38E4` bytes).
@@ -115,7 +115,7 @@ Recovered from the GPIO and I²C driver calls (added 2026-12-23). All **inferred
 
 - **GPIO block** `0x20148000`; the input register is at `+0x50` (`GPIO_ReadInputPort`, `0x80e364`). Pull enable and select are in the always-on block's `GPIOPE`/`GPIOPS` (`GPIO_SetPinPull`, `0x80e408`: 0 = up, 1 = down, 2 = none).
 - **Interrupt dispatch:** one callback (`GPIO_DispatchPinInterrupt`, `0x80dcf4`, registered by `0x80deb0`) routes pin 17 to the VC30F code (`0x8124e8`), pin 22 to `0x80f494`, and pin 23 to the accelerometer: it disables the pin's interrupt, posts an event (`0x8111b8(0, 23)`), and re-enables it.
-- **I²C bus:** everything (VC30F `0x33`, the accelerometers, the charger `0x07`) is on **IIC0** (`0x20145000`). IIC1 (`0x20146000`) has driver code but no caller sets it up. IIC0 is set to master (`IIC_SetMasterMode(0)`, `0x80e704`), **400 kHz** (`IIC_SetBusSpeed(1)`, `0x80e85c`; the timing table at RAM `0x103d10`, copied from flash `0x806d10`, gives 40/30/3/6 at 32 MHz), 7-bit addresses (`IIC_SetAddressBits(0)`, `0x80e748`).
+- **I²C bus:** everything (VC30F `0x33`, the accelerometers, the charger `0x07`) is on **IIC0** (`0x20145000`). IIC1 (`0x20146000`) has driver code but no caller sets it up. IIC0 is set to master (`IIC_SetMasterMode(0)`, `0x80e748`), **400 kHz** (`IIC_SetBusSpeed(1)`, `0x80e85c`; the timing table at RAM `0x103d10`, copied from flash `0x806d10`, gives 40/30/3/6 at 32 MHz), 7-bit addresses (`IIC_SetAddressBits(0)`, `0x80e704`).
 - **Bus recovery at boot:** if SCL reads high and SDA low (a slave holding the bus), pin 2 is made an output and toggled 9 times before IIC0 takes the pins.
 - **No other pins:** the driver is called for pins 2, 15, 17, 22 and 23 only, so there is no GPIO-driven LED, button or motor (the only light is the VC30F's LED). The battery is read on the ADC ([power.md](power.md)).
 - **To confirm on the bench ring:** pin numbers against the board, and whether pin 22 is really the charger's INT.

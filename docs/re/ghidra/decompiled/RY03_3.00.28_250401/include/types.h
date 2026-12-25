@@ -5,6 +5,7 @@ typedef unsigned char   undefined;
 
 typedef unsigned char    bool;
 typedef unsigned char    byte;
+typedef signed char    sbyte;
 typedef unsigned int    uint;
 typedef unsigned long long    ulonglong;
 typedef unsigned char    undefined1;
@@ -12,6 +13,4 @@ typedef unsigned short    undefined2;
 typedef unsigned int    undefined4;
 typedef unsigned short    ushort;
 typedef unsigned int    undefined3;
-typedef unsigned long long    undefined6;
 typedef unsigned int    uint3;
-typedef unsigned long long    undefined8;

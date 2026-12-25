@@ -10,6 +10,8 @@
 // Argument (optional): the helper's address in hex. When given, a function
 // named __ARM_common_switch8 is created there (or the existing one renamed);
 // otherwise every function whose name starts with __ARM_common_switch8 is used.
+// Tables it fixed before are left alone, so it can be run again after new
+// functions are found.
 // Runs analysis on the newly disassembled case targets before it returns.
 //@category ARM
 import ghidra.app.script.GhidraScript;
@@ -41,6 +43,7 @@ public class FixArmccSwitch8 extends GhidraScript {
             for (Reference r : getReferencesTo(f.getEntryPoint())) {
                 if (!r.getReferenceType().isCall()) continue;
                 Address call = r.getFromAddress();
+                if (isFixed(call)) continue;
                 Address table = call.add(4);
                 int count = getByte(table) & 0xff;
                 int len = count + 2;                    // count byte + count offsets + default
@@ -79,5 +82,13 @@ public class FixArmccSwitch8 extends GhidraScript {
         }
         println("switch8 sites fixed: " + sites);
         analyzeChanges(currentProgram);
+    }
+
+    /** A table this script has fixed has computed jumps from its call to the case targets. */
+    private boolean isFixed(Address call) {
+        for (Reference r : getReferencesFrom(call)) {
+            if (r.getReferenceType() == RefType.COMPUTED_JUMP) return true;
+        }
+        return false;
     }
 }

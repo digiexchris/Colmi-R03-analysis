@@ -19,7 +19,7 @@ The general rules for these notes are in [../README.md](../README.md).
 | [hr-hrv.md](hr-hrv.md) | Measurement scheduling, how HR, SpO₂ and stress are produced, HRV status |
 | [steps-sleep.md](steps-sleep.md) | Step detector, distance and calorie formulas, sleep detection and staging |
 | [power.md](power.md) | Sensor duty cycle, battery and charger (incomplete) |
-| [boot-ota.md](boot-ota.md) | OTA file format, the `bxotas` service, boot header, reset commands |
+| [boot-ota.md](boot-ota.md) | OTA file format, the V2 update path, the unused `bxotas` service, boot header, reset commands |
 
 ## Main findings
 
@@ -37,7 +37,7 @@ The general rules for these notes are in [../README.md](../README.md).
 4. **The firmware supports three accelerometers** (DA2xx at 0x27, SC7A20 at 0x19, STK8321 at 0x1F) and has a charger IC at 0x07 ([stk8321.md](stk8321.md)).
 5. **The HR and SpO₂ algorithms are closed Vcare libraries** (`spo2_vc30f_int_FV003`). The rewrite needs its own algorithms. Steps and sleep are Colmi's own code and are fully described.
 6. **Security:** commands 0xBF and 0xC0 give unauthenticated read and write access to all memory over BLE ([protocol.md](protocol.md)). Don't carry them over.
-7. **OTA is the BlueX SDK `bxotas` service** (UUID 0x2600), plus a second path over V2 frames. The image is staged at flash `0x4C000` (128 KB limit) and installed by the bootloader, which checks its CRC-32 first ([boot-ota.md](boot-ota.md)).
+7. **OTA goes over V2 frames.** The BlueX SDK's `bxotas` service (UUID 0x2600) is compiled in but never started (corrected 2026-12-25). The image is staged at flash `0x4C000` (128 KB limit) and installed by the bootloader, which checks its CRC-32 first ([boot-ota.md](boot-ota.md)).
 
 ## To confirm on hardware
 

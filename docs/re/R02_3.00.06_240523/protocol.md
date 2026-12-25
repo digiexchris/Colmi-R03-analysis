@@ -128,7 +128,7 @@ The rewrite doesn't need these. If it leaves them out, it should give each a "no
 | 0x68 | deferred | No magic bytes. Full factory reset `0x81be28` plus `0x810ac0()` (clears device state +0x44/+0x48) and `0x81c284()` (first-set time), then reboot |
 | 0x72 | — | Ignored, no reply (Gadgetbridge's PUSH_MESSAGE) |
 | 0x81 | `0x80dbf8` (deferred) | Not yet analysed |
-| 0x90–0x9F | `0x80cc04` … | **Factory test.** 0x93 sends two packets, an empty `[93, 0…]` (`0x80c8ac`) then `[93, "3.00.06_240523"]` (string inline at `0x80c8d4`), 0x9E returns `"R02_V3.0"`, 0x99 and 0x9B return one status byte, 0x9C saves and powers off |
+| 0x90–0x9F | `0x80cc04` … | **Factory test.** 0x93 sends two packets, an empty `[93, 0…]` (`0x80c8ac`) then `[93, "3.00.06_240523"]` (string inline at `0x80c8d4`), 0x9E returns `"R02_V3.0"`, 0x98 and 0x9A store a mode (1 or 2) in the device state and 0x99 returns it, 0x9B returns one status byte, 0x97 does nothing and sends no reply (0x97–0x9A read in 3.00.17, 2026-12-24: `0x80cd30`, `0x80cdf6`, `0x80cdc6`, `0x80cdbc`), 0x9C saves and powers off |
 | 0xA0 | `0x80c96c` | Factory status: battery %, battery voltage, sensor IDs |
 | 0xA1 | `0x80c9f8` | Factory raw-sensor test, with no magic or state check. `[A1, 04]` starts a raw PPG run (mask 0x40) and resets the calibration learner (`0x80ca7c` → `0x81e3b8`). `[A1, 01]` (`0x80ca48`) immediately **erases the settings sector at `0x7A000` and clears the health logs**, zeroes the VC30F calibration values, resets the learner and streams PPG (measurement mask 0x40) every 1 s, so the calibration is relearned during that run |
 | 0xB0 | `0x80c25c` | Neither Gadgetbridge nor the QRing app (whose factory commands are 0xC9/0xCA) has a constant for it, so it is likely a factory or test-tool command. `[B0, AA, sub, value]`: **adds** `value` to today's steps, distance, calories or motion count (sub 1–4 → `0x81af30`, `0x81af20`, `0x81af10`, `0x817a60`). These are the same functions the accelerometer path calls, so this is a test injector, not calibration (corrected in the 2026-12-22 audit) |
@@ -153,7 +153,7 @@ bytes 6..   payload
 
 - **Bad CRC** → `0x80d6ac(type, 2)` (an error frame).
 - **Request queue:** valid requests for types 0x25–0x2B (except 0x29), 0x2F and 0xAB go into a 1 KB queue (`0x8134c0`, routing `0x8133c4`). The main loop serves it from `0x81343c`. In the queue handler, 0xAB and any unlisted type take the default `0x813484`, which zeroes the queue head and tail and so drops everything queued after it.
-- **Slot dispatcher** (`0x813754`): every other type, 0x29 included, goes here. Types 1–7 are the second OTA path (see [boot-ota.md](boot-ota.md)); 0x29 and 0x2B–0x2F take the default (`0x813866`): the slot is cleared with no reply.
+- **Slot dispatcher** (`0x813754`): every other type, 0x29 included, goes here. Types 1–7 are the firmware update (see [boot-ota.md](boot-ota.md)); 0x31–0x34 are a leftover file transfer that stores nothing: 0x31 starts, 0x32 sends a chunk, which is unpacked with miniLZO and thrown away, 0x33 finishes and 0x34 starts over (`0x810cd8`, `0x810d98`, `0x810c54`, `0x810c9c`; traced 2026-12-25); 0x29 and 0x2B–0x2F take the default (`0x813866`): the slot is cleared with no reply.
 - **Replies** are built by `0x80d494(type, payload, len)`.
 
 | Type | Gadgetbridge name | Request payload | Reply payload |

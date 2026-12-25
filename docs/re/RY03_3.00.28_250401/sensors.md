@@ -53,7 +53,7 @@ RY03 detects wear with the PPG chip both during and between measurements. The R0
 3. **On a change:** worn → modes 0 then 3 (and `0x83d178`); not worn → `0x8324ac`.
 4. **What measurements see:** a "no contact" byte at RAM `0x20BC33` (measurement state `0x20BC30` + 3; read by `0x8312d8`). The sample handler `PPG_ProcessBlock` (`0x830ebc`) clears it on each block the driver reports as worn and sets it when the driver reports "not worn"; a failed ID check at measurement start also sets it (`0x8311f0`). The HR, HRV, stress and SpO₂ timers stop their run when it is set during their contact window ([hr-hrv.md](hr-hrv.md)). The driver's own worn state is RAM `0x20847D` (`0x20847C` + 1).
 
-The thresholds' initial values come from the RW data that `APP_InitData` (`0x824450`) copies from the image ([memory-map.md](memory-map.md)). No code in the application writes them.
+The thresholds' initial values come from the RW data that `ram_init` (`0x824450`) copies from the image ([memory-map.md](memory-map.md)). No code in the application writes them.
 
 ## Accelerometer
 

@@ -5,7 +5,7 @@
 // can't be looked up by name), an empty namespace, a namespace created by
 // analysis holding a function, a program tree in a non-default order, and a
 // patched byte in a block loaded from the file (AnnotateSmoke made a
-// byte-mapped block).
+// byte-mapped block), and a function that starts with a jump into its own loop.
 // First it clears the one signature the demangler made (smoke::sum), which the
 // XML export can't carry; the firmware programs have none, and the export warns
 // about them.
@@ -14,6 +14,7 @@
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.mem.MemoryBlock;
 import ghidra.program.model.address.Address;
+import ghidra.program.model.address.AddressSet;
 import ghidra.program.model.listing.FlowOverride;
 import ghidra.program.model.data.Undefined;
 import ghidra.program.model.listing.Function;
@@ -25,6 +26,7 @@ import ghidra.program.model.symbol.RefType;
 import ghidra.program.model.symbol.SourceType;
 import ghidra.program.model.symbol.SymbolTable;
 import ghidra.program.model.symbol.SymbolUtilities;
+import java.math.BigInteger;
 import java.util.List;
 
 public class SidecarSmoke extends GhidraScript {
@@ -104,6 +106,15 @@ public class SidecarSmoke extends GhidraScript {
             throw new IllegalStateException("no undefined byte in a block loaded from the file");
         }
         currentProgram.getMemory().setByte(patch, (byte) ~currentProgram.getMemory().getByte(patch));
+        // A loop the compiler entered at its test: b.n to the test; subs; cmp; bne; bx lr.
+        // The XML loader takes such a function for a thunk of its second half.
+        Address loop = toAddr(0x30000000L);
+        createMemoryBlock("LOOPCODE", loop, new byte[] {0x00, (byte) 0xe0, 0x01, 0x38, 0x00, 0x28,
+            (byte) 0xfc, (byte) 0xd1, 0x70, 0x47}, false).setExecute(true);
+        currentProgram.getProgramContext().setValue(currentProgram.getRegister("TMode"), loop, loop.add(9), BigInteger.ONE);
+        disassemble(loop);
+        currentProgram.getFunctionManager().createFunction("SMOKE_CountDown", loop,
+            new AddressSet(loop, loop.add(9)), SourceType.USER_DEFINED);
         println("SidecarSmoke: call at " + call.getAddress() + ", fixup on " + callee.getName(true)
             + ", default-named " + plain.getName() + ", patched byte at " + patch);
     }

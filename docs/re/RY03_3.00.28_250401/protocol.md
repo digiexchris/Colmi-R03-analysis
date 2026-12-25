@@ -2,7 +2,9 @@
 
 All findings are **inferred** (static analysis). Addresses are in the RY03 image. The R02 protocol is described in [../R02_3.00.06_240523/protocol.md](../R02_3.00.06_240523/protocol.md); this page lists how RY03 differs. Gadgetbridge behaviour is from its Yawell driver at commit `78df276` (`references/Gadgetbridge`).
 
-The packet formats are the R02's: 16-byte V1 commands with the command byte first and a checksum byte last, and the V2 "big data" frames starting `0xBC`. The GATT layout wasn't analysed.
+The packet formats are the R02's: 16-byte V1 commands with the command byte first and a checksum byte last, and the V2 "big data" frames starting `0xBC`. The GATT layout wasn't analysed in full.
+
+**A fourth service** (found 2026-12-24): Tencent's WeChat sport service, UUID `0xFEE7`, with characteristics `0xFEA1`, `0xFEC9` and `0xFEA2`. Its attribute table is at `0x83f310`; `WECHAT_AddService` (`0x82a5ee`) adds it with a read (`0x82a486`), a write (`0x82a530`) and a notification callback (`0x82a59e`). Gadgetbridge's Colmi driver doesn't use it.
 
 ## V1 commands
 

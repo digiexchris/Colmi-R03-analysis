@@ -15,7 +15,7 @@ All findings are **inferred** (static analysis). Addresses are in the RY03 image
 | `0x10` | 32 | `RY03_3.00.28_250401` | Version string |
 | `0x30` | 32 | `RY03_V3.0` | Hardware string (checked for OTA type 1) |
 
-The image starts with Realtek's own header at `0x824000` (the file offset `0x50` maps there) and the code at `0x824400`, a stub that jumps to `APP_Entry` (`0x824664`). It ends at `0x840D14`. The header names `0x824400` as both execution and load base.
+The image starts with Realtek's own header at `0x824000` (the file offset `0x50` maps there) and the code at `0x824400`, a stub that jumps to `SystemInit` (`0x824664`, the Realtek SDK's). It ends at `0x840D14`. The header names `0x824400` as both execution and load base.
 
 ## CPU and address space
 
@@ -27,7 +27,18 @@ The image starts with Realtek's own header at `0x824000` (the file offset `0x50`
 
 The Ghidra program `Colmi-RY03` / `RY03_3.00.28_250401.bin` is set up with these blocks by `ghidra_scripts/SetupRTL8762.java`.
 
-`APP_InitData` (`0x824450`) sets up RW data: it copies `0x7D8` bytes from `0x8401E8` to `0x207C00` and `0x28C` bytes from `0x8409C0` to `0x2083D8`, and zeroes `0x5634` bytes at `0x208664`. Strings at `0x83f688` and `0x83f68d` read `2.09`, and one at `0x83f692` reads `Feb 04 2015` (corrected 2026-12-23). The 2015 date suggests they belong to an SDK or library component, not to Colmi's application, which is version 3.00.28 of April 2025.
+`ram_init` (`0x824450`) sets up RW data: it copies `0x7D8` bytes from `0x8401E8` to `0x207C00` and `0x28C` bytes from `0x8409C0` to `0x2083D8`, and zeroes `0x5634` bytes at `0x208664`. Strings at `0x83f688` and `0x83f68d` read `2.09`, and one at `0x83f692` reads `Feb 04 2015`: the version and date of **miniLZO 2.09**, whose code is at `0x82b838`–`0x82c5bf` (identified 2026-12-24).
+
+## Code from other vendors
+
+Identified 2026-12-24 by comparing the image with the Realtek SDK copy in `references/MIOT-RTL8762E-B12G` (inferred, static analysis):
+
+- **Realtek SDK 1.4.1, compiled with Keil (armcc 5.06).** The firmware prints SDK version 1.4.1.0 with the same build time as that copy. 204 of the 244 functions of its Bluetooth library (`gap_utils.lib`) are in the image byte for byte. The peripheral drivers, start-up, `dfu_flash.c` and the battery service follow the SDK's sources, and `main` and the tasks follow its `ble_peripheral` sample.
+- **miniLZO 2.09** (GPL-2.0), compressor and decompressor. Nothing in the image calls the decompressor.
+- **Two PPG libraries:** one for heart rate, HRV and stress (its state is reached through `0x20851c`) and a separate one for SpO₂ (`0x83d948`–`0x83ead8`, state at `0x20c144` through `0x2084e0`). They have quarter-sine tables at `0x83faf8` (375 entries) and `0x83fc6f` (256). Their author isn't named in the image.
+- **Leftovers:** touch-panel code and many other functions are present but never called.
+
+The decompiled code in [../ghidra/decompiled/](../ghidra/decompiled/README.md) keeps all of this under `src/vendor/`, apart from `main` and the tasks, which Colmi adapted.
 
 ## Storage
 

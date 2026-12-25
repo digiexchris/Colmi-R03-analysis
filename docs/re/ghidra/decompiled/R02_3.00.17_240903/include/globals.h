@@ -3,21 +3,15 @@
 
 // ROM
 extern void *Reset;  // 0x4
-extern void *SysTick;  // 0x3c
 extern void *IRQ;  // 0x40
 extern undefined DAT_000007ff;  // 0x7ff
 extern undefined UNK_00000870;  // 0x870
 extern undefined UNK_00000899;  // 0x899
 extern undefined DAT_00000912;  // 0x912
-extern undefined DAT_00000c01;  // 0xc01
-extern undefined DAT_00000c14;  // 0xc14
 extern undefined DAT_00000c4a;  // 0xc4a
-extern undefined DAT_00000d19;  // 0xd19
-extern undefined DAT_00000e02;  // 0xe02
 extern undefined DAT_00000fff;  // 0xfff
 extern undefined DAT_00001000;  // 0x1000
 extern undefined DAT_00001001;  // 0x1001
-extern undefined UNK_00001037;  // 0x1037
 extern undefined DAT_0000105a;  // 0x105a
 extern undefined DAT_00001068;  // 0x1068
 extern undefined UNK_000011c1;  // 0x11c1
@@ -30,35 +24,25 @@ extern undefined DAT_00001388;  // 0x1388
 extern undefined UNK_000013ff;  // 0x13ff
 extern undefined DAT_00001400;  // 0x1400
 extern undefined DAT_00001401;  // 0x1401
-extern undefined DAT_00001402;  // 0x1402
-extern undefined DAT_00001403;  // 0x1403
 extern undefined UNK_000015df;  // 0x15df
 extern undefined UNK_000015e0;  // 0x15e0
-extern undefined DAT_0000180a;  // 0x180a
 extern undefined UNK_00001900;  // 0x1900
-extern undefined LAB_00001da4;  // 0x1da4
-extern undefined DAT_0000201f;  // 0x201f
-extern undefined DAT_00002090;  // 0x2090
 extern undefined DAT_000020a3;  // 0x20a3
 extern undefined UNK_000022db;  // 0x22db
 extern undefined LAB_000043c6_1;  // 0x43c7
 extern undefined4 DAT_00005f00;  // 0x5f00
-extern undefined gapm_init_attr;  // 0x8180
 extern undefined LAB_00009c40;  // 0x9c40
 extern undefined LAB_0000a200;  // 0xa200
 extern undefined LAB_0000b100;  // 0xb100
 extern undefined LAB_0000be00;  // 0xbe00
 extern undefined LAB_0000dc00;  // 0xdc00
-extern undefined LAB_0000e03c;  // 0xe03c
 extern undefined UNK_000145c0;  // 0x145c0
 extern undefined LAB_00015180;  // 0x15180
-extern undefined4 DAT_0001542c;  // 0x1542c
 
 // RAM_CODE
-extern undefined *PTR_SYS_ResetWithReason_1_00100090;  // 0x100090
 extern undefined4 DAT_00100100;  // 0x100100
-extern undefined1 DAT_00100104;  // 0x100104
-extern undefined4 DAT_00100108;  // 0x100108
+extern byte DAT_00100104;  // 0x100104
+extern int DAT_00100108;  // 0x100108
 extern int DAT_0010010c;  // 0x10010c
 extern undefined DAT_00100110;  // 0x100110
 extern uint DAT_00100b10;  // 0x100b10
@@ -74,16 +58,30 @@ extern undefined2 DAT_00100b34;  // 0x100b34
 extern undefined DAT_00100b36;  // 0x100b36
 extern undefined DAT_00101b20;  // 0x101b20
 extern undefined4 DAT_00101ea0;  // 0x101ea0
-extern undefined FUN_0010395c;  // 0x10395c
-extern undefined FUN_00103a28;  // 0x103a28
-extern undefined FUN_00103a30;  // 0x103a30
+extern undefined LAB_00102272;  // 0x102272
+extern undefined LAB_001022d2;  // 0x1022d2
+extern byte BYTE_ARRAY_00102470[8];  // 0x102470
+extern undefined LAB_001039d8;  // 0x1039d8
+
+// RAM_DATA
 extern undefined DAT_00103a84;  // 0x103a84
-extern undefined *PTR_FUN_0080c870_1_00103a94;  // 0x103a94
+extern undefined *PTR_app_dmac_init_1_00103a94;  // 0x103a94
 extern undefined DAT_00103aa8;  // 0x103aa8
 extern undefined DAT_00103ac4;  // 0x103ac4
+extern undefined2 DAT_00103ac8;  // 0x103ac8
+extern undefined1 DAT_00103aca;  // 0x103aca
+extern undefined1 DAT_00103acb;  // 0x103acb
+extern undefined1 DAT_00103acc;  // 0x103acc
+extern undefined1 DAT_00103acd;  // 0x103acd
+extern undefined1 DAT_00103ace;  // 0x103ace
+extern undefined1 DAT_00103acf;  // 0x103acf
+extern undefined1 DAT_00103ad0;  // 0x103ad0
+extern undefined1 DAT_00103ad1;  // 0x103ad1
+extern undefined1 DAT_00103ad2;  // 0x103ad2
 extern undefined DAT_00103adc;  // 0x103adc
-extern uint DAT_00103af4;  // 0x103af4
-extern uint DAT_00103af8;  // 0x103af8
+extern char DAT_00103af0;  // 0x103af0
+extern undefined4 DAT_00103af4;  // 0x103af4
+extern undefined4 DAT_00103af8;  // 0x103af8
 extern uint DAT_00103afc;  // 0x103afc
 extern uint DAT_00103b00;  // 0x103b00
 extern uint DAT_00103b04;  // 0x103b04
@@ -93,7 +91,7 @@ extern undefined DAT_00103b98;  // 0x103b98
 extern undefined DAT_00103c98;  // 0x103c98
 extern byte DAT_00103cf8;  // 0x103cf8
 extern byte DAT_00103cf9;  // 0x103cf9
-extern undefined2 DAT_00103cfa;  // 0x103cfa
+extern short DAT_00103cfa;  // 0x103cfa
 extern undefined2 DAT_00103cfe;  // 0x103cfe
 extern undefined1 DAT_00103d00;  // 0x103d00
 extern undefined DAT_00103d10;  // 0x103d10
@@ -388,18 +386,23 @@ extern undefined1 DAT_00104387;  // 0x104387
 extern byte DAT_001043bb;  // 0x1043bb
 extern byte DAT_001043c4;  // 0x1043c4
 extern byte DAT_001043c5;  // 0x1043c5
-extern undefined2 DAT_001043c6;  // 0x1043c6
-extern undefined2 DAT_001043c8;  // 0x1043c8
+extern ushort DAT_001043c6;  // 0x1043c6
+extern ushort DAT_001043c8;  // 0x1043c8
 extern int DAT_001043cc;  // 0x1043cc
 extern undefined2 DAT_001043d0;  // 0x1043d0
 extern undefined DAT_001043d4;  // 0x1043d4
 extern undefined4 DAT_001043d8;  // 0x1043d8
 extern undefined2 DAT_001049d0;  // 0x1049d0
 extern undefined4 DAT_001049d4;  // 0x1049d4
-extern undefined4 DAT_00104de4;  // 0x104de4
-extern byte *DAT_00104de8;  // 0x104de8
+extern undefined4 DAT_00104dd8;  // 0x104dd8
+extern ushort DAT_00104ddc;  // 0x104ddc
+extern ushort DAT_00104dde;  // 0x104dde
+extern undefined DAT_00104de0;  // 0x104de0
+extern void *DAT_00104de4;  // 0x104de4
+extern void *DAT_00104de8;  // 0x104de8
 extern void *DAT_00104e34;  // 0x104e34
-extern uint *DAT_00104e38;  // 0x104e38
+extern undefined4 *DAT_00104e38;  // 0x104e38
+extern undefined1 DAT_00104e3c;  // 0x104e3c
 extern undefined1 DAT_00104f3c;  // 0x104f3c
 extern undefined4 DAT_00104f40;  // 0x104f40
 extern uint DAT_00104f44;  // 0x104f44
@@ -416,9 +419,12 @@ extern undefined1 DAT_00104f9f;  // 0x104f9f
 extern undefined1 DAT_00104fa0;  // 0x104fa0
 extern undefined DAT_00104fa1;  // 0x104fa1
 extern uint DAT_00104fb4;  // 0x104fb4
+extern uint DAT_00104fb8;  // 0x104fb8
+extern uint DAT_00104fbc;  // 0x104fbc
+extern undefined1 DAT_00104fc0;  // 0x104fc0
 extern undefined4 DAT_00104fc4;  // 0x104fc4
 extern undefined2 *DAT_00104fc8;  // 0x104fc8
-extern undefined4 DAT_00104fcc;  // 0x104fcc
+extern uint DAT_00104fcc;  // 0x104fcc
 extern undefined4 DAT_00104fd0;  // 0x104fd0
 extern undefined2 DAT_00104fd4;  // 0x104fd4
 extern undefined2 DAT_00104fd6;  // 0x104fd6
@@ -434,7 +440,7 @@ extern undefined DAT_00105a06;  // 0x105a06
 extern undefined1 g_AdcTrimCalibrationEnabled;  // 0x105b08
 extern undefined4 g_AdcTrimCode;  // 0x105b0c
 extern uint DAT_00105b10;  // 0x105b10
-extern undefined2 DAT_00105b14;  // 0x105b14
+extern ushort DAT_00105b14;  // 0x105b14
 extern uint DAT_00105b18;  // 0x105b18
 extern uint DAT_00105b1c;  // 0x105b1c
 extern char DAT_00105b20;  // 0x105b20
@@ -451,7 +457,7 @@ extern undefined DAT_00105b60;  // 0x105b60
 extern undefined4 DAT_00105b80;  // 0x105b80
 extern uint DAT_00105b84;  // 0x105b84
 extern int DAT_00105b88;  // 0x105b88
-extern int DAT_00105b8c;  // 0x105b8c
+extern uint DAT_00105b8c;  // 0x105b8c
 extern int DAT_00105b90;  // 0x105b90
 extern char DAT_00105b94;  // 0x105b94
 extern undefined4 DAT_00105b98;  // 0x105b98
@@ -480,8 +486,8 @@ extern undefined1 DAT_00105fc5;  // 0x105fc5
 extern undefined1 DAT_00105fc6;  // 0x105fc6
 extern undefined1 DAT_00105fc7;  // 0x105fc7
 extern undefined1 DAT_00105fc8;  // 0x105fc8
-extern undefined1 DAT_00105fe4;  // 0x105fe4
-extern undefined2 DAT_00105fe6;  // 0x105fe6
+extern byte DAT_00105fe4;  // 0x105fe4
+extern ushort DAT_00105fe6;  // 0x105fe6
 extern short DAT_00105fe8;  // 0x105fe8
 extern short DAT_00105fea;  // 0x105fea
 extern short DAT_00105fec;  // 0x105fec
@@ -536,7 +542,7 @@ extern ushort DAT_00106aa8;  // 0x106aa8
 extern ushort DAT_00106aaa;  // 0x106aaa
 extern undefined DAT_00106aac;  // 0x106aac
 extern undefined DAT_00106fb0;  // 0x106fb0
-extern undefined1 DAT_00106fb4;  // 0x106fb4
+extern byte DAT_00106fb4;  // 0x106fb4
 extern char DAT_00106fb5;  // 0x106fb5
 extern undefined2 DAT_00106fb6;  // 0x106fb6
 extern undefined2 DAT_00106fb8;  // 0x106fb8
@@ -556,7 +562,7 @@ extern undefined2 DAT_00107be0;  // 0x107be0
 extern undefined2 DAT_00107be2;  // 0x107be2
 extern ushort DAT_00107be4;  // 0x107be4
 extern int DAT_00107be8;  // 0x107be8
-extern int DAT_00107bec;  // 0x107bec
+extern uint DAT_00107bec;  // 0x107bec
 extern char DAT_00107bf1;  // 0x107bf1
 extern undefined DAT_00107bf2;  // 0x107bf2
 extern undefined1 g_V2QueueData;  // 0x107c14
@@ -644,7 +650,7 @@ extern byte DAT_00109292;  // 0x109292
 extern byte DAT_00109293;  // 0x109293
 extern undefined1 DAT_00109297;  // 0x109297
 extern undefined2 g_Vc30fConfig;  // 0x1092d8
-extern undefined1 DAT_001092da;  // 0x1092da
+extern byte DAT_001092da;  // 0x1092da
 extern undefined1 DAT_001092db;  // 0x1092db
 extern char DAT_001092dc;  // 0x1092dc
 extern undefined1 DAT_001092dd;  // 0x1092dd
@@ -715,11 +721,11 @@ extern byte bRam001093aa;  // 0x1093aa
 extern undefined DAT_001093b0;  // 0x1093b0
 extern undefined DAT_001093c4;  // 0x1093c4
 extern undefined2 g_MeasurementResultB;  // 0x1093d8
-extern undefined1 DAT_001093da;  // 0x1093da
+extern byte DAT_001093da;  // 0x1093da
 extern char DAT_001093db;  // 0x1093db
 extern char DAT_001093dc;  // 0x1093dc
 extern undefined1 DAT_001093dd;  // 0x1093dd
-extern undefined1 DAT_001093de;  // 0x1093de
+extern byte DAT_001093de;  // 0x1093de
 extern byte DAT_001093df;  // 0x1093df
 extern byte DAT_001093e0;  // 0x1093e0
 extern byte DAT_001093e1;  // 0x1093e1
@@ -734,7 +740,7 @@ extern undefined1 DAT_001093f9;  // 0x1093f9
 extern undefined DAT_001093fa;  // 0x1093fa
 extern undefined4 DAT_001093fc;  // 0x1093fc
 extern uint DAT_00109400;  // 0x109400
-extern undefined2 DAT_00109404;  // 0x109404
+extern ushort DAT_00109404;  // 0x109404
 extern undefined2 DAT_00109406;  // 0x109406
 extern undefined1 DAT_00109408;  // 0x109408
 extern undefined1 DAT_00109409;  // 0x109409
@@ -813,7 +819,7 @@ extern int DAT_00109974;  // 0x109974
 extern short DAT_00109978;  // 0x109978
 extern byte DAT_0010997a;  // 0x10997a
 extern short DAT_0010997c;  // 0x10997c
-extern short DAT_0010997e;  // 0x10997e
+extern ushort DAT_0010997e;  // 0x10997e
 extern undefined4 g_SleepSessionBuild;  // 0x109980
 extern char DAT_00109984;  // 0x109984
 extern byte DAT_00109985;  // 0x109985
@@ -839,9 +845,9 @@ extern undefined4 DAT_001099f0;  // 0x1099f0
 extern undefined4 DAT_001099f4;  // 0x1099f4
 extern undefined4 DAT_001099f8;  // 0x1099f8
 extern byte DAT_001099fc;  // 0x1099fc
-extern undefined4 DAT_00109a00;  // 0x109a00
+extern uint DAT_00109a00;  // 0x109a00
 extern int DAT_00109a04;  // 0x109a04
-extern undefined4 DAT_00109a08;  // 0x109a08
+extern uint DAT_00109a08;  // 0x109a08
 extern int DAT_00109a0c;  // 0x109a0c
 extern uint DAT_00109a10;  // 0x109a10
 extern undefined4 DAT_00109a14;  // 0x109a14
@@ -851,7 +857,7 @@ extern undefined4 DAT_00109a24;  // 0x109a24
 extern undefined4 DAT_00109a28;  // 0x109a28
 extern undefined4 DAT_00109a2c;  // 0x109a2c
 extern undefined4 DAT_00109a30;  // 0x109a30
-extern undefined4 DAT_00109a40;  // 0x109a40
+extern uint DAT_00109a40;  // 0x109a40
 extern char DAT_00109a44;  // 0x109a44
 extern byte DAT_00109a45;  // 0x109a45
 extern ushort DAT_00109a46;  // 0x109a46
@@ -889,13 +895,13 @@ extern int iRam00109a5c;  // 0x109a5c
 // SRAM
 extern char DAT_00109a61;  // 0x109a61
 extern undefined DAT_00109a62;  // 0x109a62
-extern undefined4 DAT_00109a64;  // 0x109a64
-extern undefined4 DAT_00109a68;  // 0x109a68
+extern uint DAT_00109a64;  // 0x109a64
+extern uint DAT_00109a68;  // 0x109a68
 extern char DAT_00109a6c;  // 0x109a6c
 extern uint DAT_00109a70;  // 0x109a70
 extern uint DAT_00109a74;  // 0x109a74
 extern uint DAT_00109a78;  // 0x109a78
-extern int DAT_00109a7c;  // 0x109a7c
+extern uint DAT_00109a7c;  // 0x109a7c
 extern uint DAT_00109a80;  // 0x109a80
 extern uint DAT_00109a88;  // 0x109a88
 extern int DAT_00109a8c;  // 0x109a8c
@@ -985,7 +991,7 @@ extern int DAT_00109bb0;  // 0x109bb0
 extern ushort DAT_00109bb4;  // 0x109bb4
 extern ushort DAT_00109bb6;  // 0x109bb6
 extern byte DAT_00109bb8;  // 0x109bb8
-extern int DAT_00109bbc;  // 0x109bbc
+extern uint DAT_00109bbc;  // 0x109bbc
 extern undefined2 DAT_00109bc0;  // 0x109bc0
 extern byte DAT_00109bc8;  // 0x109bc8
 extern undefined DAT_00109bca;  // 0x109bca
@@ -993,12 +999,12 @@ extern int DAT_00109bdc;  // 0x109bdc
 extern byte DAT_00109be0;  // 0x109be0
 extern int DAT_00109be4;  // 0x109be4
 extern undefined1 DAT_00109be8;  // 0x109be8
-extern undefined4 DAT_00109bf0;  // 0x109bf0
+extern uint DAT_00109bf0;  // 0x109bf0
 extern undefined1 DAT_00109bfc;  // 0x109bfc
-extern undefined4 DAT_00109c04;  // 0x109c04
+extern uint DAT_00109c04;  // 0x109c04
 extern byte DAT_00109c10;  // 0x109c10
 extern byte DAT_00109c11;  // 0x109c11
-extern int DAT_00109c18;  // 0x109c18
+extern uint DAT_00109c18;  // 0x109c18
 extern undefined DAT_00109c1c;  // 0x109c1c
 extern byte DAT_00109c24;  // 0x109c24
 extern byte DAT_00109c25;  // 0x109c25
@@ -1007,13 +1013,13 @@ extern int DAT_00109c2c;  // 0x109c2c
 extern undefined2 DAT_00109c30;  // 0x109c30
 extern byte DAT_00109c38;  // 0x109c38
 extern byte DAT_00109c39;  // 0x109c39
-extern short DAT_00109c3a;  // 0x109c3a
+extern ushort DAT_00109c3a;  // 0x109c3a
 extern undefined DAT_00109c3c;  // 0x109c3c
 extern byte DAT_00109c40;  // 0x109c40
 extern byte DAT_00109c41;  // 0x109c41
 extern undefined DAT_00109c42;  // 0x109c42
 extern undefined g_StepDetectorHistory;  // 0x109ca4
-extern int DAT_00109cd8;  // 0x109cd8
+extern uint DAT_00109cd8;  // 0x109cd8
 extern int DAT_00109cdc;  // 0x109cdc
 extern uint DAT_00109ce0;  // 0x109ce0
 extern byte DAT_00109ce4;  // 0x109ce4
@@ -1175,14 +1181,15 @@ extern undefined DAT_0010c3c8;  // 0x10c3c8
 extern undefined1 DAT_0010c3c9;  // 0x10c3c9
 extern undefined1 DAT_0010c3ca;  // 0x10c3ca
 extern undefined1 DAT_0010c3cb;  // 0x10c3cb
-extern undefined2 DAT_0010c3cc;  // 0x10c3cc
+extern ushort DAT_0010c3cc;  // 0x10c3cc
 extern undefined2 EM_START;  // 0x128000
 extern undefined1 DAT_00128040;  // 0x128040
+extern undefined DAT_0012808a;  // 0x12808a
 extern undefined2 DAT_00128466;  // 0x128466
 extern undefined4 DAT_0012a1d8;  // 0x12a1d8
-extern undefined4 DAT_0012a1dc;  // 0x12a1dc
+extern int DAT_0012a1dc;  // 0x12a1dc
 extern undefined DAT_0012a1e0;  // 0x12a1e0
-extern undefined DAT_0012a1e2;  // 0x12a1e2
+extern ushort DAT_0012a1e2;  // 0x12a1e2
 extern undefined DAT_0012a1e4;  // 0x12a1e4
 extern undefined1 DAT_0012a1e5;  // 0x12a1e5
 extern undefined4 DAT_0012a1e8;  // 0x12a1e8
@@ -1192,18 +1199,19 @@ extern undefined DAT_0012a7f8;  // 0x12a7f8
 extern undefined DAT_0012b404;  // 0x12b404
 extern undefined DAT_0012c2b0;  // 0x12c2b0
 extern undefined DAT_0012dabc;  // 0x12dabc
+extern undefined DAT_0012dabe;  // 0x12dabe
 extern undefined4 g_OtaBaseAddress;  // 0x12dac4
 extern int DAT_0012dac8;  // 0x12dac8
 extern undefined4 DAT_0012dacc;  // 0x12dacc
 extern undefined4 ROM_CODE_ZI_BASE;  // 0x12f5cc
+extern int DAT_0012f77c;  // 0x12f77c
 extern char DAT_0012f7b9;  // 0x12f7b9
 extern char DAT_0012f7ba;  // 0x12f7ba
 extern undefined llc_env;  // 0x12f840
+extern byte DAT_0012f892;  // 0x12f892
 extern undefined DAT_00130d09;  // 0x130d09
 
 // FLASH
-extern undefined LAB_00805272;  // 0x805272
-extern undefined LAB_008052d2;  // 0x8052d2
 extern undefined LAB_00807466;  // 0x807466
 extern undefined LAB_00807488;  // 0x807488
 extern undefined LAB_00807494;  // 0x807494
@@ -1269,6 +1277,8 @@ extern undefined LAB_0080db78;  // 0x80db78
 extern undefined4 DAT_0080dc70;  // 0x80dc70
 extern undefined LAB_0080e0fc;  // 0x80e0fc
 extern undefined LAB_0080ef30;  // 0x80ef30
+extern byte BYTE_ARRAY_0080f108[46];  // 0x80f108
+extern undefined LAB_0080f144;  // 0x80f144
 extern byte BYTE_ARRAY_0080f1cc[46];  // 0x80f1cc
 extern byte BYTE_ARRAY_0080f288[18];  // 0x80f288
 extern undefined LAB_0080f564;  // 0x80f564
@@ -1277,12 +1287,10 @@ extern undefined LAB_0080ff76;  // 0x80ff76
 extern undefined DAT_0080ffc8;  // 0x80ffc8
 extern undefined DAT_0080ffe0;  // 0x80ffe0
 extern undefined LAB_00810238;  // 0x810238
-extern byte caseD_0[11];  // 0x8104b6
-extern byte caseD_1f[7];  // 0x810d12
+extern byte BYTE_ARRAY_008104b6[11];  // 0x8104b6
+extern byte BYTE_ARRAY_00810d12[7];  // 0x810d12
 extern undefined LAB_00810ef2;  // 0x810ef2
-extern undefined LAB_00810f20;  // 0x810f20
 extern undefined LAB_00810f92;  // 0x810f92
-extern undefined LAB_00810fa6;  // 0x810fa6
 extern byte BYTE_ARRAY_0081125e[7];  // 0x81125e
 extern undefined LAB_008112ae;  // 0x8112ae
 extern undefined LAB_008112da;  // 0x8112da
@@ -1365,7 +1373,6 @@ extern undefined LAB_00817cf2;  // 0x817cf2
 extern undefined LAB_00817cf4;  // 0x817cf4
 extern undefined LAB_00817d9c;  // 0x817d9c
 extern undefined LAB_00818676;  // 0x818676
-extern undefined LAB_00818852;  // 0x818852
 extern byte BYTE_ARRAY_00818a72[13];  // 0x818a72
 extern undefined LAB_00818cb4;  // 0x818cb4
 extern undefined LAB_008190b8;  // 0x8190b8
@@ -1375,7 +1382,7 @@ extern undefined LAB_008196b2;  // 0x8196b2
 extern undefined LAB_008196bc;  // 0x8196bc
 extern undefined LAB_00819818;  // 0x819818
 extern undefined LAB_00819b64;  // 0x819b64
-extern undefined LAB_00819bd2;  // 0x819bd2
+extern undefined LAB_00819b90;  // 0x819b90
 extern byte BYTE_ARRAY_00819dfc[34];  // 0x819dfc
 extern undefined LAB_00819e24;  // 0x819e24
 extern undefined LAB_00819e38;  // 0x819e38
@@ -1409,17 +1416,11 @@ extern undefined4 DAT_0081c2e4;  // 0x81c2e4
 extern undefined LAB_0081c6fe;  // 0x81c6fe
 extern undefined LAB_0081cc90;  // 0x81cc90
 extern undefined LAB_0081cca4;  // 0x81cca4
-extern undefined LAB_0081cd0e;  // 0x81cd0e
 extern undefined LAB_0081d1a4;  // 0x81d1a4
 extern undefined LAB_0081d1d2;  // 0x81d1d2
-extern undefined LAB_0081d3a8;  // 0x81d3a8
 extern undefined LAB_0081d416;  // 0x81d416
 extern undefined LAB_0081d438;  // 0x81d438
 extern undefined LAB_0081d460;  // 0x81d460
-extern undefined LAB_0081d486;  // 0x81d486
-extern undefined LAB_0081d4fe;  // 0x81d4fe
-extern undefined LAB_0081d500;  // 0x81d500
-extern undefined LAB_0081d546;  // 0x81d546
 extern byte BYTE_ARRAY_0081d83c[11];  // 0x81d83c
 extern undefined LAB_0081d9b2;  // 0x81d9b2
 extern undefined LAB_0081d9b8;  // 0x81d9b8
@@ -1435,14 +1436,14 @@ extern undefined DAT_0081ef08;  // 0x81ef08
 extern undefined DAT_0081ef28;  // 0x81ef28
 extern undefined UNK_0081ef48;  // 0x81ef48
 extern undefined DAT_0081f0c8;  // 0x81f0c8
-extern undefined *PTR_FUN_00810776_1_0081f100;  // 0x81f100
+extern undefined *PTR_dummy_eif_read_1_0081f100;  // 0x81f100
 extern undefined DAT_0081f110;  // 0x81f110
-extern undefined *PTR_FUN_00819134_1_0081f118;  // 0x81f118
+extern undefined *PTR_record_add_parse_1_0081f118;  // 0x81f118
 extern undefined DAT_0081f168;  // 0x81f168
 extern undefined DAT_0081f190;  // 0x81f190
 extern undefined DAT_0081f1b8;  // 0x81f1b8
 extern undefined DAT_0081f1e0;  // 0x81f1e0
-extern undefined *PTR_FUN_008102f0_1_0081f278;  // 0x81f278
+extern undefined *PTR_diss_init_1_0081f278;  // 0x81f278
 extern undefined DAT_0081f2a0;  // 0x81f2a0
 extern undefined DAT_0081f2b0;  // 0x81f2b0
 extern undefined DAT_0081f2b8;  // 0x81f2b8
@@ -1454,9 +1455,9 @@ extern undefined LAB_0081f344;  // 0x81f344
 extern undefined *g_V1ProfileCallbacks;  // 0x81f3c8
 extern undefined DAT_0081f3f0;  // 0x81f3f0
 extern undefined DAT_0081f3f8;  // 0x81f3f8
-extern undefined *PTR_FUN_0081c854_1_0081f47c;  // 0x81f47c
+extern undefined *PTR_V2_InitGattProfile_1_0081f47c;  // 0x81f47c
 extern undefined DAT_0081f4a4;  // 0x81f4a4
-extern undefined *PTR_FUN_0080c838_1_0081f4ac;  // 0x81f4ac
+extern undefined *PTR_app_dis_add_dis_1_0081f4ac;  // 0x81f4ac
 extern undefined DAT_0081f4b8;  // 0x81f4b8
 extern undefined *g_QringCommandTable;  // 0x81f538
 extern undefined DAT_0081f5f0;  // 0x81f5f0
@@ -1471,7 +1472,8 @@ extern undefined g_Crc16ModbusTable;  // 0x81f664
 extern undefined1 DAT_0081f864;  // 0x81f864
 extern undefined1 DAT_0081f865;  // 0x81f865
 extern undefined1 DAT_0081f866;  // 0x81f866
-extern undefined DAT_0081f8a6;  // 0x81f8a6
+extern byte g_VC30FMode8LedTableA[17];  // 0x81f8a6
+extern byte g_VC30FMode8LedTableB[17];  // 0x81f8b7
 extern undefined g_LogDescHeartRate;  // 0x81f8c8
 extern undefined g_LogDescSpo2;  // 0x81f8d4
 extern undefined g_LogDescRecordList0C;  // 0x81f8e0
@@ -1503,9 +1505,17 @@ extern undefined LAB_0081fea0;  // 0x81fea0
 
 // ble_mac_reg
 extern undefined4 BLE_MAC_REG_BASE;  // 0x20100000
+extern undefined4 DAT_2010000c;  // 0x2010000c
+extern undefined4 DAT_20100010;  // 0x20100010
+extern undefined4 DAT_20100018;  // 0x20100018
 extern undefined4 DAT_2010001c;  // 0x2010001c
 extern undefined4 DAT_20100020;  // 0x20100020
 extern undefined4 DAT_20100030;  // 0x20100030
+extern undefined4 DAT_20100034;  // 0x20100034
+extern undefined4 DAT_20100038;  // 0x20100038
+extern undefined4 DAT_2010003c;  // 0x2010003c
+extern undefined4 DAT_20100040;  // 0x20100040
+extern undefined4 DAT_20100044;  // 0x20100044
 extern undefined4 DAT_20100074;  // 0x20100074
 extern undefined4 DAT_20100078;  // 0x20100078
 extern undefined4 DAT_20100080;  // 0x20100080
@@ -1531,13 +1541,21 @@ extern undefined4 DAT_2011004c;  // 0x2011004c
 extern undefined4 DAT_20110050;  // 0x20110050
 extern undefined4 DAT_20110054;  // 0x20110054
 
+// cache_reg
+extern undefined4 CACHE_REG_BASE;  // 0x20121000
+extern undefined4 DAT_20121004;  // 0x20121004
+extern undefined4 DAT_20121008;  // 0x20121008
+extern undefined4 DAT_2012100c;  // 0x2012100c
+extern undefined4 DAT_20121018;  // 0x20121018
+extern undefined4 DAT_2012101c;  // 0x2012101c
+
 // wdt
 extern undefined4 WDT_BASE;  // 0x20131000
 extern undefined4 DAT_20131004;  // 0x20131004
 extern undefined4 DAT_2013100c;  // 0x2013100c
 
 // sysc_bus
-extern undefined SYSC_BUS_BASE;  // 0x20132000
+extern undefined4 DAT_20132010;  // 0x20132010
 extern undefined4 DAT_20132014;  // 0x20132014
 extern undefined4 DAT_20132018;  // 0x20132018
 extern undefined4 SYSC_IO_EN;  // 0x20132020
@@ -1592,6 +1610,8 @@ extern undefined4 DAT_2020000c;  // 0x2020000c
 
 // sysc_awo
 extern undefined4 SYSC_AWO_BASE;  // 0x20201000
+extern undefined4 DAT_20201004;  // 0x20201004
+extern undefined4 DAT_20201008;  // 0x20201008
 extern undefined4 DAT_2020100c;  // 0x2020100c
 extern undefined4 DAT_20201010;  // 0x20201010
 extern undefined4 DAT_20201014;  // 0x20201014
@@ -1600,6 +1620,7 @@ extern undefined4 DAT_2020101c;  // 0x2020101c
 extern undefined4 DAT_20201024;  // 0x20201024
 extern undefined4 DAT_20201028;  // 0x20201028
 extern undefined4 DAT_2020102c;  // 0x2020102c
+extern undefined4 DAT_20201034;  // 0x20201034
 extern undefined4 DAT_20201038;  // 0x20201038
 extern undefined4 DAT_2020103c;  // 0x2020103c
 extern undefined4 DAT_20201040;  // 0x20201040
@@ -1629,5 +1650,11 @@ extern undefined4 DAT_202010d0;  // 0x202010d0
 
 // no memory block
 extern undefined DAT_e000e100;  // 0xe000e100
+extern undefined DAT_e000e180;  // 0xe000e180
 extern undefined DAT_e000e280;  // 0xe000e280
 extern undefined DAT_e000ed08;  // 0xe000ed08
+extern undefined DAT_e000ed10;  // 0xe000ed10
+extern undefined DAT_e000ed94;  // 0xe000ed94
+extern undefined DAT_e000ed98;  // 0xe000ed98
+extern undefined DAT_e000ed9c;  // 0xe000ed9c
+extern undefined DAT_e000eda0;  // 0xe000eda0

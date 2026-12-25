@@ -26,7 +26,7 @@ Same as 3.00.06, with these changes:
 
 ### The curve
 
-`BATT_VoltageToPercent` (`0x819428`, the same code as 3.00.06's `0x818ed0`) interpolates linearly in a table of 11 voltages, one every 10 %. Each version has its own table:
+`BATT_ConvertVoltageToPercent` (`0x819428`, the same code as 3.00.06's `0x818ed0`) interpolates linearly in a table of 11 voltages, one every 10 %. Each version has its own table:
 
 | % | 100 | 90 | 80 | 70 | 60 | 50 | 40 | 30 | 20 | 10 | 0 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -114,7 +114,7 @@ This logic is the same as 3.00.06 apart from the 3.00.17 changes noted above, pl
   - **Probable reason: no thermistor is fitted** (owner's suggestion, 2026-12-24; inferred, not checked on a board). Both functions read the same pin, NTC (B1), which needs an external thermistor and resistor divider; the chip doesn't measure the battery or board temperature itself. Board protection is on by default, and when it trips it turns off both the input and battery switches, so with no divider fitted the reading would mean nothing and could cut the ring's power. The datasheet also gives a power reason: the battery quiescent current is 6.5 µA typical with board protection off and 14.5 µA with it on.
   - **To confirm on the bench ring:** whether pin B1 goes to a thermistor and divider, is tied to VDD (what the datasheet asks for when the pin is unused), or is left open. If there is no thermistor, our firmware must keep both functions off.
 
-**Polarity correction (applies to 3.00.06 too):** `CHARGER_IsInputPowerPresent` (`0x80f96c`, 3.00.06 `0x80f37c`) returns **0 when input power is present** (register `0x08` bit 1 set) and 1 when it is absent or the I²C read fails 3 times. The callers treat it that way. Its name is kept so the projects stay comparable.
+**Polarity correction (applies to 3.00.06 too):** `CHARGER_IsInputPowerAbsent` (`0x80f96c`, 3.00.06 `0x80f37c`) returns **0 when input power is present** (register `0x08` bit 1 set) and 1 when it is absent or the I²C read fails 3 times. The callers treat it that way. It was called `CHARGER_IsInputPowerPresent` until 2026-12-25.
 
 ## BLE connection settings
 
@@ -139,7 +139,9 @@ The ring asks the phone for new connection settings through `BLE_SetConnectionPr
 
 **Gadgetbridge** sends `[04, 02, 0A, 'G', 'B']`. It therefore gets the default fast entry, and its idle link is 100–125 ms with latency 4, so the ring needs to answer only about every 0.5–0.6 s. The V2 commands it uses, 0x27 and 0x2A, don't trigger the fast profile.
 
-**For the rewrite:** latency 4 affects only when the ring must listen; it can still send at any connection event, so a gesture event waits at most one interval (125 ms) here. That uses up much of the 200 ms latency target, so the planned 50 ms interval with some latency fits better. Advertising settings are still untraced.
+**For the rewrite:** latency 4 affects only when the ring must listen; it can still send at any connection event, so a gesture event waits at most one interval (125 ms) here. That uses up much of the 200 ms latency target, so the planned 50 ms interval with some latency fits better.
+
+**Advertising** (traced 2026-12-25): every 375 ms (600 × 0.625 ms) for 60 s after a disconnect (`BLE_StartFastAdvertising`, `0x80caf4`), then every second (`BLE_StartSlowAdvertising`, `0x80cb70`). While the wearer sleeps, it stops after 3600 s without motion and starts again on motion (`BLE_PauseAdvertisingWhenStill`, `0x818278`), so a phone can't reconnect during that time.
 
 ## Improvements for the rewrite
 

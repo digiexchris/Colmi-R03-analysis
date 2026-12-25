@@ -131,6 +131,7 @@ program_state() {  # root project out: everything a rebuild must reproduce, deco
         grep -q "^$kind " "$sidecar" || { echo "no $kind line"; false; }
     done
     grep -qE '^SYM [0-9a-f]+ Label:0 USER_DEFINED [01] @[0-9a-f]+::override::jmp_[0-9a-f]+ :: case_1 :: ' "$sidecar"
+    grep -q '^FUNCBODY 30000000 USER_DEFINED 30000000-30000009 SMOKE_CountDown$' "$sidecar"
     # The memory as built: a byte-mapped block and blocks loaded from the file.
     grep -qE '^BLOCK ram:20000000 0x[0-9a-f]+ [-rwx]{3} (true|false) (true|false) 0x0\+0x[0-9a-f]+=mapped:ram:[0-9a-f]+:1:1 :: RAM_MIRROR :: ' "$sidecar"
     grep -qE '^BLOCK .*=file:0:0x[0-9a-f]+ :: ' "$sidecar"

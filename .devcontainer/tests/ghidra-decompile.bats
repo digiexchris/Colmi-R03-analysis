@@ -83,3 +83,142 @@ decompile() { "$TOOL" --root "$WORK" --modules "$MODULES" "$@" Smoke smoke_fw.el
     [ "$status" -eq 1 ]
     [ ! -e "$WORK/decompiled/nope" ]
 }
+
+@test "a program's own rules place functions by address, name and range, in that order" {
+    decompile
+    # Three functions in a row by address: a range over all, a name in it, an address in it.
+    mapfile -t f < <(tail -n +2 "$OUT/index.tsv" | awk -F'\t' '$2 !~ /^FUN_/' | sort | head -3)
+    [ "${#f[@]}" -eq 3 ]
+    first=$(cut -f1 <<<"${f[0]}") second=$(cut -f1 <<<"${f[1]}") third=$(cut -f1 <<<"${f[2]}")
+    name=$(cut -f2 <<<"${f[1]}")
+    cat "$MODULES" - >"$BATS_TEST_TMPDIR/own.toml" <<TOML
+[files."vendor/block"]
+about = "A library's block of code"
+[files."vendor/named"]
+about = "One function by name"
+[files."vendor/single"]
+about = "One function by address"
+[program."smoke_fw.elf"]
+"vendor/block" = ["$first-$third"]
+"vendor/named" = ["$name"]
+"vendor/single" = ["$third"]
+TOML
+    run "$TOOL" --root "$WORK" --modules "$BATS_TEST_TMPDIR/own.toml" --replace Smoke smoke_fw.elf
+    echo "$output"
+    [ "$status" -eq 0 ]
+    grep -qP "^$first\t.*\tsrc/vendor/block.c\taddress\t" "$OUT/index.tsv"
+    grep -qP "^$second\t.*\tsrc/vendor/named.c\tname\t" "$OUT/index.tsv"
+    grep -qP "^$third\t.*\tsrc/vendor/single.c\taddress\t" "$OUT/index.tsv"
+}
+
+@test "a guess never puts a function in vendor/" {
+    python3 -I - "$TOOL" <<'PY'
+import importlib.machinery, importlib.util, sys
+sys.dont_write_bytecode = True
+loader = importlib.machinery.SourceFileLoader("tool", sys.argv[1])
+tool = importlib.util.module_from_spec(importlib.util.spec_from_loader("tool", loader))
+loader.exec_module(tool)
+def f(address, name="", callers=(), callees=()):
+    return dict(address=address, name=name or f"FUN_{address:08x}", named=bool(name), callers=list(callers), callees=list(callees))
+functions = [
+    f(1, "LIB_Add"), f(2, "APP_Run"),
+    f(3, callers=[1]),              # only the library calls it
+    f(4, callees=[1]),              # only calls the library
+    f(5, callees=[1, 1, 2]),        # library calls don't outvote the application
+    f(6, callers=[1, 2]),           # shared by both: no agreement
+]
+tool.place(functions, {"LIB": "vendor/lib", "APP": "application/app"}, [], tool.Rules({}))
+files = {x["address"]: x["file"] for x in functions}
+print(files)
+assert files == {1: "vendor/lib", 2: "application/app", 3: tool.UNSORTED, 4: tool.UNSORTED,
+                 5: "application/app", 6: tool.UNSORTED}
+PY
+}
+
+@test "a rule for a file that isn't described is an error" {
+    { cat "$MODULES"; printf '[program."smoke_fw.elf"]\n"vendor/nowhere" = ["0x0"]\n'; } >"$BATS_TEST_TMPDIR/own.toml"
+    run "$TOOL" --root "$WORK" --modules "$BATS_TEST_TMPDIR/own.toml" Smoke smoke_fw.elf
+    echo "$output"
+    [ "$status" -eq 1 ]
+    [[ "$output" == *"vendor/nowhere"* ]]
+}
+
+@test "small arrays used as one value, and single bytes of a global, become valid C" {
+    decompile
+    grep -q 'long long undefined8;' "$OUT/include/ghidra.h"
+    python3 -I - "$TOOL" <<'PY'
+import importlib.machinery, importlib.util, sys
+sys.dont_write_bytecode = True
+loader = importlib.machinery.SourceFileLoader("tool", sys.argv[1])
+tool = importlib.util.module_from_spec(importlib.util.spec_from_loader("tool", loader))
+loader.exec_module(tool)
+def c(body):
+    text = "void f(void)\n\n{\n  undefined1 local_28 [2];\n  undefined1 local_8 [4];\n" + body + "\n}\n"
+    out = tool.to_c(text, {"name": "f", "cname": "f"}, {}, [], set())
+    return out.split("[4];\n", 1)[1].rsplit("\n}", 1)[0]
+def check(given, want):
+    got = c(given)
+    assert got == want, f"{given}\n  want {want}\n  got  {got}"
+check("  local_28 = (undefined1  [2])CONCAT11(a,b);", "  *(undefined2 *)local_28 = CONCAT11(a,b);")
+check("  x = CONCAT12(g(a,(char)b) != 0,local_28);", "  x = CONCAT12(g(a,(char)b) != 0,*(undefined2 *)local_28);")
+check("  x = (uint3)(ushort)local_28;", "  x = (uint3)*(undefined2 *)local_28;")
+check("  x = (ushort)local_28[1];", "  x = (ushort)local_28[1];")
+check("  g(1,local_28);", "  g(1,local_28);")
+check("  DAT_00208528_3 = 1;", "  GH_PART(DAT_00208528,3,1) = 1;")
+# A switch table that Ghidra names after the function it follows holds bytes, not code.
+check("  code cVar1;\n  cVar1 = f[i + 2];\n  cVar1 = (code)0x11;",
+      "  byte cVar1;\n  cVar1 = ((byte *)f)[i + 2];\n  cVar1 = (byte)0x11;")
+check("  code *pcVar1;\n  code cVar2;\n  (*(code *)pcVar1)(1);",
+      "  code *pcVar1;\n  code cVar2;\n  (*(code *)pcVar1)(1);")
+PY
+}
+
+@test "a function Ghidra can't decompile keeps its comment and prototype, and comments declare nothing" {
+    decompile
+    python3 -I - "$TOOL" "$BATS_TEST_TMPDIR" "$MODULES" <<'PY'
+import importlib.machinery, importlib.util, json, pathlib, sys
+sys.dont_write_bytecode = True
+loader = importlib.machinery.SourceFileLoader("tool", sys.argv[1])
+tool = importlib.util.module_from_spec(importlib.util.spec_from_loader("tool", loader))
+loader.exec_module(tool)
+data, out = pathlib.Path(sys.argv[2]) / "data", pathlib.Path(sys.argv[2]) / "out"
+data.mkdir()
+common = {"size": 4, "thunk": False, "callers": [], "callees": []}
+functions = [
+    {"address": 0x100, "name": "LIB_Check", "qualified": "LIB_Check", "comment": "Checks a version.",
+     "prototype": "int LIB_Check(uint version)", "error": "Low-level Error: no\nstructure", **common},
+    {"address": 0x200, "name": "APP_Run", "qualified": "APP_Run", "comment": "", "prototype": "void APP_Run(void)",
+     "code": "/* was FUN_00000999(1) */\nvoid APP_Run(void)\n\n{\n  FUN_00000888();\n  return;\n}\n", **common},
+]
+(data / "functions.jsonl").write_text("".join(json.dumps(f) + "\n" for f in functions))
+(data / "globals.json").write_text("[]")
+(data / "externals.json").write_text("[]")
+(data / "types.h").write_text("typedef unsigned int uint;\n")
+tool.write_output(data, out, "x.bin", tool.load_modules(pathlib.Path(sys.argv[3]), "x.bin"))
+c, h = (out / "x.c").read_text(), (out / "include/functions.h").read_text()
+assert "/* Checks a version. */\n// Ghidra could not decompile this function: Low-level Error: no structure\nint LIB_Check(uint version);" in c, c
+assert "int LIB_Check(uint version);" in h, h
+assert "FUN_00000888" in h and "FUN_00000999" not in h, h
+PY
+}
+
+@test "a program's code ranges say which functions are written" {
+    decompile
+    # The first and the last named function, with others between them left out.
+    mapfile -t f < <(tail -n +2 "$OUT/index.tsv" | cut -f1)
+    [ "${#f[@]}" -gt 2 ]
+    first=${f[0]} last=${f[-1]}
+    { cat "$MODULES"; printf '[program."smoke_fw.elf"]\ncode = ["%s-%s", "%s-%s"]\n' "$first" "$first" "$last" "$last"; } \
+        >"$BATS_TEST_TMPDIR/own.toml"
+    run "$TOOL" --root "$WORK" --modules "$BATS_TEST_TMPDIR/own.toml" --replace Smoke smoke_fw.elf
+    echo "$output"
+    [ "$status" -eq 0 ]
+    [ "$(tail -n +2 "$OUT/index.tsv" | cut -f1 | tr '\n' ' ')" = "$first $last " ]
+}
+
+@test "a code range that isn't one is an error" {
+    { cat "$MODULES"; printf '[program."smoke_fw.elf"]\ncode = ["0x800000"]\n'; } >"$BATS_TEST_TMPDIR/own.toml"
+    run "$TOOL" --root "$WORK" --modules "$BATS_TEST_TMPDIR/own.toml" Smoke smoke_fw.elf
+    [ "$status" -eq 1 ]
+    [[ "$output" == *'"code" for smoke_fw.elf'* ]]
+}

@@ -1,103 +1,279 @@
-# Which file tools/ghidra-decompile puts a named function in. "prefixes" match
-# the part of the name before the first "_"; "patterns" are regular expressions
-# matched against the whole name and win over prefixes.
+# Which file tools/ghidra-decompile puts a function in.
+#
+# [files."..."] holds for every program. "prefixes" match the part of the name
+# before the first "_"; "patterns" are regular expressions matched from the start
+# of the name and win over prefixes.
+#
+# [program."<name without .bin>"] holds for one program and wins over both. Each
+# rule is an address ("0x80e8b0"), a range ("0x82b838-0x82c5bf", both ends
+# included) or a regular expression for the whole name. A single address wins over
+# a name, a name over a range, and a small range over a large one.
+# Its "code" list says which address ranges hold code that runs there; without one
+# it's 0x800000-0x8fffff.
+#
+# application/ is code Colmi wrote or adapted; vendor/ is code that came with the
+# chip, the sensor or the compiler. A function is only listed as vendor code when
+# something shows it: it matches the vendor's library or source, or it lies inside
+# a library's block of code.
 
-[files."protocol/qring"]
+# --- application -------------------------------------------------------------------
+
+[files."application/protocol/qring"]
 about = "QRing protocol: 16-byte command packets"
 prefixes = ["QRING"]
-[files."protocol/v2"]
+[files."application/protocol/v2"]
 about = "Second (V2) protocol service: bulk transfers"
 prefixes = ["V2"]
+[files."application/protocol/wechat"]
+about = "WeChat sport service (0xFEE7)"
+prefixes = ["WECHAT"]
 
-[files."ble/ble"]
+[files."application/ble/ble"]
 about = "BLE advertising, connections and bonding"
 prefixes = ["BLE", "PROFILE"]
-[files."ble/realtek_gap"]
-about = "Realtek SDK: GAP and GATT library"
-patterns = ["(le|gap|gaps|gatt|server|client|btif|flash_save)_"]
-[files."ble/ota"]
+patterns = ["app_(gap|profile|le|handle)_"]
+[files."application/ble/ota"]
 about = "Firmware update over BLE"
 prefixes = ["OTA"]
 
-[files."health/heart_rate"]
+[files."application/health/heart_rate"]
 about = "Heart rate"
 prefixes = ["HR"]
-[files."health/hrv"]
+[files."application/health/hrv"]
 about = "Heart-rate variability"
 prefixes = ["HRV"]
-[files."health/spo2"]
+[files."application/health/spo2"]
 about = "Blood oxygen"
 prefixes = ["SPO2"]
-[files."health/stress"]
+[files."application/health/stress"]
 about = "Stress"
 prefixes = ["STRESS"]
-[files."health/blood_pressure"]
+[files."application/health/blood_pressure"]
 about = "Blood pressure"
 prefixes = ["BP"]
-[files."health/sleep"]
+[files."application/health/sleep"]
 about = "Sleep"
 prefixes = ["SLEEP"]
-[files."health/activity"]
+[files."application/health/activity"]
 about = "Steps, distance, calories and sport sessions"
 prefixes = ["ACT", "SPORT"]
-[files."health/step_detector"]
+[files."application/health/step_detector"]
 about = "Step detector and wrist gesture"
 prefixes = ["STEP", "GESTURE"]
-[files."health/measurement"]
+[files."application/health/measurement"]
 about = "Measurement scheduling"
 prefixes = ["MEAS", "SCHED"]
 
-[files."drivers/ppg"]
+[files."application/drivers/ppg"]
 about = "PPG sensor (Vcare VC30F or TYHX HX3918)"
 prefixes = ["VC30F", "PPG"]
-[files."drivers/accelerometer"]
+[files."application/drivers/accelerometer"]
 about = "Accelerometers"
 prefixes = ["ACCEL", "ACC", "STK8321", "SC7A20", "DA213"]
-[files."drivers/charger"]
+[files."application/drivers/charger"]
 about = "Charger IC"
 prefixes = ["CHARGER"]
-[files."drivers/battery"]
+[files."application/drivers/battery"]
 about = "Battery level and ADC"
 prefixes = ["BATT", "ADC"]
-[files."drivers/led_button_touch"]
+[files."application/drivers/led_button_touch"]
 about = "LED, button and touch input"
 prefixes = ["LED", "BUTTON", "TOUCH"]
+[files."application/drivers/gpio"]
+about = "GPIO and pads"
+prefixes = ["GPIO", "PAD"]
+[files."application/drivers/i2c"]
+about = "I2C buses"
+prefixes = ["IIC", "I2C", "IIC0", "IIC1"]
 
-[files."storage/logs"]
+[files."application/storage/logs"]
 about = "History logs in flash"
-prefixes = ["LOG"]
-[files."storage/settings"]
+prefixes = ["LOG", "STORAGE"]
+[files."application/storage/settings"]
 about = "Settings and device state in flash"
 prefixes = ["SETTINGS", "STATE"]
-[files."storage/flash"]
-about = "Flash driver"
+[files."application/storage/flash"]
+about = "Flash access"
 prefixes = ["FLASH"]
 
-[files."system/system"]
+[files."application/system/system"]
 about = "Start-up, power, reset, factory mode"
-prefixes = ["SYS", "BOARD", "FACTORY", "APP", "Reset", "Default"]
-[files."system/time"]
+prefixes = ["SYS", "BOARD", "FACTORY", "APP", "Reset", "Default", "DEBUG"]
+[files."application/system/tasks"]
+about = "main, tasks and their messages (on the RY03, from the Realtek SDK's peripheral sample)"
+prefixes = ["HUB", "hub", "task", "board", "driver", "pwr"]
+patterns = ["main$", "app_(main_task|task_init|send_msg)"]
+[files."application/system/deep_sleep"]
+about = "Devices to stop and restart around deep sleep"
+prefixes = ["DEV", "System"]
+[files."application/system/time"]
 about = "Clock and dates"
 prefixes = ["TIME", "RTC"]
-[files."system/timers"]
+[files."application/system/timers"]
 about = "Software timers and RTOS glue"
 prefixes = ["TIMER", "OS"]
 
-[files."platform/gpio"]
-about = "GPIO and pads"
-prefixes = ["GPIO", "PAD"]
-[files."platform/i2c"]
-about = "I2C buses"
-prefixes = ["IIC", "I2C", "IIC0", "IIC1"]
-[files."platform/interrupts_dma"]
-about = "DMA, crypto and external interrupts"
-prefixes = ["DMA", "DMAC", "ECC", "EXT", "RNG"]
+# --- vendor ------------------------------------------------------------------------
 
-[files."vendor/hr_library"]
-about = "The sensor vendor's heart-rate and SpO2 library"
-prefixes = ["VCARE", "HRLIB"]
+[files."vendor/realtek_sdk/gap"]
+about = "Realtek SDK 1.4.1: GAP and GATT library (gap_utils.lib)"
+patterns = ["(le|gap|gaps|gatt|gatts|server|client|btif|BTIF|hci_if|flash_(save|load)|lps)_"]
+[files."vendor/realtek_sdk/ble_services"]
+about = "Realtek SDK 1.4.1: battery and simple BLE services"
+patterns = ["(bas|dis|simp_ble_service|simple_write)_"]
+[files."vendor/realtek_sdk/peripherals"]
+about = "Realtek SDK 1.4.1: peripheral drivers (rtl876x_*.c, adc.lib)"
+[files."vendor/realtek_sdk/system"]
+about = "Realtek SDK 1.4.1: start-up, memory and configuration"
+[files."vendor/realtek_sdk/dfu"]
+about = "Realtek SDK 1.4.1: firmware update (dfu_flash.c)"
+patterns = ["dfu_", "flash_erase_(sector|block)$", "(un)?lock_flash_bp", "check_dfu_update"]
 
-[files."lib/runtime"]
-about = "Compiler runtime, C library and maths"
+[files."vendor/bluex_sdk/system"]
+about = "BlueX SDK3: start-up, clocks, power domains, resets, random numbers"
+[files."vendor/bluex_sdk/kernel"]
+about = "BlueX SDK3: bx_kernel messages and timers, bx_pm, bx_fifo"
+[files."vendor/bluex_sdk/drivers"]
+about = "BlueX SDK3: GPIO, I2C, ADC, DMA and ECC drivers"
+[files."vendor/bluex_sdk/flash"]
+about = "BlueX SDK3: flash and QSPI driver"
+[files."vendor/bluex_sdk/bxfs"]
+about = "BlueX SDK3: bxfs, the small file system in flash, and its buffers"
+[files."vendor/bluex_sdk/radio"]
+about = "BlueX SDK3: radio, modem and their temperature and voltage correction"
+[files."vendor/bluex_sdk/ble_stack"]
+about = "BlueX SDK3: the part of the RivieraWaves BLE stack that isn't in ROM, its patches, profiles and device information service"
+[files."vendor/bluex_sdk/ota"]
+about = "BlueX SDK3: bxotas firmware update service"
+[files."vendor/vcare/ppg_library"]
+about = "Vcare's heart-rate and SpO2 library"
+prefixes = ["VCARE"]
+[files."vendor/ppg_library/heart_rate"]
+about = "Heart-rate library; its author isn't known"
+prefixes = ["HRLIB"]
+[files."vendor/ppg_library/spo2"]
+about = "SpO2 library; its author isn't known"
+prefixes = ["SPO2LIB"]
+[files."vendor/minilzo/minilzo"]
+about = "miniLZO 2.09 (GPL-2.0)"
+patterns = ["_*lzo"]
+[files."vendor/arm_runtime/runtime"]
+about = "Arm compiler runtime and C library"
 prefixes = ["MATH", "LIBC", "RUNTIME"]
-patterns = ["__aeabi_", "__ARM_"]
+patterns = ["__aeabi_", "__ARM_", "__rt_", "__main$", "__fpl_", "_(printf|sputc|rand_init|is_digit)", "__2?s?n?printf$", "memset$"]
+
+# --- RY03 3.00.28 --------------------------------------------------------------------
+
+[program."RY03_3.00.28_250401"]
+"application/protocol/qring" = ["V2_.*"]
+"vendor/realtek_sdk/peripherals" = [
+    "ADC_.*", "GPIO_.*", "I2C_(Init|DeInit|StructInit|Cmd|CheckAbortStatus|MasterWrite|MasterRead|RepeatRead|INTConfig|ClearINTPendingBit)",
+    "DLPS_.*", "NVIC_.*", "Pinmux_.*", "Pad_.*", "System_(WakeUp|Debounce).*", "Spic\\d_control", "RCC_.*",
+    "RTC_(?!Handler$).*", "TIM_.*",
+]
+"vendor/realtek_sdk/system" = [
+    "ram_(cache_)?init", "get_image_entry_addr", "wdg_system_reset_app_cb", "print_reset_reason", "pre_main", "SystemInit",
+    "random_seed_init", "common_main", "malloc", "calloc", "realloc", "free", "get_cpu_clock", "get_ic_type",
+    "set_active_timer_callback", "set_boot_active_time", "load_overlay", "get_current_scenario_index", "_?cfg_.*",
+    "UpdateMAC", "get_ic_euid", "read_config_bdaddr", "show_sdk_lib_version", "Default_Handler", "SYS_UnusedHook",
+]
+
+# --- R02 3.00.17 -----------------------------------------------------------------------
+#
+# The linker sorted this image's functions by their original names, so SDK code and
+# Colmi's are mixed by address. The BlueX functions were found by compiling SDK3
+# (references/bx3-sdk) and matching constants, ROM calls and sizes in name order; the
+# small ones between two matches were read and checked against the SDK's source or
+# header. docs/bluex-sdk.md has the method and its limits.
+
+[program."R02_3.00.17_240903"]
+# The boot code copies 0x804ea4-0x806a7b to RAM at 0x101ea4 and runs it there, so the
+# copy in flash is left out: its calls into ROM only work from the RAM address.
+code = ["0x101ea4-0x103a7b", "0x807250-0x8fffff"]
+"application/system/system" = ["0x81be3c"]
+"application/system/tasks" = ["0x807258"]
+"application/ble/ble" = [
+    "0x8104a0",
+    "0x80be8c", "0x80beb4", "0x80c838", "0x80caf4", "0x80cb60", "0x80cb70", "0x80cc48", "0x80d2b4", "0x80d2e4",
+    "0x80d6b0", "0x80dba4", "0x8118ac", "0x811908", "0x81192c", "0x811998", "0x8119bc", "0x811aa4", "0x811ac4",
+    "0x811aec", "0x811bd0", "0x811bd4", "0x811888", "0x816e90",
+]
+"application/health/hrv" = [
+    "0x80a6a0", "0x80a70c",
+]
+"application/drivers/battery" = [
+    "0x811e28",
+]
+"application/drivers/gpio" = [
+    "0x80e2d4", "0x80e490",
+]
+"vendor/bluex_sdk/system" = [
+    "0x80a990", "0x80a9a4", "0x80a9b8", "0x80fc98", "0x80fe90", "0x8133d0", "0x8133dc", "0x818380", "0x818394", "0x81be74", "0x80cc14", "0x80d6f4", "0x811e04", "0x811e14", "0x812f18", "0x81332c",
+    "0x8183b4", "0x8190f8", "0x819120", "0x81abac", "0x81bbc0", "0x81beac", "0x81bf3c", "0x81bf54", "0x81bf6c",
+    "0x81bf84", "0x81bf98", "0x81c03c", "0x81c07c", "0x81c0b8", "0x81c0cc", "0x81c104", "0x81c120", "0x81c138",
+    "0x81c614", "0x81c65c",
+    # Run from RAM.
+    "0x101ea4", "0x101fac", "0x102d64-0x102e46", "0x103540-0x103564", "0x103570-0x1037d6", "0x1037ec", "0x1038bc-0x103938", "0x103a40-0x103a54",
+]
+"vendor/bluex_sdk/kernel" = [
+    "0x80e200", "0x80e284", "0x80e310-0x80e3f6", "0x80e4a4", "0x80e4b0", "0x80e4e0", "0x80e57c", "0x80e614",
+    "0x80e624", "0x80e64c", "0x80e66c", "0x80e6c8", "0x80e6dc", "0x80e6ec", "0x811f84", "0x8183e0", "0x818cd0",
+    "0x818db0",
+]
+"vendor/bluex_sdk/drivers" = [
+    "ADC_.*", "GPIO_.*", "IIC_.*", "I2C_.*", "IIC\\d_IRQHandler", "DMA_.*", "DMAC_.*", "ECC_.*",
+    "EXT_INTR_IRQHandler", "0x809b46", "0x80b880", "0x80b892", "0x80ba5c", "0x80baf0", "0x80bca8", "0x80c870",
+    "0x80c8d0", "0x80c980", "0x80c9ac", "0x80c9d0", "0x80ca1c", "0x80ea70", "0x80eadc", "0x80eaf0", "0x80eb64",
+    "0x80f0fc", "0x80f1c0", "0x810610", "0x810618", "0x810cf4", "0x812f3e", "0x8140a8", "0x819348", "0x81934e",
+    "0x819408", "0x819da8", "0x819df4", "0x80c8e0", "0x80f280",
+    # Run from RAM.
+    "0x10218c-0x102452", "0x103430-0x1034b4",
+]
+"vendor/bluex_sdk/flash" = [
+    "0x811234", "0x811254", "0x811284", "0x81158c", "0x81159a", "0x8115ac", "0x8115c8",
+    "0x81163c", "0x8116b0", "0x8116e4", "0x811714",
+    # Run from RAM.
+    "0x102466-0x102d4e", "0x102e8c-0x10340e", "0x1037d8",
+]
+"vendor/bluex_sdk/bxfs" = [
+    "0x80d318", "0x80d354", "0x80d376", "0x80d38e", "0x80d3a4", "0x80d3e8", "0x80d3fa", "0x80f2aa-0x80f604",
+    "0x80fdec", "0x810038", "0x8100c8", "0x810104", "0x810124", "0x81015c", "0x8101d0", "0x81066e", "0x81068c",
+    "0x81070c", "0x8111a0", "0x811b28", "0x811f30", "0x811fbc", "0x811fca", "0x81207c", "0x813020", "0x816858",
+    "0x816898", "0x8168a8", "0x816924", "0x8169c0", "0x8169d0", "0x8169ec", "0x816a1c", "0x816a3c", "0x816a88",
+    "0x816a9c", "0x816b6c", "0x816c6c", "0x816db0", "0x819134", "0x8191c8", "0x819208", "0x819236", "0x81929c",
+    "0x8192dc", "0x819c14", "0x819c70", "0x819ca0", "0x81ac0c",
+]
+"vendor/bluex_sdk/radio" = [
+    "0x80b8aa", "0x80c924", "0x80cc30", "0x80dc2c", "0x80dc44", "0x80dc5c", "0x80dc74", "0x80dc8c", "0x80dcb8",
+    "0x80ddf8", "0x810898", "0x81272c", "0x814168", "0x814188", "0x814244", "0x819356", "0x819360", "0x8193e0",
+    "0x8194b8", "0x819634", "0x819638", "0x819778", "0x819790", "0x819834", "0x819838", "0x819840", "0x819842",
+    "0x819844", "0x819874", "0x819884", "0x819416", "0x819d74", "0x81ab6c", "0x81c628",
+    # Run from RAM.
+    "0x10216e", "0x1034c0-0x10350a",
+]
+"vendor/bluex_sdk/ble_stack" = [
+    "0x80d544",
+    "0x807268", "0x807278", "0x807284", "0x80dc0c", "0x80dcd0", "0x80f894", "0x80fc78",
+    "0x81023e-0x810424", "0x8105a8", "0x80c86c", "0x810770-0x810778", "0x81077c", "0x810794", "0x810848", "0x81088c",
+    "0x810894", "0x811be4", "0x8126c4", "0x8133e4-0x813474", "0x8134b4", "0x8134d4", "0x8134dc", "0x816ca0",
+    "0x816d5c", "0x816d7c", "0x816eb4", "0x816ee4", "0x816f0c", "0x816f34", "0x8187d4-0x8189d8", "0x818a08",
+    "0x819990", "0x8199a0", "0x819a30", "0x819ac4", "0x819ad8", "0x819be8", "0x819bf8", "0x819f10", "0x819f4c",
+    "0x819f8c", "0x819ff4", "0x81a014", "0x81a048", "0x81a088", "0x81a0bc", "0x81ab60",
+    # Run from RAM.
+    "0x101ea8", "0x101ebc-0x101f44", "0x101fb8-0x1020e0", "0x103870", "0x10395c-0x103a30",
+]
+"vendor/bluex_sdk/ota" = [
+    "0x80bedc", "0x80bef8", "0x80bf14", "0x80bf18", "0x80f628-0x80f82c", "0x80fcac", "0x811ca8", "0x811d14",
+    "0x819494",
+]
+"vendor/vcare/ppg_library" = [
+    "0x80728c-0x80811d", "0x808f58", "0x810e14", "0x810e28", "0x810e3e", "0x810e58", "0x810e84", "0x810fb4",
+    "0x810fc4", "0x811024", "0x814420",
+]
+"vendor/minilzo/minilzo" = [
+    "0x813548", "0x80acfa", "0x80af58", "0x813748-0x813798", "0x81c690",
+]
+"vendor/arm_runtime/runtime" = [
+    "0x807250", "0x80811e", "0x80824c", "0x8085b4", "0x8088a0", "0x808af8", "0x80ac4c", "0x80ac6c", "0x80ada4",
+    "0x80adac", "0x80b0e8", "0x80b510", "0x80b530", "0x80b624", "0x8117b4", "0x8117c8", "0x81403c", "0x818ea0",
+]

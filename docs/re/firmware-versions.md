@@ -13,6 +13,8 @@ Colmi ships two unrelated boards under the same ring names:
 
 **The two RF03 images drive identical hardware.** A hardware audit of R02 3.00.06 against 3.00.17 (2026-12-23) found the same GPIO pins (I²C SCL 2 and SDA 15, VC30F INT 17, charger INT 22, accelerometer INT 23), the same IIC0 bus at 400 kHz, the same device addresses and register maps, and the same VC30F set-up; only tuning and features differ ([R02_3.00.17_240903/README.md](R02_3.00.17_240903/README.md), "Hardware audit"; pin map in [R02_3.00.06_240523/memory-map.md](R02_3.00.06_240523/memory-map.md), "Board wiring").
 
+**Vendor code in each line** (2026-12-24): the RF03 image contains BlueX SDK3 code, Vcare's PPG library and miniLZO's decompressor; the Realtek image contains Realtek SDK 1.4.1, two PPG libraries (heart rate and SpO₂) and miniLZO 2.09. Both were compiled with Keil. The decompiled code keeps vendor and application code apart ([ghidra/decompiled/](ghidra/decompiled/README.md)).
+
 **How to tell a ring apart:** its firmware version string, shown by QRing or Gadgetbridge. `R02_3.00.x` or `R03_…` means RF03; `RY03_…` or `RY02_…` means Realtek. Current R03s may be either. The BLE name doesn't help: RY03 rings advertise with the same `R03_` prefix (string at `0x82a0a8` in RY03 3.00.28), so Gadgetbridge treats both as a Colmi R03. The project's firmware runs only on the RF03 line.
 
 The OTA files differ too:
@@ -162,8 +164,8 @@ All three ask the phone for the same kinds of setting ([R02](R02_3.00.17_240903/
 
 | | RF03 (3.00.06, 3.00.17) | RY03 3.00.28 |
 | --- | --- | --- |
-| Path | BlueX `bxotas` service, plus a second path over QRing V2 | QRing V2 only (IDs 1–7) |
-| Staging | Flash `0x4C000`, 128 KB, size not checked (B-04) | Flash `0x84D000`; the declared length is limited to the area, but the last chunk isn't checked against it |
+| Path | QRing V2 (types 1–5 and 7); the BlueX `bxotas` service is compiled in but never started | QRing V2 (IDs 1–7) |
+| Staging | Flash `0x4C000`, 128 KB; the declared size is checked | Flash `0x84D000`; the declared length is limited to the area, but the last chunk isn't checked against it |
 | Image check in the app | None (bootloader checks CRC-32) | Magic, hardware string for type 1; byte sum never checked |
 | Installer | Bootloader at flash `0x0000`, CRC-32 check before copying | Realtek boot code, not in the OTA file, unknown |
 
