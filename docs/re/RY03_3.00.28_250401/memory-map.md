@@ -17,12 +17,14 @@ All findings are **inferred** (static analysis). Addresses are in the RY03 image
 
 The image starts with Realtek's own header at `0x824000` (the file offset `0x50` maps there) and the code at `0x824400`, a stub that jumps to `SystemInit` (`0x824664`, the Realtek SDK's). It ends at `0x840D14`. The header names `0x824400` as both execution and load base.
 
+Other header fields (read 2026-12-25 with the SDK's `T_IMG_HEADER_FORMAT`, inferred): image ID `0x2793`, payload length `0x1C914`, SDK version 1.4.1. The encryption flag and the "check integrity at boot" flag are both clear, and the 260-byte RSA public key field at `0x70` is all zero, so stock images are very probably unsigned. The CRC-16 field is 0, which by the SDK's comment selects the SHA-256 at `0x174` instead. What that hash covers isn't known: no contiguous range from the header or payload to the end of the image reproduces it, with the hash field included, zeroed or skipped. atc1441's RTL8762E firmware also calls the algorithm unknown.
+
 ## CPU and address space
 
 - **SoC: Realtek RTL8762E** (identified 2026-12-24; inferred, static analysis). The RTL8762E SDK's ROM symbol table, from [atc1441/ATC_RTL_BLE_OEPL](https://github.com/atc1441/ATC_RTL_BLE_OEPL) (commit `6b3b782`, `ATC_RTL_BLE_OEPL_8762ESL/sdk/lib/rom_symbol_gcc.axf`), names all 79 ROM functions the application calls (795 calls), for example `SystemCall_Stack` at `0x4926`, `__aeabi_memcpy` at `0x3f848` and `os_mutex_take` at `0x133f4`; the RTL8762A (Bee1) and RTL8762C tables match none of them. The RTL8762E is an ARMv6-M (Cortex-M0+) part, which fits the application using only Thumb-1 instructions (no `umull`, no Thumb-2 data processing). Which package (RTL8762E**SL**, **MF**, **KF** …) is not known.
 - **ROM:** `0x000000`–`0x05FFFF`. No ROM dump exists, but `ApplyRomSymbols.java` named the 71 ROM functions in the Ghidra program and added the table's 350 other symbols as labels, from the SDK table above.
 - **Flash:** memory-mapped from `0x800000`; the application at `0x824000`–`0x840D14`.
-- **RAM:** `0x200000`–`0x21FFFF`, plus buffer RAM near `0x28D000`.
+- **RAM:** the Ghidra block is `0x200000`–`0x21FFFF`, plus buffer RAM near `0x28D000`. Realtek's memory guide (read 2026-12-25) gives the real sizes: 88 KB of data RAM at `0x200000`–`0x215FFF`, then 8 KB of cache that can be used as RAM up to `0x217FFF`, and 16 KB of buffer RAM at `0x280000`. The application's part starts at `0x207C00`, which leaves it 57 KB including the shared heap. The guide also gives the ROM as 272 KB (`0x0`–`0x43FFF`).
 - **Peripherals:** from `0x40000000` (the ADC at `0x40010000`, [power.md](power.md)).
 
 The Ghidra program `Colmi-RY03` / `RY03_3.00.28_250401.bin` is set up with these blocks by `ghidra_scripts/SetupRTL8762.java`.

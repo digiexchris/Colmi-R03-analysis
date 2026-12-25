@@ -37,7 +37,7 @@ Details: [hr-hrv.md](hr-hrv.md), [steps-sleep.md](steps-sleep.md), [sensors.md](
 - **Scheduler:** a one-minute tick runs the battery monitor, the measurement starters and the sleep step ([power.md](power.md)).
 - **Storage:** separate flash regions per data type, with 128–512-byte daily records, plus workout records ([memory-map.md](memory-map.md)).
 - **BLE link:** the R02's scheme, with fast settings for transfers and 100–125 ms with latency 4 when idle; advertises every 1000 ms ([power.md](power.md)).
-- **OTA:** Colmi's own V2 OTA into a staging area at `0x84D000`; the application doesn't verify the image ([memory-map.md](memory-map.md)).
+- **OTA:** Colmi's own V2 OTA into a staging area at `0x84D000`; the application doesn't verify the image ([memory-map.md](memory-map.md)). The image's Realtek header has no public key and isn't marked encrypted, so stock updates are very probably unsigned (found 2026-12-25).
 
 ## Bug status
 
@@ -94,7 +94,7 @@ RY03 adds no new ideas to the list in [../R02_3.00.06_240523/firmware-synopsis.m
 ## Open unknowns
 
 - The HX3918's datasheet (not public); the vendor HR library's internals.
-- The RTL8762E package, its boot code and what it checks before installing an update.
+- The RTL8762E package, its boot code and what it checks before installing an update. Realtek's SDK guide says the boot code checks images with SHA-256 and stops with an error if the only copy fails; which bytes the hash covers is unknown ([memory-map.md](memory-map.md)). Whether SWD (P1_0 and P1_1) is disabled by fuse on the ring is also unknown.
 - Reply layouts of the V1 commands (only the dispatcher and the health paths were read).
 - Record layouts in flash beyond what the V2 senders show; where the settings block lives.
 - Low-power modes, and the marking on the charger IC (its registers match the MPS MP2662).

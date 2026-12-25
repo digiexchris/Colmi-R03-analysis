@@ -167,7 +167,7 @@ All three ask the phone for the same kinds of setting ([R02](R02_3.00.17_240903/
 | Path | QRing V2 (types 1–5 and 7); the BlueX `bxotas` service is compiled in but never started | QRing V2 (IDs 1–7) |
 | Staging | Flash `0x4C000`, 128 KB; the declared size is checked | Flash `0x84D000`; the declared length is limited to the area, but the last chunk isn't checked against it |
 | Image check in the app | None (bootloader checks CRC-32) | Magic, hardware string for type 1; byte sum never checked |
-| Installer | Bootloader at flash `0x0000`, CRC-32 check before copying | Realtek boot code, not in the OTA file, unknown |
+| Installer | Bootloader at flash `0x0000`, CRC-32 check before copying | Realtek boot code, not in the OTA file. Its checks on the ring are unknown; the image header carries a SHA-256 but no signing key |
 
 ## What this means for the project
 
